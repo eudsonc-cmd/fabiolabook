@@ -1,4 +1,4 @@
-const V = "fabiolabook-v2";
+const V = "fabiolabook-v3";
 const FILES = ["./", "index.html", "css/app.css", "js/app.js", "js/calc.js", "js/ecg.js",
   "data/drugs.js", "data/conditions.js", "data/questions.js", "data/refs.js",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
