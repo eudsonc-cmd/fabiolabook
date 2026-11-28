@@ -1,6 +1,6 @@
-const V = "fabiolabook-v4";
-const FILES = ["./", "index.html", "css/app.css", "js/app.js", "js/calc.js", "js/ecg.js",
-  "data/drugs.js", "data/conditions.js", "data/questions.js", "data/refs.js",
+const V = "fabiolabook-v5";
+const FILES = ["./", "index.html", "css/app.css", "js/app.js", "js/calc.js", "js/calc2.js", "js/ecg.js",
+  "data/drugs.js", "data/conditions.js", "data/questions.js", "data/refs.js", "data/drugs2.js", "data/conditions2.js", "data/questions2.js",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
