@@ -304,7 +304,7 @@
           $("#iot").innerHTML = DB.iot.map(x => { const lo = x.d[0] * p, hi = x.d[1] * p, same = lo === hi, h = x.g !== g ? `<tr><td colspan="2"><b>${g = x.g}</b></td></tr>` : "";
             return `${h}<tr><td>${x.n}<br><small style="color:var(--muted)">${fmt(x.d[0])}${same ? "" : " a " + fmt(x.d[1])} ${x.un}/kg. ${x.o}</small></td><td>${same ? fmt(lo, 0) : fmt(lo, 0) + " a " + fmt(hi, 0)} ${x.un}<br>${same ? fmt(lo / x.conc) : fmt(lo / x.conc) + " a " + fmt(hi / x.conc)} mL</td></tr>`; }).join("");
         };
-        $("#view").addEventListener("input", run); run();
+        $("#view").oninput = run; run();
       } };
   }
 
@@ -337,7 +337,7 @@
     const [r, a] = location.hash.replace(/^#\/?/, "").split("/"), v = (R[r] || home)(a && decodeURIComponent(a));
     $("#ttl").innerHTML = v.title; $("#bk").hidden = !v.back; $("#th").hidden = !v.theme;
     const fv = $("#fv"); fv.hidden = !v.fav; fv.dataset.k = v.fav || ""; fv.classList.toggle("on", favs().includes(v.fav));
-    $("#view").innerHTML = v.html;
+    $("#view").oninput = null; $("#view").innerHTML = v.html;
     $("#tabs").innerHTML = TABS.map(t => `<a href="#/${t[0]}" class="${TAB[r || ""] === t[0] ? "on" : ""}"${TAB[r || ""] === t[0] ? ' aria-current="page"' : ""}>${ic(t[1])}<span>${t[2]}</span></a>`).join("");
     if (v.after) v.after();
     if (lastHash !== location.hash) window.scrollTo(0, 0);
