@@ -19,14 +19,21 @@
       r: v => { if (!ok(v.nau, v.nap, v.cru, v.crp) || !v.nap || !v.cru) return null; const f = v.nau * v.crp / (v.nap * v.cru) * 100;
         return { v: f1(f) + "%", t: f < 1 ? "Abaixo de 1%: sugere causa pré-renal." : f > 2 ? "Acima de 2%: sugere necrose tubular aguda." : "Entre 1 e 2%: indeterminado.", lv: f < 1 ? "ok" : "warn" }; } },
     { id: "gasa", n: "Gradiente de albumina soro-ascite", cat: "Fígado e abdome", d: "", f: [num("s", "Albumina sérica", "g/dL"), num("a", "Albumina no líquido ascítico", "g/dL")],
-      r: v => { if (!ok(v.s, v.a)) return null; const g = v.s - v.a;
+      r: v => { if (!ok(v.s, v.a)) return null; const g = Math.round((v.s - v.a) * 10) / 10;
         return { v: f1(g) + " g/dL", t: g >= 1.1 ? "1,1 ou mais: hipertensão portal (cirrose, insuficiência cardíaca, Budd-Chiari)." : "Abaixo de 1,1: sem hipertensão portal (carcinomatose, tuberculose, pancreatite, síndrome nefrótica)." }; } },
-    sc("abcd2", "ABCD2", "Neurologia e trauma", "Risco de AVC após ataque isquêmico transitório.",
-      [["Idade de 60 anos ou mais", 1], ["PA de 140/90 mmHg ou mais", 1], ["Fraqueza unilateral", 2], ["Alteração de fala sem fraqueza", 1], ["Duração de 60 minutos ou mais", 2], ["Duração de 10 a 59 minutos", 1], ["Diabetes", 1]],
-      s => s <= 3 ? ["Risco baixo em 2 dias, mas todo AIT merece investigação rápida.", "ok"] : s <= 5 ? ["Risco moderado: investigar em 24 h.", "warn"] : ["Risco alto: internar e investigar.", "bad"]),
-    sc("perc", "PERC", "Coração e vasos", "Só se aplica quando a probabilidade clínica de embolia pulmonar é baixa.",
-      [["Idade de 50 anos ou mais", 1], ["Frequência cardíaca de 100 ou mais", 1], ["SpO2 abaixo de 95% em ar ambiente", 1], ["Edema unilateral de perna", 1], ["Hemoptise", 1], ["Cirurgia ou trauma em 4 semanas", 1], ["TVP ou TEP prévios", 1], ["Uso de estrogênio", 1]],
-      s => s === 0 ? ["Todos negativos: embolia pulmonar afastada sem D-dímero.", "ok"] : ["Algum critério presente: pedir D-dímero.", "warn"]),
+    { id: "abcd2", n: "ABCD2", cat: "Neurologia e trauma", d: "Risco de AVC após ataque isquêmico transitório.",
+      f: [{ k: "id", l: "Idade de 60 anos ou mais", t: "c", p: 1 }, { k: "pa", l: "PA de 140/90 mmHg ou mais", t: "c", p: 1 }, { k: "dm", l: "Diabetes", t: "c", p: 1 },
+          { k: "cl", l: "Quadro clínico", t: "s", o: [["Fraqueza unilateral", 2], ["Alteração de fala sem fraqueza", 1], ["Outros sintomas", 0]] },
+          { k: "du", l: "Duração dos sintomas", t: "s", o: [["60 minutos ou mais", 2], ["10 a 59 minutos", 1], ["Menos de 10 minutos", 0]] }],
+      r: v => { if (!ok(v.cl, v.du)) return null; const s = (v.id ? 1 : 0) + (v.pa ? 1 : 0) + (v.dm ? 1 : 0) + v.cl + v.du;
+        return { v: s + (s === 1 ? " ponto" : " pontos"), t: s <= 3 ? "Risco baixo em 2 dias, mas todo AIT merece investigação rápida." : s <= 5 ? "Risco moderado: investigar em 24 h." : "Risco alto: internar e investigar.", lv: s <= 3 ? "ok" : s <= 5 ? "warn" : "bad" }; } },
+    { id: "perc", n: "PERC", cat: "Coração e vasos", d: "Regra para dispensar o D-dímero. Só vale com probabilidade clínica baixa de embolia pulmonar.",
+      f: [{ k: "pb", l: "A probabilidade clínica de embolia pulmonar é baixa?", t: "s", o: [["Sim", 1], ["Não", 0]] },
+          ...["Idade de 50 anos ou mais", "Frequência cardíaca de 100 ou mais", "SpO2 abaixo de 95% em ar ambiente", "Edema unilateral de perna", "Hemoptise", "Cirurgia ou trauma em 4 semanas", "TVP ou TEP prévios", "Uso de estrogênio"].map((l, i) => ({ k: "c" + i, l, t: "s", o: [["Não", 0], ["Sim", 1]] }))],
+      r: v => { const c = [0, 1, 2, 3, 4, 5, 6, 7].map(i => v["c" + i]); if (!ok(v.pb, ...c)) return null;
+        if (!v.pb) return { v: "Não se aplica", t: "A regra só vale com probabilidade clínica baixa. Use o escore de Wells e siga para D-dímero ou imagem.", lv: "warn" };
+        const s = c.reduce((a, b) => a + b, 0);
+        return s === 0 ? { v: "PERC negativo", t: "Os oito critérios ausentes: embolia pulmonar afastada sem D-dímero.", lv: "ok" } : { v: s + (s === 1 ? " critério presente" : " critérios presentes"), t: "A regra não afasta: pedir D-dímero.", lv: "warn" }; } },
     ss("bishop", "Índice de Bishop", "Pediatria e obstetrícia", "Avalia o colo antes da indução do parto.",
       [["Dilatação", [["Fechado", 0], ["1 a 2 cm", 1], ["3 a 4 cm", 2], ["5 cm ou mais", 3]]],
        ["Apagamento", [["0 a 30%", 0], ["40 a 50%", 1], ["60 a 70%", 2], ["80% ou mais", 3]]],
@@ -40,7 +47,8 @@
     { id: "nacl3", n: "Variação do sódio com a infusão (Adrogué-Madias)", cat: "Eletrólitos e gasometria", d: "Estimativa do efeito de 1 litro da solução.",
       f: [num("na", "Sódio sérico", "mEq/L"), num("p", "Peso", "kg"), { k: "sx", l: "Sexo", t: "s", o: [["Feminino", .5], ["Masculino", .6]] },
           { k: "sol", l: "Solução", t: "s", o: [["NaCl 3% (513 mEq/L)", 513], ["SF 0,9% (154 mEq/L)", 154], ["Ringer lactato (130 mEq/L)", 130], ["NaCl 0,45% (77 mEq/L)", 77], ["SG 5% (0 mEq/L)", 0]] }],
-      r: v => { if (!ok(v.na, v.p, v.sx, v.sol)) return null; const d = (v.sol - v.na) / (v.sx * v.p + 1);
+      r: v => { if (!ok(v.na, v.p, v.sx, v.sol) || v.p <= 0 || v.na <= 0) return null; const d = (v.sol - v.na) / (v.sx * v.p + 1);
+        if (Math.abs(d) < .05) return { v: "Sem variação", t: "A solução tem praticamente o mesmo sódio do paciente: não se espera mudança." };
         return { v: (d > 0 ? "+" : "") + f1(d) + " mEq/L por litro", t: "Para variar 1 mEq/L: " + f0(Math.abs(1000 / d)) + " mL. É uma estimativa: dosar o sódio de novo em 2 a 4 h." }; } }
   );
 })();
