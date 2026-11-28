@@ -18,7 +18,7 @@
     calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
     cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
     star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/>',
-    back: '<path d="M15 5l-7 7 7 7"/>',
+    back: '<path class="chevron" d="M15 5l-7 7 7 7"/>',
     bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
     flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/>',
     ecg: '<path d="M2 12h4l2-6 4 12 3-9 1.5 3H22"/>',
@@ -104,11 +104,11 @@
   function bula(id) {
     const d = byId(DB.drugs, id); if (!d) return bulario();
     const [grupo, classe] = d.c.split(" · "), k = d.k;
-    const ped = k ? `<section class="card"><h3>Dose pediátrica pelo peso</h3><label class="field"><span>Peso da criança (kg)</span><input id="pw" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Ex.: 14"></label>
+    const ped = k ? `<section class="card dose"><h3>Dose pediátrica pelo peso</h3><label class="field"><span>Peso da criança (kg)</span><input id="pw" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Ex.: 14"></label>
       <div id="pr" class="result nil">Informe o peso para calcular.</div><p class="note">Apresentação usada no cálculo: ${k.ap}.</p></section>` : "";
     return { title: d.n, back: 1, fav: "d:" + d.i, html: `
       <header class="dh"><span class="tag">${grupo}</span><h1>${d.n}</h1><p>${classe}</p></header>
-      ${card("Apresentações", `<p>${d.ap}</p>`)}${card("Adulto", `<p>${d.ad}</p>`)}${card("Pediatria", d.pd && `<p>${d.pd}</p>`)}${ped}
+      ${card("Apresentações", `<p>${d.ap}</p>`)}${card("Adulto", `<p>${d.ad}</p>`, "dose")}${card("Pediatria", d.pd && `<p>${d.pd}</p>`, "dose")}${ped}
       ${card("Função renal", d.r && `<p>${d.r}</p>`)}${card("Gestação e lactação", d.g && `<p>${d.g}</p>`)}
       ${card("Contraindicações", d.ci && `<p>${d.ci}</p>`, "alert")}${card("Efeitos adversos", d.ea && `<p>${d.ea}</p>`)}${card("Observações", d.o && `<p>${d.o}</p>`)}
       <a class="btn ghost" target="_blank" rel="noopener" href="https://consultas.anvisa.gov.br/#/bulario/q/?nomeProduto=${encodeURIComponent(d.n.split(" (")[0].split(" + ")[0])}">${ic("link")} Abrir bula oficial na ANVISA</a>
