@@ -1,20 +1,22 @@
 :root {
   color-scheme: light;
-  --bg: #f8f7f3;
-  --surround: #efeee9;
-  --surface: #fffefa;
-  --ink: #222b27;
-  --muted: #56625c;
-  --line: #dedfd7;
-  --control: #838f87;
-  --brand: #315c4c;
-  --brand-ink: #fffefa;
-  --soft: #e8eee8;
-  --accent: #894632;
-  --accent-soft: #f5eae3;
-  --ok: #315c4c;
+  --bg: #fff4f6;
+  --surround: #f5e9ed;
+  --surface: #fffafb;
+  --ink: #2c2427;
+  --muted: #62535a;
+  --line: #ebd8df;
+  --control: #927b85;
+  --brand: #8c3f58;
+  --brand-ink: #fffafb;
+  --soft: #f7e5eb;
+  --accent: #785019;
+  --accent-soft: #faedda;
+  --ok: #326147;
   --warn: #775613;
-  --bad: #894632;
+  --bad: #922f36;
+  --ok-soft: #e9f1eb;
+  --bad-soft: #f9e7e7;
   --ecg-bg: #fff5f2;
   --ecg-g1: #f1d6d0;
   --ecg-g2: #dcaaa0;
@@ -29,21 +31,23 @@
 
 html[data-theme=dark] {
   color-scheme: dark;
-  --bg: #171e1b;
-  --surround: #111714;
-  --surface: #202925;
-  --ink: #f0eee7;
-  --muted: #b1bdb5;
-  --line: #36433c;
-  --control: #788c80;
-  --brand: #aacbb8;
-  --brand-ink: #18251e;
-  --soft: #293a31;
-  --accent: #e5a790;
-  --accent-soft: #392b25;
-  --ok: #aacbb8;
+  --bg: #20191e;
+  --surround: #181216;
+  --surface: #2a2228;
+  --ink: #f6edf0;
+  --muted: #c8b8c0;
+  --line: #44353e;
+  --control: #927e89;
+  --brand: #efadbf;
+  --brand-ink: #321b26;
+  --soft: #3d2b35;
+  --accent: #e8bc76;
+  --accent-soft: #362a20;
+  --ok: #a8ccb2;
   --warn: #edc982;
-  --bad: #e5a790;
+  --bad: #f39b91;
+  --ok-soft: #28382e;
+  --bad-soft: #40282a;
   --ecg-bg: #281e1d;
   --ecg-g1: #392927;
   --ecg-g2: #664540;
@@ -377,8 +381,8 @@ textarea.in { display: block; min-height: 106px; resize: vertical; }
   text-align: left;
 }
 .opt i { flex: 0 0 19px; color: var(--muted); font-size: .875rem; font-style: normal; font-weight: 750; }
-.opt.good { border-color: var(--ok); background: var(--soft); }
-.opt.wrong { border-color: var(--bad); background: var(--accent-soft); }
+.opt.good { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .opt.good i { color: var(--ok); }
 .opt.wrong i { color: var(--bad); }
 .opt[disabled] { cursor: default; opacity: 1; }
@@ -431,7 +435,8 @@ textarea.in { display: block; min-height: 106px; resize: vertical; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 .hbtn, .tile, .row, .btn, .mini, .chip, .opt { transition: background-color .16s ease, opacity .16s ease; }
 :where(.hbtn, .tile, .row, .mini, .chip, .opt:not(:disabled)):active { background-color: var(--soft); }
-.btn:active { opacity: .8; }
+.btn:active { background: color-mix(in srgb, var(--brand) 90%, var(--bg)); }
+.btn.ghost:active { background: var(--soft); }
 @media (hover: hover) {
   :where(.hbtn, .tile:not(.hot), .row, .mini, .chip, .opt:not(:disabled)):hover { background-color: var(--soft); }
 }
