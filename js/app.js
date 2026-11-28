@@ -128,19 +128,16 @@
   }
 
   // ───────── Condutas
-  function condutas() {
-    const areas = ["Todas", ...new Set(DB.conds.map(c => c.a))];
-    let a = "Todas", q = "";
-    const draw = () => {
-      const it = DB.conds.filter(c => (a === "Todas" || c.a === a) && norm(c.n + " " + c.s).includes(q)).sort((x, y) => x.n.localeCompare(y.n, "pt")).map(c => ({ href: "#/conduta/" + c.i, n: c.n, sub: c.a }));
-      $("#lst").innerHTML = list(it);
-    };
-    return { title: "Condutas", html: `${searchBox("q", "Buscar condição")}${chips(areas, a)}<div id="lst"></div>`,
-      after() {
-        draw();
-        $("#q").addEventListener("input", e => { q = norm(e.target.value.trim()); draw(); });
-        $(".chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; a = b.dataset.chip; $$(".chip").forEach(c => c.classList.toggle("on", c === b)); draw(); });
-      } };
+  function condutas(arg) {
+    const mods = DB.mods.flatMap(g => g.m), mod = arg !== undefined && mods[+arg];
+    const rows = (f, sub) => list(DB.conds.filter(f).sort((x, y) => x.n.localeCompare(y.n, "pt")).map(c => ({ href: "#/conduta/" + c.i, n: c.n, sub: sub ? c.a : c.s })));
+    const hit = (c, q) => norm(c.n + " " + c.s + " " + c.a).includes(q);
+    if (mod) return { title: mod, back: 1, html: `<header class="dh"><span class="tag">Módulo</span><h1>${mod}</h1><p>${DB.conds.filter(c => c.a === mod).length} condutas</p></header>${searchBox("q", "Buscar em " + mod)}<div id="lst"></div>`,
+      after() { const draw = q => $("#lst").innerHTML = rows(c => c.a === mod && hit(c, q)); draw(""); $("#q").addEventListener("input", e => draw(norm(e.target.value.trim()))); } };
+    let n = 0;
+    const menu = DB.mods.map(g => sec(g.g) + list(g.m.map(m => { const k = DB.conds.filter(c => c.a === m).length; return { href: "#/condutas/" + n++, n: m, sub: k + (k === 1 ? " conduta" : " condutas") }; }))).join("");
+    return { title: "Condutas", html: `${searchBox("q", "Buscar em " + DB.conds.length + " condutas")}<div id="lst"></div>`,
+      after() { const draw = q => $("#lst").innerHTML = q ? rows(c => hit(c, q), 1) : menu; draw(""); $("#q").addEventListener("input", e => draw(norm(e.target.value.trim()))); } };
   }
   function conduta(id) {
     const c = byId(DB.conds, id); if (!c) return condutas();

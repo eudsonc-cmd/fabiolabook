@@ -1,6 +1,6 @@
-const V = "fabiolabook-v6";
+const V = "fabiolabook-v7";
 const FILES = ["./", "index.html", "css/app.css", "js/app.js", "js/calc.js", "js/calc2.js", "js/ecg.js",
-  "data/drugs.js", "data/conditions.js", "data/questions.js", "data/refs.js", "data/drugs2.js", "data/conditions2.js", "data/questions2.js",
+  "data/drugs.js", "data/conditions.js", "data/questions.js", "data/refs.js", "data/drugs2.js", "data/conditions2.js", "data/questions2.js", "data/m_orto.js", "data/m_psiq.js", "data/m_orl.js", "data/m_oftalmo.js", "data/m_mfc.js", "data/m_ped.js", "data/m_gineco.js", "data/m_obst.js", "data/m_cirgeral.js", "data/m_cirespec.js", "data/m_trauma.js", "data/m_clinica.js", "data/m_cardio.js", "data/m_pneumo.js", "data/m_gastro.js", "data/m_nefro.js", "data/m_endocrino.js", "data/m_infecto.js", "data/m_neuro.js", "data/m_reumato.js", "data/m_hemato.js", "data/m_dermato.js", "data/m_geriatria.js", "data/m_onco.js", "data/mods.js",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
