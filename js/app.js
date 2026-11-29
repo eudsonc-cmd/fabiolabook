@@ -80,7 +80,7 @@
         ${sec("Favoritos", fv.length ? `<span>${fv.length}</span>` : "")}
         ${list(fv, "Toque na estrela de um fármaco, conduta ou cálculo para deixá-lo aqui.")}
         ${sec("Estudo")}
-        <a class="card" href="#/estudo" style="display:block"><h3>Banco de questões</h3><p>${done ? `${done} de ${DB.questions.length} questões respondidas.` : `${DB.questions.length} questões comentadas nas cinco grandes áreas.`}</p>
+        <a class="card" href="#/estudo"><h3>Banco de questões</h3><p>${done ? `${done} de ${DB.questions.length} questões respondidas.` : `${DB.questions.length} questões comentadas nas cinco grandes áreas.`}</p>
         <div class="prog"><i style="width:${done / DB.questions.length * 100}%"></i></div></a>
         <p class="note">Material de apoio ao estudo e à consulta rápida. Não substitui o julgamento clínico, a bula oficial nem os protocolos da instituição. Confira sempre a dose antes de prescrever.</p>
       </div>`,
@@ -223,7 +223,7 @@
       <div class="list">${DB.areas.map((a, i) => `<a class="row" href="#" data-go="${i}"><span class="t"><b>${a}</b><small>${keys.filter(k => getQ(k).a === i).length} questões</small></span>${ic("back")}</a>`).join("")}</div>
       ${sec("Questões de provas")}
       ${provas.length ? `<div class="list">${provas.map(p => `<a class="row" href="#" data-go="p:${esc(p)}"><span class="t"><b>${p}</b><small>${((n) => n + (n === 1 ? " questão importada" : " questões importadas"))(uq.filter(x => fonte(x) === p).length)}</small></span>${ic("back")}</a>`).join("")}</div>
-        <button class="btn ghost" data-go="prov" data-n="30">Simulado só com questões de provas · 30</button>` : `<p class="note" style="margin-top:0">Cole aqui questões das provas do Enare, do PSU ou de outras bancas. Elas entram nos simulados mostrando a banca e o ano.</p>`}
+        <button class="btn ghost" data-go="prov" data-n="30">Simulado só com questões de provas · 30</button>` : `<p class="note">Cole aqui questões das provas do Enare, do PSU ou de outras bancas. Elas entram nos simulados mostrando a banca e o ano.</p>`}
       <a class="btn ghost" href="#/importar">${uq.length ? "Importar mais ou gerenciar" : "Importar questões de provas"}</a>
       ${sec("Desempenho")}<section class="card">${bars}</section>
       ${sec("Semiologia")}${list([{ href: "#/semio", n: "Exame físico baseado em evidências", sub: DB.semio.length + " temas, com razões de verossimilhança" }])}
@@ -285,22 +285,22 @@
   function importar() {
     const uq = UQ(), grupos = [...new Set(uq.map(fonte))].sort();
     return { title: "Importar questões", back: 1, html: `
-      <p class="note" style="margin-top:0">Cole o texto das questões de uma prova (copiado do PDF oficial, por exemplo). Elas ficam guardadas só neste aparelho e entram nos simulados com a banca e o ano.</p>
+      <p class="note">Cole o texto das questões de uma prova (copiado do PDF oficial, por exemplo). Elas ficam guardadas só neste aparelho e entram nos simulados com a banca e o ano.</p>
       <section class="card">
-        <div class="row2" style="margin:0 0 10px"><label class="field"><span>Banca</span><input id="ib" placeholder="Enare, PSU-MG…"></label><label class="field"><span>Ano</span><input id="iy" inputmode="numeric" maxlength="4" placeholder="2024"></label></div>
+        <div class="row2"><label class="field"><span>Banca</span><input id="ib" placeholder="Enare, PSU-MG…"></label><label class="field"><span>Ano</span><input id="iy" inputmode="numeric" maxlength="4" placeholder="2024"></label></div>
         <label class="field"><span>Área (se o texto não disser)</span><select id="ia"><option value="">Escolha</option>${DB.areas.map((x, i) => `<option value="${i}">${x}</option>`).join("")}</select></label>
-        <label class="field"><span>Questões</span><textarea id="it" rows="12" placeholder="${esc(EXEMPLO)}" style="width:100%;font:inherit;font-size:.9rem;line-height:1.45"></textarea></label>
+        <label class="field"><span>Questões</span><textarea id="it" rows="12" placeholder="${esc(EXEMPLO)}"></textarea></label>
         <button class="btn" id="iprev">Conferir</button>
         <div id="ires"></div>
       </section>
       <details class="card"><summary><b>Como escrever</b></summary>
         <p class="note">Cada questão começa com o número (1. ou 1) ou Questão 1). As alternativas começam com A) B) C) D) e, se houver, E). O gabarito pode vir depois de cada questão (Gabarito: C) ou todo no fim, numa linha como Gabarito: 1-C 2-A 3-D. Dá para colar várias áreas de uma vez escrevendo Área: Pediatria antes das questões de pediatria. Questões com imagem perdem a figura; anuladas sem gabarito ficam de fora.</p>
-        <pre style="white-space:pre-wrap;font-size:.8rem;line-height:1.45;margin:10px 0 0">${esc(EXEMPLO)}</pre>
+        <pre>${esc(EXEMPLO)}</pre>
       </details>
       ${sec("Importadas", `<span>${uq.length}</span>`)}
       ${grupos.length ? `<div class="list">${grupos.map(g => `<div class="row"><span class="t"><b>${esc(g)}</b><small>${((n) => n + (n === 1 ? " questão" : " questões"))(uq.filter(x => fonte(x) === g).length)}</small></span><button class="mini" data-delg="${esc(g)}">Apagar</button></div>`).join("")}</div>` : `<p class="empty">Nenhuma questão importada ainda.</p>`}
       ${sec("Cópia de segurança")}
-      <p class="note" style="margin-top:0">Limpar os dados do navegador ou trocar de celular apaga as questões importadas. Salve uma cópia de vez em quando.</p>
+      <p class="note">Limpar os dados do navegador ou trocar de celular apaga as questões importadas. Salve uma cópia de vez em quando.</p>
       <div class="row2"><button class="btn ghost" id="iexp" ${uq.length ? "" : "disabled"}>Salvar cópia</button><label class="btn ghost">Restaurar cópia<input id="iimp" type="file" accept="application/json,.json" hidden></label></div>`,
       after() {
         let lido = null;
@@ -308,7 +308,7 @@
           const def = { b: $("#ib").value.trim() || undefined, y: $("#iy").value.trim() || undefined, a: $("#ia").value === "" ? undefined : +$("#ia").value };
           lido = parseProvas($("#it").value, def);
           const { ok, erros } = lido, porArea = DB.areas.map((x, i) => [x, ok.filter(q => q.a === i).length]).filter(x => x[1]);
-          $("#ires").innerHTML = `<div class="result ${ok.length ? (erros.length ? "warn" : "ok") : "bad"}" style="margin-top:14px"><div class="v">${ok.length} ${ok.length === 1 ? "questão pronta" : "questões prontas"}</div><div class="x">${porArea.map(x => x[0] + ": " + x[1]).join(" · ") || "Nada reconhecido ainda."}</div></div>
+          $("#ires").innerHTML = `<div class="result ${ok.length ? (erros.length ? "warn" : "ok") : "bad"}"><div class="v">${ok.length} ${ok.length === 1 ? "questão pronta" : "questões prontas"}</div><div class="x">${porArea.map(x => x[0] + ": " + x[1]).join(" · ") || "Nada reconhecido ainda."}</div></div>
             ${erros.length ? `<section class="card alert"><h3>${erros.length} ${erros.length === 1 ? "ponto" : "pontos"} para ver</h3>${ul(erros.slice(0, 20).map(esc))}${erros.length > 20 ? `<p class="note">E mais ${erros.length - 20}.</p>` : ""}</section>` : ""}
             ${ok.length ? `<p class="note">Primeira: ${esc(ok[0].q.slice(0, 140))}${ok[0].q.length > 140 ? "…" : ""} (resposta ${"ABCDE"[ok[0].c]})</p><button class="btn" id="isave">Guardar ${ok.length} ${ok.length === 1 ? "questão" : "questões"}</button>` : ""}`;
           const s = $("#isave"); if (s) s.addEventListener("click", () => {
@@ -344,8 +344,8 @@
   const mmss = s => Math.floor(s / 60) + " min" + (s % 60 ? " " + (s % 60) + " s" : "");
   function aulas() {
     return { title: "Aulas", back: 1, html: `
-      <p class="note" style="margin-top:0">Aulas curtas, narradas, nos temas que mais caem no Enare e no PSU. Novas aulas entram aos poucos.</p>
-      <div class="chips" style="flex-wrap:wrap">${DB.areas.map((ar, k) => { const n = DB.aulas.filter(x => x.a === k).length; return n ? `<button class="chip" data-ar="${k}">${ar} · ${n}</button>` : ""; }).join("")}</div>
+      <p class="note">Aulas curtas, narradas, nos temas que mais caem no Enare e no PSU. Novas aulas entram aos poucos.</p>
+      <div class="chips">${DB.areas.map((ar, k) => { const n = DB.aulas.filter(x => x.a === k).length; return n ? `<button class="chip" data-ar="${k}">${ar} · ${n}</button>` : ""; }).join("")}</div>
       ${DB.areas.map((ar, k) => { const it = DB.aulas.filter(x => x.a === k); return it.length ? `<div id="ar${k}">${sec(ar, `<span>${it.length}</span>`)}${list(it.map(x => ({ href: "#/aula/" + x.i, n: x.n, sub: x.tipo + " · " + mmss(x.dur) })))}</div>` : ""; }).join("")}`,
       after() { $$("[data-ar]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("ar" + b.dataset.ar); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); })); } };
   }
@@ -371,7 +371,7 @@
       ${sec("Por área")}
       <div class="list">${DB.areas.map((ar, k) => { const c = DB.flash.filter(x => x.a === k); return `<a class="row" href="#" data-a="${k}"><span class="t"><b>${ar}</b><small>${c.length} cartões · ${c.filter(due).length} para hoje</small></span>${ic("back")}</a>`; }).join("")}</div>
       ${sec("Por tema")}
-      <div class="chips" style="flex-wrap:wrap">${[...new Set(DB.flash.map(x => x.t))].map(t => `<button class="chip" data-t="${esc(t)}">${t}</button>`).join("")}</div>
+      <div class="chips">${[...new Set(DB.flash.map(x => x.t))].map(t => `<button class="chip" data-t="${esc(t)}">${t}</button>`).join("")}</div>
       <p class="note">Toque no cartão para ver a resposta e diga como foi. O que você erra volta logo; o que você sabe volta em 1, 3, 7, 21 e 60 dias.</p>
       ${Object.keys(st).length ? `<button class="btn ghost" id="fc-zero">Zerar o progresso dos flashcards</button>` : ""}`,
       after() {
@@ -387,7 +387,7 @@
     const c = FC.cards[FC.i];
     return { title: FC.name, back: 1, html: `
       <div class="prog"><i style="width:${FC.i / FC.cards.length * 100}%"></i></div>
-      <p class="eyebrow" style="margin-top:14px">${FC.i + 1} de ${FC.cards.length} · ${DB.areas[c.a]} · ${c.t}</p>
+      <p class="eyebrow">${FC.i + 1} de ${FC.cards.length} · ${DB.areas[c.a]} · ${c.t}</p>
       <button class="fcard" id="card" aria-live="polite">${((s) => (DB.flashImg || []).includes(s) ? `<img class="fimg" src="img/flash/${s}.webp" alt="">` : "")(norm(c.t).replace(/[^a-z0-9]+/g, "-"))}<span class="fq">${c.f}</span><span class="fa" hidden>${c.b}</span><small>Toque para ver a resposta</small></button>
       <div class="fbtn" id="rate" hidden><button class="btn ghost" data-r="0">Errei</button><button class="btn ghost" data-r="1">Difícil</button><button class="btn" data-r="2">Sabia</button></div>`,
       after() {
@@ -413,7 +413,7 @@
     const n = Q.pool[Q.i], q = getQ(n); if (!q) { Q.i++; return quiz(); } const ord = shuffle(q.o.map((x, k) => k)), cc = ord.indexOf(q.c);
     return { title: Q.name, back: 1, html: `
       <div class="prog"><i style="width:${Q.i / Q.pool.length * 100}%"></i></div>
-      <p class="eyebrow" style="margin-top:14px">Questão ${Q.i + 1} de ${Q.pool.length} · ${q.b ? esc(fonte(q)) + " · " : ""}${DB.areas[q.a]}${q.t ? " · " + q.t : ""}</p>
+      <p class="eyebrow">Questão ${Q.i + 1} de ${Q.pool.length} · ${q.b ? esc(fonte(q)) + " · " : ""}${DB.areas[q.a]}${q.t ? " · " + q.t : ""}</p>
       <p class="q">${q.b ? esc(q.q).replace(/\n/g, "<br>") : q.q}</p>
       <div id="opts">${ord.map((k, i) => `<button class="opt" data-i="${i}"><i>${"ABCDE"[i]}</i><span>${q.b ? esc(q.o[k]) : q.o[k]}</span></button>`).join("")}</div>
       <div id="exp"></div>`,
@@ -424,7 +424,7 @@
           $$(".opt").forEach((o, k) => { o.disabled = true; if (k === cc) o.classList.add("good"); else if (k === i) o.classList.add("wrong"); });
           if (right) Q.ok++;
           const st = LS.g("quiz", {}); st[n] = right; LS.s("quiz", st);
-          $("#exp").innerHTML = `<section class="card ${right ? "" : "alert"}"><h3>${right ? "Correto" : "Resposta: " + "ABCDE"[cc]}</h3>${q.e ? `<p>${q.b ? esc(q.e) : q.e}</p>` : q.b ? `<p class="note" style="margin:0">Gabarito ${esc(fonte(q))}. Sem comentário importado.</p>` : ""}</section><button class="btn" id="nx">${Q.i + 1 < Q.pool.length ? "Próxima" : "Ver resultado"}</button>`;
+          $("#exp").innerHTML = `<section class="card ${right ? "" : "alert"}"><h3>${right ? "Correto" : "Resposta: " + "ABCDE"[cc]}</h3>${q.e ? `<p>${q.b ? esc(q.e) : q.e}</p>` : q.b ? `<p class="note">Gabarito ${esc(fonte(q))}. Sem comentário importado.</p>` : ""}</section><button class="btn" id="nx">${Q.i + 1 < Q.pool.length ? "Próxima" : "Ver resultado"}</button>`;
           $("#nx").addEventListener("click", () => { Q.i++; go(); }); $("#nx").scrollIntoView({ block: "nearest", behavior: "smooth" });
         });
       } };
@@ -436,21 +436,21 @@
   function atlas() {
     return { title: "Atlas de imagens", back: 1, html: `
       ${sec("Radiologia", `<span>${DB.atlas.length} casos</span>`)}
-      ${["Tórax", "Abdome", "Crânio", "Ortopedia"].map(s => { const it = DB.atlas.filter(x => x.s === s); return it.length ? `<p class="eyebrow" style="margin:18px 0 8px">${s}</p><div class="rxg">${it.map(x => `<a class="rxc" href="#/rx/${x.i}"><img src="img/atlas/${x.img}" alt="" loading="lazy"><b>${x.n}</b><small>${x.m}</small></a>`).join("")}</div>` : ""; }).join("")}
+      ${["Tórax", "Abdome", "Crânio", "Ortopedia"].map(s => { const it = DB.atlas.filter(x => x.s === s); return it.length ? `<p class="eyebrow">${s}</p><div class="rxg">${it.map(x => `<a class="rxc" href="#/rx/${x.i}"><img src="img/atlas/${x.img}" alt="" loading="lazy"><b>${x.n}</b><small>${x.m}</small></a>`).join("")}</div>` : ""; }).join("")}
       <p class="note">Imagens reais com licença aberta do Wikimedia Commons, com autoria e licença em cada caso.</p>
       ${sec("Minhas imagens")}
       <div id="pics" class="pics"></div>
       <label class="btn ghost">Adicionar foto ou imagem<input id="add" type="file" accept="image/*" hidden></label>
       <p class="note">Guarde aqui radiografias, lesões, traçados e esquemas que quiser rever. As imagens ficam só neste aparelho. Não fotografe nome, rosto ou qualquer dado que identifique o paciente.</p>
       ${sec("Eletrocardiograma", `<span>${ECG.list.length} padrões</span>`)}
-      ${ECG.list.map(e => `<a class="ecard" href="#/ecg/${e.i}">${ECG.svg(e.i)}<b>${e.n}</b></a>`).join("")}
+      <div class="ecards">${ECG.list.map(e => `<a class="ecard" href="#/ecg/${e.i}">${ECG.svg(e.i)}<b>${e.n}</b></a>`).join("")}</div>
       <p class="note">Os traçados são esquemas desenhados para o estudo dos padrões. Para mais casos de radiologia e dermatologia, veja os atlas abertos em Atualização.</p>
       <a class="btn ghost" href="#/fontes">${ic("link")} Atlas abertos na internet</a>`,
       after() {
         const draw = async () => {
           let a = []; try { a = await tx("readonly", s => s.getAll()); } catch (e) {}
           const box = $("#pics"); if (!box) return;
-          box.innerHTML = a.length ? a.reverse().map(p => `<figure class="pic" style="margin:0"><img src="${URL.createObjectURL(p.blob)}" alt="${esc(p.t)}"><button data-del="${p.id}" aria-label="Apagar imagem">×</button><p>${esc(p.t)}</p></figure>`).join("") : `<p class="empty" style="grid-column:1/-1">Nenhuma imagem guardada ainda.</p>`;
+          box.innerHTML = a.length ? a.reverse().map(p => `<figure class="pic"><img src="${URL.createObjectURL(p.blob)}" alt="${esc(p.t)}"><button data-del="${p.id}" aria-label="Apagar imagem">×</button><p>${esc(p.t)}</p></figure>`).join("") : `<p class="empty">Nenhuma imagem guardada ainda.</p>`;
           $$("[data-del]").forEach(b => b.addEventListener("click", async () => { if (confirm("Apagar esta imagem?")) { await tx("readwrite", s => s.delete(+b.dataset.del)); draw(); } }));
         };
         draw();
@@ -483,15 +483,15 @@
       return { title: s.n, back: 1, fav: "x:" + s.i, html: `
         <header class="dh"><span class="tag">Exame físico baseado em evidências</span><h1>${s.n}</h1><p>${s.d}</p></header>
         ${s.it.map(x => `<section class="card"><h3>${x.n}</h3>
-          <p class="note" style="margin-top:6px"><b>Como fazer.</b> ${x.como}</p>
-          <p style="margin:10px 0 0;line-height:1.55">${x.v}</p>
+          <p class="note"><b>Como fazer.</b> ${x.como}</p>
+          <p>${x.v}</p>
           ${x.rv ? `<p class="rv">${x.rv}</p>` : ""}</section>`).join("")}
         ${s.i === "coracao" ? `<a class="btn ghost" href="#/ausculta">${ic("wave")} Ouvir os sons no atlas de ausculta</a>` : ""}
         <p class="note">Razões de verossimilhança aproximadas, de revisões e metanálises; variam entre estudos e populações. Use como ordem de grandeza.</p>
         ${noteBox("x:" + s.i)}` };
     }
     return { title: "Exame físico", back: 1, html: `
-      <p class="note" style="margin-top:0">Semiologia baseada em evidências: como fazer cada manobra, o que ela sugere e o quanto muda a probabilidade da doença (razão de verossimilhança).</p>
+      <p class="note">Semiologia baseada em evidências: como fazer cada manobra, o que ela sugere e o quanto muda a probabilidade da doença (razão de verossimilhança).</p>
       ${list(DB.semio.map(s => ({ href: "#/semio/" + s.i, n: s.n, sub: s.it.length + " achados e manobras" })))}
       ${sec("Ausculta")}${list([{ href: "#/ausculta", n: "Atlas de ausculta", sub: AUSC.list.length + " sons para treinar o ouvido" }])}` };
   }
@@ -499,7 +499,7 @@
   function ausculta() {
     const grupos = ["Coração", "Pulmão", "Circulação", "Abdome"];
     return { title: "Atlas de ausculta", back: 1, html: `
-      <p class="note" style="margin-top:0">Sons gerados por código para treinar o reconhecimento do padrão: momento no ciclo, timbre e forma. Não são gravações de pacientes. Use fone de ouvido.</p>
+      <p class="note">Sons gerados por código para treinar o reconhecimento do padrão: momento no ciclo, timbre e forma. Não são gravações de pacientes. Use fone de ouvido.</p>
       ${grupos.map(g => sec(g, `<span>${AUSC.list.filter(x => x.g === g).length}</span>`) + list(AUSC.list.filter(x => x.g === g).map(x => ({ href: "#/som/" + x.i, n: x.n, sub: x.foco })))).join("")}` };
   }
   function som(id) {
@@ -539,12 +539,12 @@
     const w = LS.g("peso", 70);
     const rate = (x, dose, peso, conc) => /kg\/min/.test(x.u) ? dose * peso * 60 / conc : /\/min/.test(x.u) ? dose * 60 / conc : dose * peso / conc;
     return { title: "Emergência", back: 1, html: `
-      <section class="card"><label class="field" style="margin:0"><span>Peso do paciente (kg)</span><input id="w" type="number" inputmode="decimal" value="${w}"></label></section>
+      <section class="card"><label class="field"><span>Peso do paciente (kg)</span><input id="w" type="number" inputmode="decimal" value="${w}"></label></section>
       ${sec("Infusões contínuas")}
       ${DB.inf.map((x, i) => `<section class="card" data-inf="${i}"><h3>${x.n}</h3><p>${x.dil}</p>
         <div class="inf"><label class="field"><span>Dose (${x.u})</span><input type="number" inputmode="decimal" step="any" class="ds" value="${x.rg[0]}"></label>
         <label class="field"><span>Concentração (${x.cu})</span><input type="number" inputmode="decimal" step="any" class="cc" value="${x.conc}"></label></div>
-        <div class="out"></div><p class="note" style="margin:6px 0 0">Faixa usual: ${fmt(x.rg[0], 2)} a ${fmt(x.rg[1], 2)} ${x.u}.${x.o ? " " + x.o : ""}</p></section>`).join("")}
+        <div class="out"></div><p class="note">Faixa usual: ${fmt(x.rg[0], 2)} a ${fmt(x.rg[1], 2)} ${x.u}.${x.o ? " " + x.o : ""}</p></section>`).join("")}
       ${sec("Intubação em sequência rápida")}
       <section class="card"><table class="tb" id="iot"></table></section>
       ${sec("Parada cardiorrespiratória")}${list([{ href: "#/conduta/pcr", n: "Algoritmo e doses", sub: "Ritmos chocáveis e não chocáveis, 5 H e 5 T" }, { href: "#/conduta/anafilaxia", n: "Anafilaxia", sub: "Adrenalina IM" }, { href: "#/conduta/convulsao", n: "Estado de mal epiléptico", sub: "Sequência por tempo" }])}
@@ -556,7 +556,7 @@
             $(".out", el).textContent = isFinite(r) && r > 0 ? fmt(r, 1) + " mL/h" : "–"; });
           let g = "";
           $("#iot").innerHTML = DB.iot.map(x => { const lo = x.d[0] * p, hi = x.d[1] * p, same = lo === hi, h = x.g !== g ? `<tr><td colspan="2"><b>${g = x.g}</b></td></tr>` : "";
-            return `${h}<tr><td>${x.n}<br><small style="color:var(--muted)">${fmt(x.d[0])}${same ? "" : " a " + fmt(x.d[1])} ${x.un}/kg. ${x.o}</small></td><td>${same ? fmt(lo, 0) : fmt(lo, 0) + " a " + fmt(hi, 0)} ${x.un}<br>${same ? fmt(lo / x.conc) : fmt(lo / x.conc) + " a " + fmt(hi / x.conc)} mL</td></tr>`; }).join("");
+            return `${h}<tr><td>${x.n}<br><small>${fmt(x.d[0])}${same ? "" : " a " + fmt(x.d[1])} ${x.un}/kg. ${x.o}</small></td><td>${same ? fmt(lo, 0) : fmt(lo, 0) + " a " + fmt(hi, 0)} ${x.un}<br>${same ? fmt(lo / x.conc) : fmt(lo / x.conc) + " a " + fmt(hi / x.conc)} mL</td></tr>`; }).join("");
         };
         $("#view").oninput = run; run();
       } };
@@ -566,18 +566,18 @@
   function lab() {
     return { title: "Valores de referência", back: 1, html: `${searchBox("q", "Buscar exame")}<div id="lst"></div><p class="note">Faixas para adultos. Os limites variam conforme o laboratório e o método: prevalece a referência do laudo.</p>`,
       after() {
-        const draw = q => $("#lst").innerHTML = DB.lab.map(([t, rows]) => { const r = rows.filter(x => norm(x[0] + " " + t).includes(q)); return r.length ? sec(t) + `<section class="card" style="padding:4px 4px"><table class="tb">${r.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</table></section>` : ""; }).join("") || `<p class="empty">Nada encontrado.</p>`;
+        const draw = q => $("#lst").innerHTML = DB.lab.map(([t, rows]) => { const r = rows.filter(x => norm(x[0] + " " + t).includes(q)); return r.length ? sec(t) + `<section class="card"><table class="tb">${r.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</table></section>` : ""; }).join("") || `<p class="empty">Nada encontrado.</p>`;
         draw(""); $("#q").addEventListener("input", e => draw(norm(e.target.value.trim())));
       } };
   }
   function notas() {
     const n = notes(), it = Object.keys(n).filter(k => k !== "livre" && n[k].trim()).map(k => { const x = INDEX.find(i => i.key === k); return x && { href: x.href, n: x.n, sub: n[k].slice(0, 70), tag: x.tag }; }).filter(Boolean);
-    return { title: "Anotações", back: 1, html: `<section class="card"><h3>Caderno livre</h3><textarea class="in" style="min-height:180px" data-note="livre" placeholder="Lembretes do plantão, pendências, ramais, o que quiser.">${esc(n.livre || "")}</textarea></section>
+    return { title: "Anotações", back: 1, html: `<section class="card"><h3>Caderno livre</h3><textarea class="in" data-note="livre" placeholder="Lembretes do plantão, pendências, ramais, o que quiser.">${esc(n.livre || "")}</textarea></section>
       ${sec("Anotações nos itens")}${list(it, "As anotações que você fizer em fármacos, condutas e traçados aparecem aqui.")}
       <p class="note">Tudo fica guardado só neste aparelho.</p>` };
   }
   function fontes() {
-    return { title: "Atualização", back: 1, html: `<p class="note" style="margin-top:6px">Fontes oficiais e sociedades para conferir a recomendação vigente. Abrem no navegador.</p>
+    return { title: "Atualização", back: 1, html: `<p class="note">Fontes oficiais e sociedades para conferir a recomendação vigente. Abrem no navegador.</p>
       ${DB.links.map(([t, l]) => sec(t) + `<div class="list">${l.map(x => `<a class="row" href="${x[1]}" target="_blank" rel="noopener"><span class="t"><b>${x[0]}</b><small>${x[2]}</small></span>${ic("link")}</a>`).join("")}</div>`).join("")}
       <p class="note">O conteúdo deste aplicativo foi escrito como resumo de estudo. Doses e condutas mudam: antes de prescrever, confira a bula e o protocolo da sua instituição.</p>` };
   }
