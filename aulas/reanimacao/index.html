@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reanimação neonatal · FabíolaBook</title>
+<link rel="stylesheet" href="../_comum/fonts/fonts.css">
+<script>document.documentElement.classList.toggle('video', new URLSearchParams(location.search).get('video') === '1');</script>
+<style>
+  :root { color-scheme: light; --tinta: #253d4c; --verde: #337a71; --ocre: #93602b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #dae7e1; color: var(--tinta); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .interface { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 10px; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
+  .visor { width: 100%; height: 100%; display: grid; place-items: center; min-height: 0; }
+  .moldura { position: relative; overflow: hidden; border-radius: 20px; box-shadow: 0 14px 48px #244a3b24; }
+  .palco { position: absolute; inset: 0 auto auto 0; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; transform-origin: top left; background: #e1edf0; }
+  .video, .video body, .video .interface, .video .visor, .video .moldura { width: 1080px; height: 1920px; margin: 0; padding: 0; overflow: hidden; display: block; border-radius: 0; box-shadow: none; }
+  .video .controles, .controles[hidden] { display: none; }
+  .cena { position: absolute; inset: 0; visibility: hidden; }
+  .cena svg { display: block; width: 100%; height: 100%; }
+  .marca { position: absolute; top: 102px; left: 92px; right: 92px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .19em; font-size: 22px; font-weight: 700; color: #345e5e; text-transform: uppercase; }
+  .marca span:first-child { display: flex; align-items: center; gap: 18px; }
+  .marca i { width: 19px; height: 19px; display: inline-block; border: 2px solid #427f74; border-radius: 6px 50% 50% 50%; transform: rotate(45deg); }
+  .cartao { position: absolute; top: 1264px; left: 74px; right: 74px; height: 490px; border-radius: 60px; background: #fffefa; box-shadow: 0 22px 65px #294e4820; padding: 55px 64px 48px; text-align: center; }
+  .traco { display: block; width: 68px; height: 6px; margin: 0 auto 26px; background: #77b6a7; border-radius: 10px; }
+  .rotulo { margin: 0 0 22px; text-transform: uppercase; letter-spacing: .23em; font-size: 25px; font-weight: 700; color: var(--verde); }
+  .frase { margin: 0; font: 600 91px/.91 'Cormorant Garamond', Georgia, serif; letter-spacing: -.035em; }
+  .frase em { display: block; margin-top: 8px; font-weight: 600; color: var(--ocre); }
+  .capitulos { position: absolute; top: 1821px; left: 92px; right: 92px; display: flex; gap: 11px; justify-content: center; }
+  .capitulos span { width: 38px; height: 5px; border-radius: 6px; background: #507e6c32; }
+  .capitulos .atual { width: 57px; background: #508879; }
+  .controles { width: min(100%, 490px); display: flex; gap: 12px; align-items: center; background: #fffefa; padding: 5px 14px 5px 5px; border-radius: 32px; }
+  button { cursor: pointer; flex: 0 0 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: #337a71; }
+  button svg { width: 18px; height: 18px; fill: currentColor; }
+  button[data-ativo="true"] .tocar, button[data-ativo="false"] .pausar { display: none; }
+  input { flex: 1; min-width: 0; accent-color: #337a71; cursor: pointer; }
+  output { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .aviso { position: absolute; z-index: 2; bottom: 68px; background: #fffefa; padding: 8px 16px; border-radius: 12px; }
+  .aviso:empty { display: none; }
+</style>
+</head>
+<body>
+<main class="interface" aria-label="Aula animada sobre reanimação neonatal">
+  <div class="visor"><div class="moldura"><div class="palco"></div></div></div>
+  <div class="controles" hidden>
+    <button type="button" data-ativo="false" aria-label="Reproduzir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tocar" d="M8 4v16l13-8z"/><path class="pausar" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+    </button>
+    <input type="range" aria-label="Progresso da aula" min="0" value="0" step="0.001">
+    <output aria-hidden="true">0:00</output>
+  </div>
+  <div class="aviso" role="status"></div>
+</main>
+<!-- Textos do roteiro para abertura direta pelo sistema de arquivos. -->
+<script type="application/json" id="roteiro-local">
+[
+  {
+    "rotulo": "O minuto de ouro",
+    "frase": "Os primeiros 60 segundos",
+    "destaque": "decidem.",
+    "cena": "Sala de parto clara e acolhedora, um berço aquecido com uma lâmpada suave, um relógio de parede com o ponteiro destacado no primeiro minuto.",
+    "fala": "Na reanimação neonatal, o primeiro minuto é o minuto de ouro. Em até sessenta segundos o bebê que precisa de ajuda deve estar sendo ventilado. Vamos ao fluxo."
+  },
+  {
+    "rotulo": "Três perguntas",
+    "frase": "Termo, respira e tem",
+    "destaque": "tônus?",
+    "cena": "Recém-nascido logo após o nascimento, chorando, com três pequenos ícones flutuando ao lado: um calendário, um pulmão e um braço flexionado.",
+    "fala": "Ao nascer, faça três perguntas. A gestação é a termo? O bebê respira ou chora? Tem bom tônus? Se a resposta for sim para as três, o lugar dele é no colo da mãe, pele a pele, com clampeamento do cordão entre um e três minutos."
+  },
+  {
+    "rotulo": "Passos iniciais",
+    "frase": "Calor, posição e",
+    "destaque": "secar.",
+    "cena": "Bebê sob calor radiante, sendo secado com um campo macio por mãos enluvadas, cabeça levemente estendida num coxim.",
+    "fala": "Se alguma resposta for não, leve o bebê ao berço aquecido e faça os passos iniciais em até trinta segundos: prover calor, posicionar a cabeça em leve extensão, aspirar boca e narinas só se houver secreção, e secar."
+  },
+  {
+    "rotulo": "Ventilação",
+    "frase": "Ventilar é o passo",
+    "destaque": "mais importante.",
+    "cena": "Mãos segurando uma máscara pequena acoplada a um balão autoinflável sobre o rosto do bebê; um oxímetro no pulso direito do bebê.",
+    "fala": "Se continuar em apneia, com respiração irregular ou frequência cardíaca abaixo de cem, inicie a ventilação com pressão positiva antes de completar um minuto de vida. No bebê a termo, comece em ar ambiente, e coloque o oxímetro na mão direita. A ventilação é o procedimento mais importante de toda a reanimação."
+  },
+  {
+    "rotulo": "Massagem",
+    "frase": "Abaixo de 60: três para",
+    "destaque": "um.",
+    "cena": "Dois polegares posicionados no terço inferior do esterno do bebê, com um pequeno ritmo visual de três batidas e uma respiração.",
+    "fala": "Se, depois de trinta segundos de ventilação adequada, a frequência cardíaca estiver abaixo de sessenta, intube, aumente o oxigênio para cem por cento e comece a massagem cardíaca com os dois polegares no terço inferior do esterno. São três compressões para uma ventilação."
+  },
+  {
+    "rotulo": "Medicação",
+    "frase": "Adrenalina pela veia",
+    "destaque": "umbilical.",
+    "cena": "Seringa pequena e um cateter fino ao lado do coto umbilical do bebê, com um frasco discreto de medicação.",
+    "fala": "Se a frequência seguir abaixo de sessenta depois de sessenta segundos de massagem, faça adrenalina, de preferência pela veia umbilical: zero vírgula zero um a zero vírgula zero três miligramas por quilo. Se houver sinais de perda de sangue, expansor de volume com soro fisiológico, dez mililitros por quilo."
+  },
+  {
+    "rotulo": "Na prova",
+    "frase": "Ventilação vem antes de",
+    "destaque": "tudo.",
+    "cena": "Bebê rosado e tranquilo dormindo no colo da mãe, com um sol suave pela janela.",
+    "fala": "Para fechar. Líquido meconial com bebê deprimido: não se aspira a traqueia de rotina, ventila-se. Prematuro abaixo de trinta e quatro semanas: saco plástico e touca para manter a temperatura. E lembre: a ventilação vem antes de tudo."
+  }
+]
+</script>
+<script src="../_comum/gsap.min.js"></script>
+<script src="tempos.js"></script>
+<script>
+'use strict';
+
+const video = document.documentElement.classList.contains('video');
+const palco = document.querySelector('.palco');
+const visor = document.querySelector('.visor');
+const moldura = document.querySelector('.moldura');
+const aviso = document.querySelector('.aviso');
+const tempos = window.TEMPOS;
+let soma = 0;
+const inicios = tempos.map(duracao => {
+  const inicio = soma;
+  soma += duracao;
+  return inicio;
+});
+window.DURACAO = soma + 1.5;
+const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)');
+const linha = gsap.timeline({ paused: true });
+
+const tinta = '#344e5b';
+const pele = '#e5ae90';
+const rosa = '#d68889';
+const creme = '#fff9ee';
+const tecido = '#a9cec0';
+const luva = '#a9bcd8';
+const metal = '#73948e';
+
+const ret = (x,y,w,h,raio,cor) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${raio}" fill="${cor}"/>`;
+const el = (x,y,rx,ry,cor,traco='none') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${cor}" stroke="${traco}" stroke-width="4"/>`;
+const p = (d,cor='none',traco='none',largura=5) => `<path d="${d}" fill="${cor}" stroke="${traco}" stroke-width="${largura}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const g = (x,y,conteudo,escala=1,classe='') => `<g transform="translate(${x} ${y}) scale(${escala})"><g class="${classe}">${conteudo}</g></g>`;
+const gira = (angulo,conteudo) => `<g transform="rotate(${angulo})">${conteudo}</g>`;
+const legenda = (x,y,valor,tamanho=23) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="${tamanho}" font-weight="700" fill="${tinta}">${valor}</text>`;
+const sombra = (x,y,w) => el(x,y,w,24,'#537b7025');
+const brilho = (x,y) => g(x,y,p('M0-14Q2-2 14 0Q2 2 0 14Q-2 2-14 0Q-2-2 0-14Z','#fffdef'),1,'flutua');
+
+function janela(x,y,sol=false) {
+  return g(x,y,ret(-181,-148,362,296,32,creme)
+    + ret(-168,-135,336,270,22,'#c3dfe2')
+    + (sol ? g(76,-59,el(0,0,43,43,'#f8df9e'),1,'flutua') : '')
+    + p('M-168 69Q-85 25 0 75Q69 31 168 69v43q0 23-23 23h-290q-23 0-23-23Z','#a8caba')
+    + ret(-6,-135,12,270,3,creme)+ret(-168,-6,336,12,3,creme));
+}
+
+function berco(x,y,escala=1) {
+  return g(x,y,sombra(0,174,324)
+    + ret(-245,18,26,142,10,metal)+ret(219,18,26,142,10,metal)
+    + ret(-245,121,490,16,8,metal)+el(-232,164,16,16,tinta)+el(232,164,16,16,tinta)
+    + ret(-328,-47,656,79,28,tecido)+ret(-306,-73,612,73,33,creme)
+    + p('M-308 9h616','none','#e1efe6',5));
+}
+
+function aquecedor(x,y,escala=1) {
+  return g(x,y,ret(150,-7,23,393,10,metal)
+    + p('M-32 0h161q33 0 33 32','none',metal,21)
+    + p('M-139 33H139L232 362H-232Z','#f9dda44e')
+    + p('M-148 31q18-51 62-51H86q44 0 62 51Z','#7eaaa0')
+    + ret(-149,24,298,20,10,'#9ec1b5')+ret(-109,42,218,13,6,'#f5d395')
+    + g(0,76,p('M-74 0l-9 22m83-22v26m74-26 9 22','none','#fff6d5',6),1,'flutua'),escala);
+}
+
+function relogio() {
+  const marcas = Array.from({length:12},(_,i) => gira(i*30,ret(-2,-64,4,10,2,metal))).join('');
+  return el(0,0,85,85,creme)+el(0,0,73,73,'#e7eee5')+marcas
+    + p('M0-73A73 73 0 0 1 8-72.6','none','#ba874e',7)
+    + p('M0 0l-24 12','none',tinta,6)+p('M0 0l6-57','none','#a77543',5)
+    + el(0,0,6,6,tinta)+legenda(0,124,'60 segundos');
+}
+
+function rosto(choro=false) {
+  return el(-65,8,14,19,pele)+el(65,8,14,19,pele)+el(0,0,68,66,pele)
+    + p('M-16-55q11-14 24-3q8 8-3 12','none','#99705d',4)
+    + p(choro ? 'M-34 3l14-5m40 0 14 5' : 'M-34-1q7 7 14 0m40 0q7 7 14 0','none',tinta,4)
+    + el(-41,17,11,6,rosa)+el(41,17,11,6,rosa)
+    + (choro ? el(0,27,14,16,'#885664')+el(0,35,8,4,'#d4898e')
+      : p('M-8 25q8 5 16 0','none','#8b5961',4));
+}
+
+function bebe(choro=false, inclinacao=-17) {
+  return p('M105 0q64-32 151 1q51 24 26 64q-22 23-71 12l-104-5q-29-5-29-31q0-22 27-41Z',pele)
+    + p('M231 50q39-31 78-23m-82 38q27 28 66 24','none',pele,27)
+    + p('M147 46q18 36 63 39m-69-61q26-40 57-39','none',pele,25)
+    + el(199,-16,14,12,pele)+el(211,85,14,12,pele)
+    + p('M248 24q30 1 44 17l-13 33q-39 15-71-3q21-16 40-47Z','#fff6e7')
+    + p('M234 41q23-1 43 11','none','#e7d8c8',4)
+    + g(44,32,gira(inclinacao,rosto(choro)));
+}
+
+function mao(angulo=0) {
+  return gira(angulo,p('M-18-150h84v86q0 21-10 37L37 9q-13 18-25 7q-7-6-1-20L-5 14Q-18 28-29 17q-6-6-1-16l16-26q-17 15-27 8q-7-6-2-15l22-34Z',luva)
+    + ret(-22,-152,92,46,10,'#d1dfec')
+    + p('M-13-25l15-22m9 43 19-33','none','#829cb9',3));
+}
+
+function pulmoes(cor='#8db9a8') {
+  return p('M-8-14q-21-30-38 14q-16 49 11 48q19 0 27-14ZM8-14q21-30 38 14q16 49-11 48q-19 0-27-14Z',cor)
+    + p('M0-43v30l-19 25m19-25 19 25','none',metal,5);
+}
+
+function coracao() {
+  return p('M0 28Q-44 1-27-17Q-15-31 0-14Q15-31 27-17Q44 1 0 28Z','#cc9297');
+}
+
+const ilustracoes = [
+  () => janela(284,529)+g(787,481,relogio(),1,'entrada')
+    + aquecedor(584,605,1.14)+berco(546,969,1.13)
+    + g(510,875,ret(-114,-33,226,51,20,'#cfe4d8')
+      + ret(-82,-54,171,34,14,'#e1eee4')+p('M-46-43h95','none','#f6faf3',4),1,'entrada')
+    + brilho(326,709)+brilho(783,813),
+
+  () => {
+    const icones = [
+      ['A termo', '#f7e4d2', ret(-37,-33,74,65,11,creme)+ret(-37,-33,74,21,9,'#d6ac83')
+        + p('M-19-42v17m38-17v17m-36 30 11 10 22-21','none','#967151',5)],
+      ['Respira ou chora', '#deede4',g(0,-4,pulmoes(),.78)],
+      ['Bom tônus', '#eee3ee',p('M-36 24q-9-18 12-26l21-6 5-25q6-12 21-7l13 4q7 5 1 12l-14 4-1 24q6 24-15 28l-26 6q-11 2-17-14Z','#bc9ab3')
+        + p('M-16 15q11-13 25-8','none','#92758d',4)]
+    ];
+    return sombra(528,1000,360)+ret(140,756,778,231,112,'#fffaef')
+      + ret(161,777,736,180,88,'#e2ede3')
+      + g(328,799,bebe(true,-20),1.21,'entrada')
+      + p('M271 797q-19-10-25-27m19 48q-21 2-33-6','none','#bc8490',5)
+      + icones.map(([nome,cor,icone],i) => g(247+i*293,529,
+        el(0,0,81,81,creme)+el(0,0,69,69,cor)+icone+legenda(0,123,nome),1,'flutua')).join('')
+      + brilho(890,719);
+  },
+
+  () => aquecedor(454,478,1.12)+berco(545,945,1.16)
+    + g(342,853,gira(-14,ret(-14,-8,110,55,22,'#bfdbce')))
+    + g(334,812,bebe(false,-30),1.14)
+    + g(563,858,gira(-8,ret(-84,-49,244,120,34,'#b7d6ca')
+      + p('M-53-22h173m-173 16h119','none','#e6f1e8',5)),1,'flutua')
+    + g(530,846,mao(-31),.84,'entrada')+g(721,848,mao(24),.78,'entrada')
+    + brilho(285,674),
+
+  () => {
+    const balao = p('M-65 2q9-16 32-17h63q20 1 32 23q13 23 0 46q-10 20-33 21h-59q-27-1-36-23q-9-25 1-50Z','#9bc4bd','#648f8a',4)
+      + p('M-37 3q-16 24-2 49m20-52q-14 25-1 56','none','#cde5db',5)
+      + ret(64,16,23,28,6,'#779a99')+ret(-83,16,20,28,6,'#779a99');
+    return berco(536,973,1.17)
+      + g(327,821,bebe(),1.15)
+      + p('M566 915C685 934 781 865 775 730v-51','none',metal,5)
+      + g(566,915,ret(-14,-13,28,26,7,'#678a91')+ret(-7,-6,14,12,4,'#d7ebdf'))
+      + g(775,632,ret(-98,-43,196,94,19,'#73938e')+ret(-83,-31,166,61,12,'#345961')
+        + p('M-64 2h24l10-16 15 30 15-20h19','none','#bde4ce',4)
+        + legenda(0,85,'Oxímetro'),1,'entrada')
+      + g(381,843,gira(-23,p('M-46-14q-2-12 15-19h62q17 7 15 19L35 27q-35 17-70 0Z','#cde7e7cc','#6c9ba0',4)
+        + ret(-12,-49,24,20,5,'#6c9ba0')))
+      + p('M362 804l-52-76','none','#779a99',16)
+      + g(268,677,gira(30,balao))
+      + g(283,701,mao(-33),.72,'entrada')+g(410,827,mao(14),.67,'entrada');
+  },
+
+  () => {
+    const polegar = p('M-58 64q40-5 59-34l27-42q10-14 22-7q12 8 3 24L34 40q13 4 24 15l18 37H-58Z',luva)
+      + p('M34 40l-8 14','none','#829cb9',4);
+    const ritmo = [coracao(),coracao(),coracao(),g(0,0,pulmoes(),.60)];
+    return berco(544,980,1.17)
+      + g(575,633,gira(90,bebe(false,-90)),1.02)
+      + g(480,823,polegar,1.28,'entrada')
+      + g(600,823,`<g transform="scale(-1 1)">${polegar}</g>`,1.28,'entrada')
+      + ret(242,1054,596,121,46,creme)
+      + p('M321 1114h435','none','#e0e8de',4)
+      + ritmo.map((icone,i) => g(323+i*144,1114,
+        el(0,0,42,42,i===3?'#e1efe5':'#f6e6e6')+icone,1,'ritmo')).join('');
+  },
+
+  () => {
+    const frasco = ret(-40,-44,80,95,19,'#d7e7e0')+ret(-32,-64,64,23,6,'#859e99')
+      + ret(-33,-19,66,53,9,creme)+p('M-12 7h24m-12-12v24','none','#7ba295',5);
+    const seringa = p('M-91 0h80m-71-24v48M101 0h20','none','#78999e',7)
+      + ret(-57,-27,161,54,12,'#e1eff0')+ret(-50,-13,121,26,7,'#a7cfc9')
+      + p('M-24-25v13m25-13v13m25-13v13m25-13v13m25-13v13','none','#78999e',3);
+    return berco(543,959,1.15)
+      + g(285,811,bebe(),1.19)
+      + g(517,844,el(0,0,12,9,'#c38d78')
+        + p('M0 0q-3-16 9-20l14-4','none','#cca58d',9)+ret(10,-32,10,15,4,'#f0ebdf'))
+      + ret(534,556,376,157,35,creme)
+      + p('M806 621q89 31 32 71q-48 32-159 30q-138 0-145 94','none','#679992',5)
+      + g(663,621,seringa,.91,'entrada')+g(853,608,frasco,.78,'entrada')
+      + legenda(720,686,'Adrenalina')+brilho(892,505);
+  },
+
+  () => {
+    const mae = sombra(0,255,260)
+      + p('M-136 68q-35-56-14-140q22-79 97-80q93-2 110 101q13 72 47 122Z','#584554')
+      + p('M-79-6h57v59h-57Z','#b77c66')
+      + p('M-139 47q42-33 88-24q28 31 63 10q97 9 111 101l23 98q-157 49-317-3l9-118q3-46 23-64Z','#a7bdb0')
+      + el(-53,-66,69,74,'#c58c71')
+      + p('M-123-66q-19-88 57-94q83-8 86 99q-49-14-77-53q-27 40-66 48Z','#584554')
+      + p('M-81-59q8 8 16 1m35 7q8 8 16 0m-47 19q10 8 21 1','none',tinta,4)
+      + el(-89,-42,11,6,rosa)+el(-14,-31,11,6,rosa)
+      + g(6,111,gira(19,p('M-36-35q71-24 162 14q50 31 6 64q-49 25-163 7Z','#e2cbd8')
+        + p('M38-38q-2 44 55 86','none','#f4e6ef',6)+g(-28,-11,rosto(),.61)),1,'flutua')
+      + p('M-121 97q-9 97 77 104q56 1 124-29m15-64q48 48-12 65','none','#c58c71',29)
+      + p('M-135 77q-13 41 0 67m231-71 18 42','none','#91ad9e',38);
+    return janela(714,503,true)+p('M675 656l229 10 140 399-337-35Z','#fff4d843')
+      + g(508,745,mae,1.39,'entrada')+brilho(809,800);
+  }
+];
+
+const paletas = [
+  ['#deedf0','#fbeddc','#c0d9cd','#dce9d9'],
+  ['#e6eaf2','#fcf0de','#c4d9cc','#dfecdc'],
+  ['#e6efea','#f5e7d3','#bbd4c3','#dce8d5'],
+  ['#e9ecf3','#f4eada','#c3d9cd','#e0ebdf'],
+  ['#e4edf0','#f5e6db','#c0d7cc','#dceadb'],
+  ['#dcecf0','#f7eddb','#bad5c9','#dceade'],
+  ['#dfedf0','#f9efda','#bdd8cb','#dceadb']
+];
+
+function fundo(i) {
+  const [ceu, luz, colina, campo] = paletas[i];
+  return `<defs><linearGradient id="ceu-${i}" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="${ceu}"/><stop offset="1" stop-color="${luz}"/></linearGradient></defs>`
+    + ret(0,0,1080,1920,0,`url(#ceu-${i})`)
+    + el(813,356,105,105,'#fff6dbb8')
+    + p('M95 350h142q-4-29-37-32q-10-32-39-27q-24 4-29 29q-31-2-37 30ZM760 390h200q-8-34-50-34q-12-35-48-32q-40 4-51 35q-34-1-51 31Z','#fffdf190')
+    + p('M0 865C212 742 353 981 579 892S880 768 1080 872V1920H0Z',colina)
+    + p('M0 1034C189 935 350 1084 536 1029S894 929 1080 1060V1920H0Z',campo)
+    + p('M0 1178Q192 1124 378 1158T730 1154T1080 1142M0 1795Q195 1801 316 1775T693 1774T1080 1786','none','#fffaf577',3)
+    + p('M82 1129q-11-22-23-27m26 27q8-20 21-24m863 47q-10-23-20-27m24 28q9-17 21-21','none','#84ab97',4);
+}
+
+function desenhar(cenas) {
+  return cenas.map(({rotulo, frase, destaque, cena}, i) => {
+    const secao = document.createElement('section');
+    secao.className = 'cena';
+    secao.innerHTML = `
+      <svg viewBox="0 0 1080 1920" role="img">
+        <title></title>
+        ${fundo(i)}${ilustracoes[i]()}
+      </svg>
+      <div class="marca"><span><i></i> FabíolaBook</span><span>Reanimação neonatal</span></div>
+      <div class="cartao"><span class="traco"></span><p class="rotulo"></p><h1 class="frase"><span></span><em></em></h1></div>
+      <div class="capitulos" aria-hidden="true">${cenas.map((_, j) => `<span class="${i===j?'atual':''}"></span>`).join('')}</div>`;
+    secao.querySelector('title').textContent = cena;
+    secao.querySelector('.rotulo').textContent = rotulo;
+    secao.querySelector('.frase span').textContent = frase;
+    secao.querySelector('.frase em').textContent = destaque;
+    palco.append(secao);
+    return secao;
+  });
+}
+
+function montarTimeline(secoes) {
+  linha.clear();
+  const reduzir = !video && movimentoReduzido.matches;
+  secoes.forEach((secao, i) => {
+    const inicio = inicios[i];
+    const fim = inicios[i+1] ?? window.DURACAO;
+    const cartao = secao.querySelector('.cartao');
+    const entradas = secao.querySelectorAll('.entrada');
+    const flutuantes = secao.querySelectorAll('.flutua');
+    const batidas = secao.querySelectorAll('.ritmo');
+    linha.addLabel(`cena-${i}`, inicio);
+    gsap.set(cartao, reduzir ? { y:0, opacity:1 } : { y:24, opacity:.48 });
+    if (entradas.length) gsap.set(entradas, reduzir ? { y:0, opacity:1 } : { y:18, opacity:.57 });
+    if (flutuantes.length) gsap.set(flutuantes,{ y:0 });
+    if (batidas.length) gsap.set(batidas,{ opacity:reduzir ? 1 : .54 });
+    if (!reduzir) {
+      // Cada ciclo mostra três compressões seguidas de uma ventilação.
+      if (batidas.length) {
+        const passo = .42;
+        const ciclo = batidas.length * passo;
+        const ciclos = Math.floor((fim - inicio) / ciclo);
+        batidas.forEach((elemento, j) => {
+          for (let k = 0; k < ciclos; k++) {
+            linha.to(elemento,{
+              opacity:1, duration:passo/2, repeat:1, yoyo:true, ease:'sine.inOut'
+            }, inicio + k * ciclo + j * passo);
+          }
+        });
+      }
+      linha.to(cartao,{ y:0, opacity:1, duration:.62, ease:'power2.out' },inicio);
+      if (entradas.length) {
+        linha.to(entradas,{ y:0, opacity:1, duration:.75, stagger:.055, ease:'power2.out' },inicio);
+      }
+      flutuantes.forEach((elemento, j) => {
+        const onda = 2 + j * .25;
+        const ciclos = Math.floor((fim - inicio) / (onda * 2));
+        if (ciclos) linha.to(elemento,{ y:-14, duration:onda, repeat:ciclos * 2 - 1, yoyo:true, ease:'sine.inOut' },inicio);
+      });
+    }
+  });
+  linha.set({}, {}, window.DURACAO);
+}
+
+let tempo = 0;
+function renderizar(valor) {
+  tempo = Number.isFinite(valor) ? Math.min(window.DURACAO,Math.max(0,valor)) : 0;
+  linha.totalTime(tempo, true);
+  const indice = Math.max(0,inicios.findLastIndex(inicio => inicio <= tempo));
+  // Define explicitamente a visibilidade nos cortes, inclusive ao voltar a 0.
+  palco.querySelectorAll('.cena').forEach((secao,i) => {
+    secao.style.visibility = i === indice ? 'visible' : 'hidden';
+  });
+  return indice;
+}
+window.seek = renderizar;
+
+function ajustar() {
+  if (video) return;
+  const escala = Math.min(visor.clientWidth/1080, visor.clientHeight/1920);
+  moldura.style.width = `${1080*escala}px`;
+  moldura.style.height = `${1920*escala}px`;
+  palco.style.transform = `scale(${escala})`;
+}
+
+function controles() {
+  const botao = document.querySelector('button');
+  const barra = document.querySelector('input');
+  const saida = document.querySelector('output');
+  const faixas = tempos.map((_,i) => {
+    const audio = new Audio();
+    audio.preload = i === 0 ? 'auto' : 'metadata';
+    audio.src = `voz/c${i}.mp3`;
+    return audio;
+  });
+  let tocando = false;
+  let faixa;
+  let indice;
+  let quadro;
+  let sessao = 0;
+  let inicioEspera;
+  let tempoEspera;
+
+  function mostrar(valor) {
+    const atual = renderizar(valor);
+    const segundos = Math.floor(tempo);
+    const texto = `${Math.floor(segundos/60)}:${String(segundos%60).padStart(2,'0')}`;
+    barra.value = tempo;
+    barra.setAttribute('aria-valuetext',texto);
+    saida.value = texto;
+    return atual;
+  }
+
+  function estado(ativo) {
+    tocando = ativo;
+    botao.dataset.ativo = ativo;
+    botao.setAttribute('aria-label',ativo ? 'Pausar' : 'Reproduzir');
+  }
+
+  function pausar() {
+    sessao++;
+    cancelAnimationFrame(quadro);
+    faixa?.pause();
+    faixa = undefined;
+    estado(false);
+  }
+
+  function atualizar(agora) {
+    if (!tocando) return;
+    if (indice === tempos.length || faixa.ended) {
+      inicioEspera ??= agora;
+      const limite = inicios[indice+1] ?? (indice < tempos.length ? soma : window.DURACAO);
+      mostrar(Math.min(limite,tempoEspera+(agora-inicioEspera)/1000));
+      if (tempo >= limite) {
+        if (indice === tempos.length) pausar();
+        else reproduzir(limite);
+        return;
+      }
+    } else {
+      const posicao = faixa.currentTime;
+      if (posicao >= tempos[indice]) {
+        reproduzir(inicios[indice+1] ?? soma);
+        return;
+      }
+      mostrar(inicios[indice]+posicao);
+      tempoEspera = tempo;
+    }
+    quadro = requestAnimationFrame(atualizar);
+  }
+
+  function reproduzir(valor) {
+    pausar();
+    const atual = sessao;
+    const cena = mostrar(valor);
+    aviso.textContent = '';
+    indice = valor >= soma ? tempos.length : cena;
+    inicioEspera = undefined;
+    tempoEspera = valor;
+    estado(true);
+    if (indice < tempos.length) {
+      faixa = faixas[indice];
+      const deslocamento = valor - inicios[indice];
+      faixa.currentTime = Number.isFinite(faixa.duration) ? Math.min(deslocamento,faixa.duration) : deslocamento;
+      faixa.play().catch(() => {
+        if (atual !== sessao) return;
+        pausar();
+        aviso.textContent = 'Não foi possível reproduzir a narração.';
+      });
+    }
+    quadro = requestAnimationFrame(atualizar);
+  }
+
+  botao.addEventListener('click',() => tocando ? pausar() : reproduzir(tempo >= window.DURACAO ? 0 : tempo));
+  barra.max = window.DURACAO;
+  barra.addEventListener('input',() => {
+    const valor = barra.valueAsNumber;
+    if (tocando) reproduzir(valor);
+    else mostrar(valor);
+  });
+  window.seek = valor => {
+    pausar();
+    return mostrar(valor);
+  };
+  document.querySelector('.controles').hidden = false;
+  mostrar(tempo);
+}
+
+async function carregarCenas() {
+  if (location.protocol === 'file:') {
+    return JSON.parse(document.querySelector('#roteiro-local').textContent);
+  }
+  const resposta = await fetch('roteiro.json');
+  if (!resposta.ok) throw new Error('O roteiro da aula não foi carregado.');
+  return (await resposta.json()).cenas;
+}
+
+window.pronto = (async () => {
+  const cenas = await carregarCenas();
+  if (cenas.length !== tempos.length || cenas.length !== ilustracoes.length) {
+    throw new Error('O roteiro e os tempos têm números diferentes de cenas.');
+  }
+  const secoes = desenhar(cenas);
+  await Promise.all([
+    document.fonts.load('600 91px "Cormorant Garamond"'),
+    document.fonts.load('italic 600 91px "Cormorant Garamond"'),
+    document.fonts.load('700 25px "Plus Jakarta Sans"')
+  ]);
+  await document.fonts.ready;
+  montarTimeline(secoes);
+  renderizar(0);
+  if (!video) {
+    controles();
+    ajustar();
+    new ResizeObserver(ajustar).observe(visor);
+    movimentoReduzido.addEventListener('change',() => {
+      const posicao = tempo;
+      linha.totalTime(0, true);
+      montarTimeline(secoes);
+      renderizar(posicao);
+    });
+  }
+})();
+window.pronto.catch(erro => { aviso.textContent = erro.message; });
+</script>
+</body>
+</html>
