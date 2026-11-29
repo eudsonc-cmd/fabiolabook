@@ -1,0 +1,85 @@
+{
+ "titulo": "Trauma cranioencefálico",
+ "formato": "slides",
+ "area": 1,
+ "resumo": "Escala de Glasgow, TCE leve e quando fazer TC, hematoma epidural e subdural, hipertensão intracraniana.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Trauma cranioencefálico",
+   "destaque": "cranioencefálico",
+   "topicos": [
+    "Escala de coma de Glasgow",
+    "TCE leve: quem faz tomografia",
+    "Hematomas epidural e subdural",
+    "Hipertensão intracraniana",
+    "Lesão secundária"
+   ],
+   "fala": "O trauma cranioencefálico é causa importante de morte no trauma. Vamos ver a escala de Glasgow, quem faz tomografia, os hematomas e o controle da pressão intracraniana.",
+   "img": "../../img/flash/neurologia.webp"
+  },
+  {
+   "rotulo": "Glasgow",
+   "titulo": "Escala de coma de Glasgow",
+   "destaque": "Glasgow",
+   "topicos": [
+    "Ocular 1 a 4 · verbal 1 a 5 · motora 1 a 6",
+    "Reatividade pupilar: subtrai até 2 pontos",
+    "Leve 13 a 15 · moderado 9 a 12 · grave 3 a 8",
+    "8 ou menos: intubar"
+   ],
+   "fala": "A escala de Glasgow soma abertura ocular, de um a quatro, resposta verbal, de um a cinco, e motora, de um a seis. A versão atualizada subtrai pontos se as pupilas não reagem. TCE leve vai de treze a quinze, moderado de nove a doze e grave de três a oito. Com oito ou menos, intube."
+  },
+  {
+   "rotulo": "Leve",
+   "titulo": "TCE leve: tomografia para quem",
+   "destaque": "para quem",
+   "topicos": [
+    "Glasgow abaixo de 15 após 2 h",
+    "Suspeita de fratura aberta ou de base de crânio",
+    "2 ou mais vômitos",
+    "65 anos ou mais",
+    "Anticoagulado: tomografia sempre"
+   ],
+   "fala": "No TCE leve, a regra canadense indica tomografia se o Glasgow continuar abaixo de quinze após duas horas, se houver suspeita de fratura de crânio, dois ou mais vômitos ou idade de sessenta e cinco anos ou mais. Paciente anticoagulado faz tomografia sempre."
+  },
+  {
+   "rotulo": "Hematomas",
+   "titulo": "Epidural ou subdural",
+   "destaque": "subdural",
+   "topicos": [
+    "Epidural: artéria meníngea média, lente biconvexa",
+    "Intervalo lúcido clássico",
+    "Subdural: veias ponte, crescente côncavo",
+    "Subdural crônico: idoso, etilista, anticoagulado",
+    "Desvio de linha média acima de 5 mm ou efeito de massa: cirurgia"
+   ],
+   "fala": "O hematoma epidural vem da artéria meníngea média, tem forma de lente biconvexa e pode ter intervalo lúcido. O subdural vem das veias ponte e tem forma de crescente; na forma crônica, aparece em idosos, etilistas e anticoagulados. Desvio de linha média ou efeito de massa importante indicam cirurgia."
+  },
+  {
+   "rotulo": "Pressão",
+   "titulo": "Hipertensão intracraniana",
+   "destaque": "intracraniana",
+   "topicos": [
+    "Tríade de Cushing: hipertensão, bradicardia, respiração irregular",
+    "Cabeceira a 30 graus, sedação e analgesia",
+    "Manitol ou salina hipertônica",
+    "Hiperventilação só como ponte breve",
+    "Herniação: pupila dilatada do mesmo lado"
+   ],
+   "fala": "A tríade de Cushing, com hipertensão, bradicardia e respiração irregular, indica hipertensão intracraniana grave. Eleve a cabeceira a trinta graus, sede e analgesie, e use manitol ou salina hipertônica. Hiperventilação só como ponte breve até a cirurgia."
+  },
+  {
+   "rotulo": "Secundária",
+   "titulo": "Evitar a lesão secundária",
+   "destaque": "secundária",
+   "topicos": [
+    "Pressão sistólica: 100 ou mais (50 a 69 anos) ou 110 ou mais (demais idades)",
+    "Hipóxia: saturação acima de 94%",
+    "Glicemia, temperatura e sódio normais",
+    "Corticoide não está indicado no TCE"
+   ],
+   "fala": "Depois do impacto, a meta é evitar a lesão secundária: hipotensão e hipóxia dobram a mortalidade. Mantenha pressão sistólica adequada, saturação acima de noventa e quatro, glicemia, temperatura e sódio normais. Corticoide não tem indicação no TCE."
+  }
+ ]
+}

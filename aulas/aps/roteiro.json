@@ -1,0 +1,81 @@
+{
+ "titulo": "Atenção primária e Estratégia Saúde da Família",
+ "formato": "slides",
+ "area": 4,
+ "resumo": "Atributos de Starfield, organização da ESF, níveis de prevenção, Política Nacional de Atenção Básica e ferramentas da MFC.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Atenção primária à saúde",
+   "destaque": "à saúde",
+   "topicos": [
+    "Atributos de Starfield",
+    "Estratégia Saúde da Família",
+    "Níveis de prevenção",
+    "Ferramentas de abordagem familiar"
+   ],
+   "fala": "A atenção primária é tema certo em preventiva. Vamos ver os atributos de Starfield, a organização da Estratégia Saúde da Família, os níveis de prevenção e as ferramentas de abordagem familiar.",
+   "img": "../../img/flash/sus.webp"
+  },
+  {
+   "rotulo": "Starfield",
+   "titulo": "Atributos essenciais",
+   "destaque": "essenciais",
+   "topicos": [
+    "Acesso de primeiro contato",
+    "Longitudinalidade: vínculo ao longo do tempo",
+    "Integralidade: resolver a maioria dos problemas",
+    "Coordenação do cuidado"
+   ],
+   "fala": "Os atributos essenciais de Starfield são o acesso de primeiro contato, a longitudinalidade, que é o vínculo ao longo do tempo, a integralidade, que é resolver a maior parte dos problemas, e a coordenação do cuidado com outros pontos da rede."
+  },
+  {
+   "rotulo": "Derivados",
+   "titulo": "Atributos derivados",
+   "destaque": "derivados",
+   "topicos": [
+    "Orientação familiar",
+    "Orientação comunitária",
+    "Competência cultural"
+   ],
+   "fala": "Os atributos derivados são a orientação familiar, a orientação comunitária e a competência cultural, que é respeitar as particularidades da população atendida."
+  },
+  {
+   "rotulo": "ESF",
+   "titulo": "Estratégia Saúde da Família",
+   "destaque": "da Família",
+   "topicos": [
+    "Equipe: médico, enfermeiro, técnico e agentes comunitários",
+    "População adscrita e território definido",
+    "Agente comunitário: elo com a comunidade",
+    "eMulti apoia as equipes"
+   ],
+   "fala": "A equipe da Estratégia Saúde da Família tem médico, enfermeiro, técnico de enfermagem e agentes comunitários de saúde, responsáveis por uma população adscrita num território definido. As equipes multiprofissionais, as eMulti, apoiam o cuidado."
+  },
+  {
+   "rotulo": "Prevenção",
+   "titulo": "Níveis de prevenção",
+   "destaque": "prevenção",
+   "topicos": [
+    "Primária: evitar a doença (vacina, orientação)",
+    "Secundária: diagnóstico precoce (rastreio)",
+    "Terciária: reduzir sequelas (reabilitação)",
+    "Quaternária: evitar danos do excesso de intervenção"
+   ],
+   "fala": "A prevenção primária evita a doença, como a vacinação. A secundária detecta cedo, como o rastreio. A terciária reduz sequelas, como a reabilitação. E a quaternária protege o paciente do excesso de exames e tratamentos."
+  },
+  {
+   "rotulo": "Ferramentas",
+   "titulo": "Abordagem familiar",
+   "destaque": "familiar",
+   "topicos": [
+    "Genograma: estrutura e relações da família",
+    "Ecomapa: relações com a comunidade",
+    "Ciclo de vida familiar",
+    "APGAR familiar e FIRO",
+    "Método clínico centrado na pessoa"
+   ],
+   "fala": "As ferramentas de abordagem familiar mais cobradas são o genograma, que mostra a estrutura e as relações da família, o ecomapa, que mostra as relações com a comunidade, o ciclo de vida familiar, o APGAR familiar e o FIRO. Tudo dentro do método clínico centrado na pessoa."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "titulo": "Febre sem sinais localizatórios",
+ "formato": "slides",
+ "area": 2,
+ "resumo": "Conduta por faixa etária: recém-nascido, 1 a 3 meses e 3 a 36 meses, critérios de baixo risco e infecção urinária.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Febre sem sinais localizatórios",
+   "destaque": "localizatórios",
+   "topicos": [
+    "Definição",
+    "Recém-nascido",
+    "1 a 3 meses",
+    "3 a 36 meses",
+    "Infecção urinária: a causa oculta"
+   ],
+   "fala": "A febre sem sinais localizatórios é febre de até sete dias numa criança cuja história e exame não mostram a causa. A conduta depende da idade e do estado geral.",
+   "img": "../../img/flash/infeccoes.webp"
+  },
+  {
+   "rotulo": "Primeiro",
+   "titulo": "Toxemiada em qualquer idade",
+   "destaque": "qualquer idade",
+   "topicos": [
+    "Letargia, má perfusão, hipotonia, cianose",
+    "Internar",
+    "Hemograma, hemocultura, urina, líquor",
+    "Antibiótico EV empírico"
+   ],
+   "fala": "Toda criança toxemiada, com letargia, má perfusão ou cianose, deve ser internada, com coleta de hemocultura, urina e líquor, e iniciar antibiótico endovenoso, em qualquer idade."
+  },
+  {
+   "rotulo": "Neonato",
+   "titulo": "Recém-nascido até 28 dias",
+   "destaque": "28 dias",
+   "topicos": [
+    "Internar sempre",
+    "Hemograma, hemocultura, urocultura, líquor",
+    "Ampicilina + gentamicina ou cefotaxima",
+    "Pensar em herpes: aciclovir se suspeita"
+   ],
+   "fala": "No recém-nascido com febre, a conduta é sempre internar, colher exames completos, inclusive líquor, e iniciar antibiótico, como ampicilina com gentamicina ou cefotaxima. Na suspeita de herpes, associe aciclovir."
+  },
+  {
+   "rotulo": "1 a 3 meses",
+   "titulo": "De 1 a 3 meses",
+   "destaque": "3 meses",
+   "topicos": [
+    "Bom estado: aplicar critérios de baixo risco",
+    "Leucócitos 5 a 15 mil, urina normal, procalcitonina normal",
+    "Baixo risco: observação com retorno em 24 h",
+    "Alto risco: internar e tratar"
+   ],
+   "fala": "Entre um e três meses, a criança em bom estado é avaliada com critérios de baixo risco, como leucócitos entre cinco e quinze mil, urina normal e marcadores inflamatórios baixos. Se for de baixo risco, pode ser acompanhada com retorno em vinte e quatro horas; se não, internar e tratar."
+  },
+  {
+   "rotulo": "3 a 36 meses",
+   "titulo": "De 3 a 36 meses",
+   "destaque": "36 meses",
+   "topicos": [
+    "Vacinação em dia e bom estado: o risco de bacteremia é baixo",
+    "Pesquisar infecção urinária (meninas até 2 anos, meninos até 1 ano)",
+    "Febre acima de 39 °C sem vacinas: hemograma e hemocultura",
+    "Retorno em 24 a 48 h"
+   ],
+   "fala": "Dos três aos trinta e seis meses, com vacinação em dia e bom estado, o risco de bacteremia oculta é baixo. A principal causa oculta é a infecção urinária, que deve ser pesquisada. Sem vacinação adequada e febre alta, peça hemograma e hemocultura. Garanta retorno em vinte e quatro a quarenta e oito horas."
+  },
+  {
+   "rotulo": "Urina",
+   "titulo": "Infecção urinária oculta",
+   "destaque": "oculta",
+   "topicos": [
+    "Coleta por sondagem ou punção para cultura",
+    "Saco coletor só exclui",
+    "Tratamento oral se bom estado: cefalosporina",
+    "Ultrassom de vias urinárias após o 1º episódio febril"
+   ],
+   "fala": "Na suspeita de infecção urinária, colha urina por sondagem ou punção suprapúbica, porque o saco coletor só serve para excluir. Em bom estado, trate por via oral. Após o primeiro episódio febril, faça ultrassom de rins e vias urinárias."
+  }
+ ]
+}

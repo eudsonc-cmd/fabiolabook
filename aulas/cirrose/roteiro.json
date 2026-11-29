@@ -1,0 +1,98 @@
+{
+ "titulo": "Cirrose e suas descompensações",
+ "formato": "slides",
+ "area": 0,
+ "resumo": "Child-Pugh e MELD, ascite e GASA, peritonite bacteriana espontânea, encefalopatia, síndrome hepatorrenal e rastreio de carcinoma.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Cirrose hepática",
+   "destaque": "hepática",
+   "topicos": [
+    "Gravidade: Child-Pugh e MELD",
+    "Ascite",
+    "Peritonite bacteriana espontânea",
+    "Encefalopatia hepática",
+    "Síndrome hepatorrenal"
+   ],
+   "fala": "A cirrose cai principalmente pelas suas descompensações. Vamos ver a gravidade, a ascite, a peritonite bacteriana espontânea, a encefalopatia e a síndrome hepatorrenal.",
+   "img": "../../img/flash/gastro-e-nefro.webp"
+  },
+  {
+   "rotulo": "Gravidade",
+   "titulo": "Child-Pugh e MELD",
+   "destaque": "MELD",
+   "topicos": [
+    "Child: bilirrubina, albumina, INR, ascite, encefalopatia",
+    "Classes A, B e C",
+    "MELD: bilirrubina, INR, creatinina e sódio",
+    "MELD orienta a fila de transplante"
+   ],
+   "fala": "O escore de Child-Pugh usa bilirrubina, albumina, INR, ascite e encefalopatia, e classifica em A, B e C. O MELD usa bilirrubina, INR, creatinina e sódio, e é ele que organiza a fila do transplante hepático."
+  },
+  {
+   "rotulo": "Ascite",
+   "titulo": "Ascite: o que fazer",
+   "destaque": "o que fazer",
+   "topicos": [
+    "Paracentese diagnóstica em toda ascite nova ou internação",
+    "GASA de 1,1 ou mais: hipertensão portal",
+    "Restrição de sódio: 2 g/dia",
+    "Espironolactona e furosemida na proporção 100:40",
+    "Grande volume: albumina 6 a 8 g por litro acima de 5 L"
+   ],
+   "fala": "Toda ascite nova e todo cirrótico internado com ascite fazem paracentese diagnóstica. Gradiente soro-ascite de um vírgula um ou mais indica hipertensão portal. O tratamento é restrição de sódio, espironolactona e furosemida. Na paracentese de grande volume, reponha albumina."
+  },
+  {
+   "rotulo": "Infecção",
+   "titulo": "Peritonite bacteriana espontânea",
+   "destaque": "espontânea",
+   "topicos": [
+    "Neutrófilos no líquido: 250/mm³ ou mais",
+    "Ceftriaxona por 5 a 7 dias",
+    "Albumina 1,5 g/kg no dia 1 e 1 g/kg no dia 3",
+    "Profilaxia secundária após o primeiro episódio",
+    "Vários germes ou glicose baixa: pensar em perfuração"
+   ],
+   "fala": "Na peritonite bacteriana espontânea, o líquido tem duzentos e cinquenta neutrófilos ou mais. Trate com ceftriaxona e albumina, que reduz a síndrome hepatorrenal. Depois do primeiro episódio, mantenha profilaxia. Vários germes ou glicose muito baixa sugerem peritonite secundária."
+  },
+  {
+   "rotulo": "Cérebro",
+   "titulo": "Encefalopatia hepática",
+   "destaque": "hepática",
+   "topicos": [
+    "Confusão, inversão do sono, asterixis",
+    "Procurar o desencadeante: infecção, sangramento, constipação, diurético",
+    "Lactulose: 2 a 3 evacuações por dia",
+    "Rifaximina na recorrência",
+    "Não restringir proteína"
+   ],
+   "fala": "A encefalopatia hepática vai de inversão do sono a coma, com asterixis. Sempre procure o desencadeante, como infecção, sangramento, constipação e excesso de diurético. Trate com lactulose, buscando duas a três evacuações por dia, e rifaximina na recorrência. Não restrinja proteína."
+  },
+  {
+   "rotulo": "Rim",
+   "titulo": "Síndrome hepatorrenal",
+   "destaque": "hepatorrenal",
+   "topicos": [
+    "Lesão renal sem outra causa",
+    "Suspender diuréticos e nefrotóxicos",
+    "Expandir com albumina por 2 dias",
+    "Sem resposta: terlipressina + albumina",
+    "Tratamento definitivo: transplante"
+   ],
+   "fala": "A síndrome hepatorrenal é a lesão renal funcional do cirrótico. Suspenda diuréticos e nefrotóxicos e expanda com albumina. Sem resposta, use terlipressina com albumina. O tratamento definitivo é o transplante."
+  },
+  {
+   "rotulo": "Rastreio",
+   "titulo": "Rastreio no cirrótico",
+   "destaque": "cirrótico",
+   "topicos": [
+    "Ultrassom a cada 6 meses: carcinoma hepatocelular",
+    "Endoscopia para varizes",
+    "Varizes de médio ou grosso calibre: betabloqueador ou ligadura",
+    "Vacinas: hepatite A e B"
+   ],
+   "fala": "Todo cirrótico faz ultrassom a cada seis meses para rastrear carcinoma hepatocelular e endoscopia para procurar varizes. Varizes de médio ou grosso calibre recebem betabloqueador não seletivo ou ligadura."
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "titulo": "Sangramentos da segunda metade da gestação",
+ "formato": "slides",
+ "area": 3,
+ "resumo": "Placenta prévia, descolamento prematuro de placenta, rotura uterina e vasa prévia: como diferenciar e conduzir.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Sangramentos da segunda metade",
+   "destaque": "segunda metade",
+   "topicos": [
+    "Placenta prévia",
+    "Descolamento prematuro de placenta",
+    "Rotura uterina",
+    "Vasa prévia",
+    "O que não fazer"
+   ],
+   "fala": "Os sangramentos da segunda metade da gestação são emergências obstétricas clássicas. Vamos diferenciar placenta prévia, descolamento prematuro de placenta, rotura uterina e vasa prévia.",
+   "img": "../../img/flash/sangramentos.webp"
+  },
+  {
+   "rotulo": "Prévia",
+   "titulo": "Placenta prévia",
+   "destaque": "prévia",
+   "topicos": [
+    "Sangramento indolor, vermelho vivo, de repetição",
+    "Útero relaxado, feto bem",
+    "Fatores: cesárea prévia, multiparidade, idade",
+    "Não fazer toque vaginal",
+    "Diagnóstico: ultrassom transvaginal"
+   ],
+   "fala": "A placenta prévia sangra sem dor, com sangue vermelho vivo, de forma recorrente, com útero relaxado e feto em geral bem. Cesárea prévia é o principal fator de risco. Nunca faça toque vaginal antes de afastar placenta prévia; o diagnóstico é por ultrassom transvaginal."
+  },
+  {
+   "rotulo": "Conduta",
+   "titulo": "Conduta na placenta prévia",
+   "destaque": "placenta prévia",
+   "topicos": [
+    "Pré-termo estável: expectante, corticoide",
+    "Imunoglobulina anti-D se Rh negativo",
+    "Parto programado: 36 a 37 semanas",
+    "Prévia total: cesárea",
+    "Cesárea prévia e prévia anterior: pensar em acretismo"
+   ],
+   "fala": "Na gestante pré-termo e estável, a conduta é expectante, com corticoide e anti-D se Rh negativo. O parto é programado por volta de trinta e seis a trinta e sete semanas, por cesárea se a placenta cobre o orifício. Placenta prévia sobre cicatriz de cesárea levanta suspeita de acretismo."
+  },
+  {
+   "rotulo": "DPP",
+   "titulo": "Descolamento prematuro de placenta",
+   "destaque": "de placenta",
+   "topicos": [
+    "Dor abdominal súbita, sangue escuro",
+    "Útero hipertônico, lenhoso",
+    "Sofrimento ou morte fetal",
+    "Principal fator: hipertensão",
+    "Também: trauma, cocaína, tabagismo"
+   ],
+   "fala": "O descolamento prematuro de placenta causa dor súbita, sangue escuro, útero hipertônico e sofrimento fetal. O principal fator de risco é a hipertensão; trauma, cocaína e tabagismo também. O sangramento visível pode subestimar a perda real."
+  },
+  {
+   "rotulo": "Conduta",
+   "titulo": "Conduta no descolamento",
+   "destaque": "descolamento",
+   "topicos": [
+    "Amniotomia, estabilizar e corrigir coagulação",
+    "Feto vivo: via mais rápida, em geral cesárea",
+    "Feto morto: parto vaginal se a mãe estável",
+    "Risco: coagulação intravascular e útero de Couvelaire"
+   ],
+   "fala": "No descolamento, faça amniotomia, estabilize a mãe e monitore a coagulação. Com feto vivo, a via mais rápida, em geral cesárea. Com feto morto e mãe estável, prefira o parto vaginal. As complicações temidas são a coagulação intravascular disseminada e o útero de Couvelaire."
+  },
+  {
+   "rotulo": "Outros",
+   "titulo": "Rotura uterina e vasa prévia",
+   "destaque": "vasa prévia",
+   "topicos": [
+    "Rotura: dor intensa e parada das contrações",
+    "Subida da apresentação, partes fetais palpáveis",
+    "Sinais de iminência: Bandl e Frommel",
+    "Vasa prévia: sangramento na amniotomia e bradicardia fetal",
+    "Ambas: cesárea de emergência"
+   ],
+   "fala": "A rotura uterina tem dor intensa, parada das contrações e partes fetais palpáveis no abdome; a iminência aparece com os sinais de Bandl e Frommel. Na vasa prévia, o sangramento surge na rotura das membranas, com bradicardia fetal, porque o sangue é do feto. Ambas pedem cesárea de emergência."
+  }
+ ]
+}

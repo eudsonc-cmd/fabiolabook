@@ -1,0 +1,83 @@
+{
+ "titulo": "Assistência ao parto",
+ "formato": "slides",
+ "area": 3,
+ "resumo": "Fases do trabalho de parto, partograma, distócias, mecanismo de parto e manejo ativo do terceiro período.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Assistência ao parto",
+   "destaque": "ao parto",
+   "topicos": [
+    "Fases do trabalho de parto",
+    "Partograma",
+    "Distócias",
+    "Terceiro período",
+    "Boas práticas"
+   ],
+   "fala": "A assistência ao parto é tema central de obstetrícia. Vamos ver as fases, o partograma, as distócias, o terceiro período e as boas práticas recomendadas.",
+   "img": "../../img/flash/parto.webp"
+  },
+  {
+   "rotulo": "Fases",
+   "titulo": "Os quatro períodos",
+   "destaque": "períodos",
+   "topicos": [
+    "1º: dilatação (fase ativa a partir de 5 a 6 cm)",
+    "2º: expulsão, da dilatação total ao nascimento",
+    "3º: dequitação, até 30 minutos",
+    "4º: Greenberg, a primeira hora após a placenta"
+   ],
+   "fala": "O primeiro período é a dilatação, com fase ativa a partir de cinco a seis centímetros. O segundo é a expulsão, da dilatação completa ao nascimento. O terceiro é a dequitação, que dura até trinta minutos. E o quarto, ou período de Greenberg, é a primeira hora após a saída da placenta, de maior risco de hemorragia."
+  },
+  {
+   "rotulo": "Partograma",
+   "titulo": "Partograma",
+   "destaque": "Partograma",
+   "topicos": [
+    "Iniciar na fase ativa",
+    "Linha de alerta e, 4 horas depois, linha de ação",
+    "Dilatação esperada: cerca de 1 cm por hora",
+    "Cruzou a linha de ação: avaliar e intervir"
+   ],
+   "fala": "O partograma começa na fase ativa. A linha de alerta representa a dilatação esperada de cerca de um centímetro por hora, e a linha de ação fica quatro horas à direita. Se a curva cruza a linha de ação, avalie a causa e intervenha."
+  },
+  {
+   "rotulo": "Distócias",
+   "titulo": "Distócias no partograma",
+   "destaque": "no partograma",
+   "topicos": [
+    "Fase ativa prolongada: dilatação lenta; contrações insuficientes, ocitocina",
+    "Parada secundária da dilatação: 2 h sem progredir, desproporção",
+    "Período pélvico prolongado",
+    "Parto taquitócico: tudo em menos de 4 horas"
+   ],
+   "fala": "No partograma, a fase ativa prolongada costuma ser por contrações insuficientes e melhora com ocitocina. A parada secundária da dilatação, duas horas sem progresso com boas contrações, sugere desproporção céfalo-pélvica e cesárea. O parto taquitócico termina em menos de quatro horas."
+  },
+  {
+   "rotulo": "Dequitação",
+   "titulo": "Manejo ativo do terceiro período",
+   "destaque": "terceiro período",
+   "topicos": [
+    "Ocitocina 10 UI IM logo após o nascimento",
+    "Tração controlada do cordão",
+    "Clampeamento tardio do cordão: 1 a 3 minutos",
+    "Massagem uterina e vigilância no 4º período"
+   ],
+   "fala": "O manejo ativo do terceiro período previne hemorragia pós-parto: ocitocina dez unidades intramuscular logo após o nascimento e tração controlada do cordão. No recém-nascido bem, o clampeamento do cordão é tardio, entre um e três minutos."
+  },
+  {
+   "rotulo": "Boas práticas",
+   "titulo": "Boas práticas no parto",
+   "destaque": "no parto",
+   "topicos": [
+    "Acompanhante de livre escolha",
+    "Liberdade de posição e de movimento",
+    "Dieta leve e líquidos permitidos",
+    "Evitar episiotomia de rotina e Kristeller",
+    "Contato pele a pele e amamentação na 1ª hora"
+   ],
+   "fala": "As boas práticas incluem acompanhante de livre escolha, liberdade de posição, líquidos e dieta leve. Não se recomendam episiotomia de rotina nem manobra de Kristeller. Depois do nascimento, contato pele a pele e amamentação na primeira hora."
+  }
+ ]
+}

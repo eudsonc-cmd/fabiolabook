@@ -1,0 +1,86 @@
+{
+ "titulo": "Pré e pós-operatório",
+ "formato": "slides",
+ "area": 1,
+ "resumo": "Risco cardíaco, exames pré-operatórios, medicações a suspender, jejum, febre e complicações pós-operatórias.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Pré e pós-operatório",
+   "destaque": "pós-operatório",
+   "topicos": [
+    "Risco cardiovascular",
+    "Exames: só quando indicados",
+    "Medicações: manter ou suspender",
+    "Febre no pós-operatório",
+    "Complicações frequentes"
+   ],
+   "fala": "A avaliação pré-operatória e as complicações pós-operatórias são cobradas todos os anos em cirurgia. Vamos ao que mais cai.",
+   "img": "../../img/flash/pre-e-pos-operatorio.webp"
+  },
+  {
+   "rotulo": "Risco",
+   "titulo": "Risco cardiovascular",
+   "destaque": "cardiovascular",
+   "topicos": [
+    "Condição cardíaca ativa: adiar cirurgia eletiva",
+    "Índice de risco cardíaco revisado (Lee)",
+    "Capacidade funcional de 4 METs ou mais: segue para cirurgia",
+    "Teste de estresse só se mudar a conduta"
+   ],
+   "fala": "Condições cardíacas ativas, como síndrome coronariana aguda, insuficiência cardíaca descompensada, arritmia grave ou valvopatia grave, adiam a cirurgia eletiva. Fora isso, estime o risco pelo índice de Lee e pela capacidade funcional. Quem sobe dois lances de escada, quatro METs ou mais, segue para a cirurgia."
+  },
+  {
+   "rotulo": "Exames",
+   "titulo": "Exames pré-operatórios",
+   "destaque": "pré-operatórios",
+   "topicos": [
+    "Paciente saudável em cirurgia de baixo risco: nenhum exame de rotina",
+    "Hemoglobina: cirurgia com sangramento esperado",
+    "Creatinina: nefropatia, diabetes, contraste",
+    "ECG: cardiopatia ou cirurgia de risco",
+    "Beta-hCG: mulher em idade fértil"
+   ],
+   "fala": "Exames de rotina não são necessários em pacientes saudáveis para cirurgias de baixo risco. Peça cada exame pela indicação: hemoglobina quando se espera sangramento, creatinina em nefropatas e diabéticos, ECG em cardiopatas, e beta-HCG em mulheres em idade fértil."
+  },
+  {
+   "rotulo": "Remédios",
+   "titulo": "Manter ou suspender",
+   "destaque": "suspender",
+   "topicos": [
+    "Manter: betabloqueador, estatina, anti-hipertensivos na maioria",
+    "IECA e BRA: muitos serviços suspendem no dia",
+    "Metformina e iSGLT2: suspender antes (iSGLT2 3 dias)",
+    "Varfarina: 5 dias antes; anticoagulantes diretos: 1 a 2 dias",
+    "AAS na prevenção secundária: em geral manter"
+   ],
+   "fala": "Mantenha betabloqueador e estatina. Muitos serviços suspendem IECA e BRA no dia da cirurgia. Suspenda metformina e os inibidores de SGLT2, estes três dias antes, pelo risco de cetoacidose. A varfarina sai cinco dias antes; os anticoagulantes diretos, um a dois dias, conforme a função renal."
+  },
+  {
+   "rotulo": "Febre",
+   "titulo": "Febre no pós-operatório",
+   "destaque": "pós-operatório",
+   "topicos": [
+    "Até 48 h: resposta inflamatória ao trauma",
+    "3º a 5º dia: infecção urinária, pneumonia, flebite",
+    "5º a 7º dia: infecção de ferida",
+    "Após 5 a 7 dias: abscesso, fístula, deiscência",
+    "Febre e taquicardia: lembrar de TEP"
+   ],
+   "fala": "A febre segue uma cronologia. Nas primeiras quarenta e oito horas, é em geral inflamatória. Do terceiro ao quinto dia, pense em infecção urinária, pneumonia e flebite. Do quinto ao sétimo, infecção de ferida. Depois, abscesso, fístula ou deiscência de anastomose."
+  },
+  {
+   "rotulo": "Complicações",
+   "titulo": "Complicações frequentes",
+   "destaque": "frequentes",
+   "topicos": [
+    "Íleo prolongado: hidratação, eletrólitos, evitar opioide",
+    "Deiscência de aponeurose: saída de líquido sero-hemático",
+    "Fístula de anastomose: 5º a 7º dia",
+    "Profilaxia de TEV pelo escore de Caprini",
+    "Deambulação precoce"
+   ],
+   "fala": "Entre as complicações, o íleo prolongado melhora com hidratação, correção de eletrólitos e menos opioide. Saída de líquido sero-hemático pela ferida sugere deiscência da aponeurose. A fístula de anastomose aparece entre o quinto e o sétimo dia. Faça profilaxia de tromboembolismo pelo escore de Caprini e estimule a deambulação precoce."
+  }
+ ]
+}

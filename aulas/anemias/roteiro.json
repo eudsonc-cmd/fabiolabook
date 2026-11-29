@@ -1,0 +1,96 @@
+{
+ "titulo": "Anemias",
+ "formato": "slides",
+ "area": 0,
+ "resumo": "Classificação pelo VCM, ferropriva, megaloblástica, hemolíticas, anemia de doença crônica e transfusão.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Anemias",
+   "destaque": "Anemias",
+   "topicos": [
+    "Classificar pelo VCM",
+    "Ferropriva",
+    "Megaloblástica",
+    "Hemolíticas",
+    "Quando transfundir"
+   ],
+   "fala": "Anemia é um dos temas mais cobrados de clínica. Vamos classificar pelo VCM, ver a ferropriva, a megaloblástica, as hemolíticas e quando transfundir.",
+   "img": "../../img/flash/hematologia-e-reumatologia.webp"
+  },
+  {
+   "rotulo": "Classificação",
+   "titulo": "Comece pelo VCM",
+   "destaque": "VCM",
+   "topicos": [
+    "Micro: ferropriva, talassemia, doença crônica",
+    "Normo: doença crônica, renal, sangramento agudo",
+    "Macro: B12, folato, álcool, hipotireoidismo",
+    "Reticulócitos: medula responde ou não"
+   ],
+   "fala": "Comece pelo VCM. Microcítica sugere ferropriva, talassemia ou doença crônica. Normocítica, doença crônica, renal ou sangramento agudo. Macrocítica, deficiência de B12 ou folato, álcool e hipotireoidismo. Os reticulócitos dizem se a medula está respondendo."
+  },
+  {
+   "rotulo": "Ferro",
+   "titulo": "Anemia ferropriva",
+   "destaque": "ferropriva",
+   "topicos": [
+    "Ferritina baixa: o exame mais específico",
+    "RDW alto, transferrina alta, saturação baixa",
+    "Homem ou pós-menopausa: investigar o tubo digestivo",
+    "Sulfato ferroso: 60 a 120 mg de ferro elementar/dia",
+    "Ferro EV: intolerância, falha ou má absorção"
+   ],
+   "fala": "Na anemia ferropriva, a ferritina baixa é o exame mais específico, com RDW e transferrina altos. Em homem ou mulher após a menopausa, investigue o tubo digestivo com endoscopia e colonoscopia. Trate com ferro oral; ferro venoso se intolerância ou falha."
+  },
+  {
+   "rotulo": "Crônica",
+   "titulo": "Doença crônica ou talassemia",
+   "destaque": "talassemia",
+   "topicos": [
+    "Doença crônica: ferritina normal ou alta, transferrina baixa",
+    "Talassemia menor: microcitose acentuada com hemácias normais ou altas",
+    "Índice de Mentzer abaixo de 13",
+    "Eletroforese: HbA2 elevada na beta"
+   ],
+   "fala": "Na anemia de doença crônica, a ferritina é normal ou alta e a transferrina baixa. Na talassemia menor, a microcitose é intensa com número de hemácias normal ou alto e índice de Mentzer abaixo de treze. A eletroforese mostra HbA2 aumentada na beta talassemia."
+  },
+  {
+   "rotulo": "Macro",
+   "titulo": "Megaloblástica",
+   "destaque": "Megaloblástica",
+   "topicos": [
+    "B12: alterações neurológicas, metformina, IBP, veganos",
+    "Folato: álcool, gestação, desnutrição",
+    "Neutrófilos hipersegmentados",
+    "Repor B12 antes ou junto do folato"
+   ],
+   "fala": "Na anemia megaloblástica há neutrófilos hipersegmentados. A falta de B12 dá alterações neurológicas e aparece em usuários de metformina e IBP, veganos e na anemia perniciosa. A de folato aparece no alcoolismo e na gestação. Nunca reponha só folato se houver deficiência de B12."
+  },
+  {
+   "rotulo": "Hemólise",
+   "titulo": "Anemias hemolíticas",
+   "destaque": "hemolíticas",
+   "topicos": [
+    "Reticulócitos altos, LDH alto, haptoglobina baixa",
+    "Bilirrubina indireta elevada",
+    "Coombs direto positivo: autoimune",
+    "Esferócitos: esferocitose ou autoimune",
+    "Esquizócitos: microangiopatia (PTT, SHU)"
+   ],
+   "fala": "Na hemólise, os reticulócitos e o LDH sobem, a haptoglobina cai e a bilirrubina indireta aumenta. Coombs direto positivo indica causa autoimune. Esquizócitos no sangue periférico apontam microangiopatia, como púrpura trombocitopênica trombótica e síndrome hemolítico-urêmica."
+  },
+  {
+   "rotulo": "Transfusão",
+   "titulo": "Quando transfundir",
+   "destaque": "transfundir",
+   "topicos": [
+    "Hemoglobina abaixo de 7 na maioria",
+    "Abaixo de 8: coronariopata, cirurgia cardíaca",
+    "Sangramento ativo com instabilidade: não esperar o número",
+    "1 concentrado sobe cerca de 1 g/dL"
+   ],
+   "fala": "A transfusão é restritiva: em geral com hemoglobina abaixo de sete, ou oito no coronariopata. No sangramento ativo com instabilidade, não espere o número. Cada concentrado de hemácias eleva cerca de um grama por decilitro."
+  }
+ ]
+}
