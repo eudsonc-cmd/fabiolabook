@@ -12,7 +12,7 @@ DB.aulas = [
   { i: "sus", n: "SUS e atenção primária", a: 4, tipo: "Slides narrados", dur: 134,
     d: "Princípios do SUS, Leis 8.080 e 8.142, atributos de Starfield, Saúde da Família, níveis de prevenção e notificação.",
     v: "aulas/sus/aula.mp4", p: "aulas/sus/index.html" },
-  { i: "sca", n: "Síndrome coronariana aguda", a: 0, tipo: "Slides narrados", dur: 145,
+  { i: "sca", n: "Síndrome coronariana aguda", a: 0, tipo: "Slides narrados", dur: 147,
     d: "ECG na porta, topografia do infarto, terapia inicial, reperfusão, contraindicações à trombólise e complicações.",
     v: "aulas/sca/aula.mp4", p: "aulas/sca/index.html" },
   { i: "avc", n: "AVC isquêmico agudo", a: 0, tipo: "Slides narrados", dur: 142,
