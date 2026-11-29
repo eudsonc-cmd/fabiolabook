@@ -1,0 +1,97 @@
+{
+ "titulo": "Sífilis na gestação e congênita",
+ "formato": "slides",
+ "area": 3,
+ "resumo": "Rastreio no pré-natal, interpretação dos testes, penicilina benzatina, tratamento adequado e conduta no recém-nascido.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Sífilis na gestação",
+   "destaque": "gestação",
+   "topicos": [
+    "Rastreio no pré-natal",
+    "Testes treponêmicos e não treponêmicos",
+    "Tratamento com penicilina benzatina",
+    "Seguimento com VDRL",
+    "Recém-nascido exposto"
+   ],
+   "fala": "A sífilis na gestação é tema de obstetrícia, pediatria e preventiva ao mesmo tempo. Vamos ver o rastreio, os testes, o tratamento, o seguimento e a conduta no recém-nascido.",
+   "img": "../../img/flash/pre-natal.webp"
+  },
+  {
+   "rotulo": "Rastreio",
+   "titulo": "Quando testar",
+   "destaque": "testar",
+   "topicos": [
+    "1ª consulta, 3º trimestre e parto",
+    "Também em abortamento e exposição de risco",
+    "Teste rápido: começa pelo treponêmico",
+    "Positivo: tratar já e colher VDRL",
+    "Notificação compulsória"
+   ],
+   "fala": "Teste a gestante na primeira consulta, no terceiro trimestre e no parto, além de abortamento e exposição de risco. Com teste rápido treponêmico positivo, trate na hora, sem esperar o VDRL. É doença de notificação compulsória."
+  },
+  {
+   "rotulo": "Testes",
+   "titulo": "Treponêmico e não treponêmico",
+   "destaque": "não treponêmico",
+   "topicos": [
+    "Treponêmico: confirma, fica positivo para sempre",
+    "VDRL: titula, serve para seguimento",
+    "VDRL baixo com treponêmico positivo: cicatriz ou ativa",
+    "Na gestante sem tratamento prévio documentado: tratar"
+   ],
+   "fala": "O teste treponêmico confirma a infecção e fica positivo para sempre. O VDRL, não treponêmico, dá títulos e acompanha o tratamento. Na gestante com treponêmico positivo sem tratamento prévio documentado, trate."
+  },
+  {
+   "rotulo": "Tratamento",
+   "titulo": "Penicilina benzatina",
+   "destaque": "benzatina",
+   "topicos": [
+    "Primária, secundária, latente recente: 2,4 milhões UI dose única",
+    "Latente tardia ou ignorada, terciária: 3 doses semanais",
+    "Intervalo de 7 dias; passou de 9 dias: reiniciar",
+    "Alergia: dessensibilizar; só penicilina trata o feto",
+    "Tratar a parceria sexual"
+   ],
+   "fala": "O tratamento é penicilina benzatina. Na sífilis recente, dois milhões e quatrocentas mil unidades, dose única. Na latente tardia ou de tempo ignorado, três doses semanais; o intervalo ideal é de sete dias, e se passar de nove, reinicie. Na alergia, dessensibilize, porque só a penicilina trata o feto. Trate também a parceria."
+  },
+  {
+   "rotulo": "Seguimento",
+   "titulo": "VDRL mensal",
+   "destaque": "mensal",
+   "topicos": [
+    "VDRL mensal na gestante",
+    "Resposta: queda de 2 diluições",
+    "Subida de 2 diluições: reinfecção ou falha",
+    "Retratar após descartar neurossífilis"
+   ],
+   "fala": "Na gestante, o VDRL é mensal. Espera-se queda de duas diluições. Se subir duas diluições, considere reinfecção ou falha e retrate."
+  },
+  {
+   "rotulo": "Bebê",
+   "titulo": "Recém-nascido exposto",
+   "destaque": "exposto",
+   "topicos": [
+    "VDRL do bebê (sangue periférico) e da mãe no parto",
+    "Mãe adequadamente tratada e bebê bem: seguimento",
+    "Mãe não tratada: investigar o bebê",
+    "Hemograma, raio X de ossos longos, líquor",
+    "Penicilina cristalina 10 dias se neurossífilis ou alteração"
+   ],
+   "fala": "No parto, colha VDRL da mãe e do recém-nascido em sangue periférico. Se a mãe foi adequadamente tratada e o bebê está bem, com VDRL não maior que o materno, faça seguimento. Se a mãe não foi tratada adequadamente, investigue com hemograma, raio X de ossos longos e líquor, e trate com penicilina por dez dias."
+  },
+  {
+   "rotulo": "Congênita",
+   "titulo": "Sinais da sífilis congênita",
+   "destaque": "congênita",
+   "topicos": [
+    "Precoce: hepatoesplenomegalia, pênfigo palmoplantar",
+    "Rinite sanguinolenta, pseudoparalisia de Parrot",
+    "Tardia: dentes de Hutchinson, tíbia em sabre",
+    "Nariz em sela, ceratite, surdez"
+   ],
+   "fala": "A sífilis congênita precoce mostra hepatoesplenomegalia, lesões palmoplantares, rinite sanguinolenta e pseudoparalisia de Parrot. A tardia, depois dos dois anos, dá dentes de Hutchinson, tíbia em sabre, nariz em sela, ceratite e surdez."
+  }
+ ]
+}

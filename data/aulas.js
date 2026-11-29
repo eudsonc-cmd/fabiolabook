@@ -80,5 +80,11 @@ DB.aulas = [
     v: "aulas/queimaduras/aula.mp4", p: "aulas/queimaduras/index.html" },
   { i: "exantemas", n: "Doenças exantemáticas", a: 2, tipo: "Slides narrados", dur: 102,
     d: "Sarampo, rubéola, eritema infeccioso, exantema súbito, escarlatina, varicela e Kawasaki: pistas que diferenciam.",
-    v: "aulas/exantemas/aula.mp4", p: "aulas/exantemas/index.html" }
+    v: "aulas/exantemas/aula.mp4", p: "aulas/exantemas/index.html" },
+  { i: "ictericia", n: "Icterícia neonatal", a: 2, tipo: "Slides narrados", dur: 94,
+    d: "Fisiológica ou patológica, icterícia precoce, incompatibilidades, fototerapia, exsanguíneo e colestase neonatal.",
+    v: "aulas/ictericia/aula.mp4", p: "aulas/ictericia/index.html" },
+  { i: "sifilis", n: "Sífilis na gestação e congênita", a: 3, tipo: "Slides narrados", dur: 107,
+    d: "Rastreio no pré-natal, interpretação dos testes, penicilina benzatina, tratamento adequado e conduta no recém-nascido.",
+    v: "aulas/sifilis/aula.mp4", p: "aulas/sifilis/index.html" }
 ];

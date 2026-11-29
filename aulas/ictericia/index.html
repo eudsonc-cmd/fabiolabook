@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Icterícia neonatal · FabíolaBook</title>
+<link rel="stylesheet" href="../_comum/fonts/fonts.css">
+<script>document.documentElement.classList.toggle('video', new URLSearchParams(location.search).get('video') === '1');</script>
+<style>
+  :root {
+    color-scheme: light;
+    --marinho: #233e50;
+    --verde: #33776d;
+    --ouro: #916027;
+    --papel: #fffefa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--marinho); background: #e2ece7; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .interface {
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: 10px;
+    padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  }
+  .visor { width: 100%; min-height: 0; display: grid; place-items: center; }
+  .moldura { position: relative; overflow: hidden; border-radius: 18px; box-shadow: 0 16px 48px #244a3b24; }
+  .palco {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    transform-origin: top left;
+    background: radial-gradient(ellipse at 100% 6%, #f5eedb, transparent 48%), linear-gradient(155deg, #e3eeea, #e6eff2);
+  }
+  .video, .video body, .video .interface, .video .visor, .video .moldura {
+    width: 1080px;
+    height: 1920px;
+    margin: 0;
+    padding: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .video .controles, .controles[hidden] { display: none; }
+  .marca {
+    position: absolute;
+    top: 106px;
+    left: 96px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    color: var(--verde);
+  }
+  .marca svg { width: 36px; height: 36px; }
+  .ornamento { position: absolute; top: 0; right: 0; width: 277px; height: 211px; }
+  .cena { position: absolute; inset: 211px 64px 222px; visibility: hidden; }
+  .cartao {
+    height: 100%;
+    padding: 74px 66px 64px;
+    border-radius: 48px;
+    background: var(--papel);
+    border: 1px solid #ffffff;
+    box-shadow: 0 20px 54px #244a3b15;
+  }
+  .rotulo {
+    margin: 0 0 24px;
+    color: var(--verde);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font: 600 100px/.94 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -.035em;
+  }
+  h1 em { display: block; color: var(--ouro); font-weight: 600; }
+  .topicos { margin: 51px 0 0; padding: 0; list-style: none; border-top: 1px solid #dbe6e0; }
+  .topicos li {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    gap: 25px;
+    align-items: baseline;
+    padding: 25px 0;
+    border-bottom: 1px solid #dbe6e0;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.24;
+    overflow-wrap: break-word;
+  }
+  .topicos li::before {
+    content: '';
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #649e8d;
+    transform: translateY(-.19em);
+  }
+  .topicos.densa li { padding: 20px 0; font-size: 43px; }
+  .cartao.com-imagem {
+    display: flex;
+    flex-direction: column;
+    padding: 46px 60px;
+  }
+  .com-imagem .rotulo { margin-bottom: 16px; }
+  .com-imagem h1 { font-size: 84px; }
+  .ilustracao {
+    display: block;
+    width: 100%;
+    height: 360px;
+    min-height: 0;
+    margin-top: 28px;
+    border-radius: 28px;
+    object-fit: cover;
+  }
+  .ilustracao.capa { height: 480px; }
+  .com-imagem .topicos { flex-shrink: 0; margin-top: 24px; }
+  .com-imagem .topicos li { padding: 15px 0; font-size: 44px; }
+  .com-imagem .topicos.densa li { padding: 12px 0; font-size: 39px; }
+  .rodape { position: absolute; inset: auto 96px 104px; }
+  .capitulos { display: flex; gap: 12px; }
+  .capitulos span {
+    flex: 1;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #ceded7;
+  }
+  .capitulos i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--verde);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .pagina {
+    display: block;
+    margin-top: 23px;
+    color: var(--verde);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: .11em;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(100%, 420px);
+    padding: 5px 14px 5px 5px;
+    border-radius: 28px;
+    background: var(--papel);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    color: white;
+    background: var(--verde);
+    cursor: pointer;
+  }
+  button svg { width: 18px; height: 18px; fill: currentColor; }
+  button[data-ativo="true"] .tocar, button[data-ativo="false"] .pausar { display: none; }
+  input { flex: 1; min-width: 0; accent-color: var(--verde); cursor: pointer; }
+  output { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .aviso { position: absolute; bottom: 82px; margin: 0 12px; padding: 10px 14px; border-radius: 12px; background: var(--papel); }
+  .aviso:empty { display: none; }
+</style>
+</head>
+<body>
+<main class="interface" aria-label="Aula narrada: Icterícia neonatal">
+  <div class="visor">
+    <div class="moldura">
+      <div class="palco">
+        <div class="marca">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6c-4-3-9-3-14-1v22c5-2 10-2 14 1 4-3 9-3 14-1V5c-5-2-10-2-14 1Zm0 0v22"/>
+          </svg>
+          FabíolaBook
+        </div>
+        <svg class="ornamento" viewBox="0 0 277 211" fill="none" aria-hidden="true">
+          <path d="M84 0a193 193 0 0 0 193 193M116 0a161 161 0 0 0 161 161M148 0a129 129 0 0 0 129 129" stroke="#a5c5b9" stroke-width="2"/>
+          <circle cx="169" cy="70" r="6" fill="#bb925e"/>
+        </svg>
+        <footer class="rodape" aria-hidden="true">
+          <div class="capitulos"></div>
+          <span class="pagina"></span>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <div class="controles" hidden>
+    <button type="button" data-ativo="false" aria-label="Reproduzir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tocar" d="M8 4v16l13-8z"/><path class="pausar" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+    </button>
+    <input type="range" aria-label="Posição na aula" min="0" value="0" step="0.01">
+    <output aria-hidden="true">0:00</output>
+  </div>
+  <div class="aviso" role="status"></div>
+</main>
+<script src="../_comum/gsap.min.js"></script>
+<script src="tempos.js"></script>
+<!-- Cópia dos textos exibidos para abertura direta pelo sistema de arquivos. -->
+<script type="application/json" id="roteiro-local">
+[{"rotulo": "Aula", "titulo": "Icterícia neonatal", "destaque": "neonatal", "topicos": ["Fisiológica ou patológica", "Sinais de alarme", "Causas mais cobradas", "Fototerapia e exsanguíneo", "Colestase: não perder"], "fala": "A icterícia neonatal é muito comum, mas algumas formas são graves. Vamos separar a fisiológica da patológica, ver as causas, a fototerapia e a colestase neonatal.", "img": "../../img/flash/neonatologia.webp"}, {"rotulo": "Fisiológica", "titulo": "Quando é fisiológica", "destaque": "fisiológica", "topicos": ["Surge após 24 horas de vida", "Pico entre o 3º e o 5º dia no termo", "Bilirrubina indireta", "Bom estado geral", "Some em até 2 semanas"], "fala": "A icterícia fisiológica aparece depois de vinte e quatro horas de vida, tem pico entre o terceiro e o quinto dia, é de bilirrubina indireta e o bebê está bem. No termo, desaparece em até duas semanas."}, {"rotulo": "Alarme", "titulo": "Sinais de icterícia patológica", "destaque": "patológica", "topicos": ["Antes de 24 horas de vida", "Subida rápida da bilirrubina", "Bilirrubina direta elevada", "Dura mais de 2 semanas", "Bebê com mau estado geral"], "fala": "Pense em icterícia patológica quando aparece antes de vinte e quatro horas, sobe rápido, tem bilirrubina direta elevada, dura mais de duas semanas no termo ou o bebê está doente."}, {"rotulo": "Causas", "titulo": "Hemólise e aleitamento", "destaque": "aleitamento", "topicos": ["Incompatibilidade Rh: mãe negativa, Coombs direto positivo", "ABO: mãe O, filho A ou B, mais comum e mais leve", "Deficiência de G6PD, esferocitose", "Pouco leite: primeira semana", "Leite materno: tardia, sem suspender amamentação"], "fala": "As incompatibilidades sanguíneas são as causas clássicas: Rh, com mãe Rh negativo e Coombs direto positivo, e ABO, mãe O com filho A ou B, mais comum e mais leve. Na primeira semana, a icterícia por pouco aleitamento. A do leite materno é tardia e não exige suspender a amamentação."}, {"rotulo": "Tratamento", "titulo": "Fototerapia", "destaque": "Fototerapia", "topicos": ["Indicação por curvas: idade em horas e fatores de risco", "Prematuridade e hemólise baixam o limiar", "Olhos protegidos, hidratação, amamentação mantida", "Bronze baby se bilirrubina direta alta"], "fala": "A fototerapia é indicada pelas curvas que cruzam a bilirrubina com a idade em horas e os fatores de risco. Prematuridade e hemólise reduzem o limiar. Proteja os olhos e mantenha a amamentação."}, {"rotulo": "Grave", "titulo": "Exsanguineotransfusão e kernicterus", "destaque": "kernicterus", "topicos": ["Bilirrubina em nível de exsanguíneo pela curva", "Sinais de encefalopatia bilirrubínica", "Hipertonia, opistótono, choro agudo", "Sequela: kernicterus"], "fala": "Quando a bilirrubina atinge o nível de exsanguineotransfusão pela curva, ou há sinais de encefalopatia, como hipertonia, opistótono e choro agudo, faz-se a troca de sangue. A sequela é o kernicterus."}, {"rotulo": "Colestase", "titulo": "Fezes claras: urgência", "destaque": "urgência", "topicos": ["Bilirrubina direta elevada", "Acolia fecal e colúria", "Atresia de vias biliares", "Cirurgia de Kasai antes de 60 dias", "Usar a escala de cor das fezes"], "fala": "Icterícia com bilirrubina direta, fezes claras e urina escura é colestase e é urgência. A principal causa a não perder é a atresia de vias biliares, cuja cirurgia de Kasai tem melhor resultado antes de sessenta dias de vida."}]
+</script>
+<script>
+'use strict';
+
+const video = document.documentElement.classList.contains('video');
+const palco = document.querySelector('.palco');
+const aviso = document.querySelector('.aviso');
+const pagina = document.querySelector('.pagina');
+const capitulos = document.querySelector('.capitulos');
+const tempos = window.TEMPOS;
+const limites = [0];
+for (const tempo of tempos) limites.push(Math.round((limites.at(-1) + tempo) * 100) / 100);
+const fimNarracao = limites.at(-1);
+window.DURACAO = fimNarracao + 1.5;
+
+const linha = gsap.timeline({ paused: true });
+const slides = [];
+const movimentoReduzido = !video && matchMedia('(prefers-reduced-motion: reduce)');
+const destaques = [];
+
+function indiceDoSlide(tempo) {
+  const proximo = limites.findIndex(limite => limite > tempo);
+  return proximo < 0 ? tempos.length - 1 : proximo - 1;
+}
+
+function renderizar(tempo) {
+  const posicao = gsap.utils.clamp(0, window.DURACAO, Number(tempo) || 0);
+  linha.seek(posicao);
+  const indice = indiceDoSlide(posicao);
+  slides.forEach((slide, ordem) => {
+    slide.style.visibility = ordem === indice ? 'visible' : 'hidden';
+  });
+  pagina.textContent = String(indice + 1).padStart(2, '0') + ' / ' + String(tempos.length).padStart(2, '0');
+}
+
+window.seek = renderizar;
+
+function montarSlides(cenas) {
+  linha.clear();
+  slides.splice(0).forEach(cena => cena.remove());
+  capitulos.replaceChildren();
+  const animar = !movimentoReduzido?.matches;
+  const imagens = [];
+
+  cenas.forEach(({ rotulo, titulo, topicos, img }, indice) => {
+    const cena = document.createElement('section');
+    cena.className = 'cena';
+    cena.innerHTML = '<div class="cartao"><p class="rotulo"></p><h1></h1><ul class="topicos" role="list"></ul></div>';
+    cena.querySelector('.rotulo').textContent = rotulo;
+    const cabecalho = cena.querySelector('h1');
+    const destaque = cenas[indice].destaque ?? destaques[indice] ?? "";
+    if (destaque && titulo.endsWith(' ' + destaque)) {
+      const enfase = document.createElement('em');
+      enfase.textContent = destaque;
+      cabecalho.append(titulo.slice(0, -destaque.length), enfase);
+    } else {
+      cabecalho.textContent = titulo;
+    }
+    const lista = cena.querySelector('.topicos');
+    const cartao = cena.firstElementChild;
+    if (img) {
+      const imagem = document.createElement('img');
+      imagem.className = indice === 0 ? 'ilustracao capa' : 'ilustracao';
+      imagem.alt = '';
+      imagem.src = img;
+      cartao.classList.add('com-imagem');
+      lista.before(imagem);
+      imagens.push(imagem);
+    }
+    lista.classList.toggle('densa', topicos.length > 5);
+    const itens = topicos.map(topico => {
+      const item = document.createElement('li');
+      const texto = document.createElement('span');
+      texto.textContent = topico;
+      item.append(texto);
+      lista.append(item);
+      return item;
+    });
+    palco.insertBefore(cena, palco.querySelector('.rodape'));
+    slides.push(cena);
+
+    const segmento = document.createElement('span');
+    const preenchimento = document.createElement('i');
+    segmento.append(preenchimento);
+    capitulos.append(segmento);
+
+    const inicio = limites[indice];
+    const duracao = tempos[indice];
+    if (animar && indice > 0) {
+      linha.fromTo(cartao, { opacity: .7, y: 14 }, {
+        opacity: 1, y: 0, duration: .3, ease: 'power2.out', immediateRender: false
+      }, inicio);
+    }
+    gsap.set(itens, { autoAlpha: 0, y: animar ? 12 : 0 });
+    itens.forEach((item, ordem) => {
+      const entrada = inicio + .24 + ordem * (duracao * .64 - .24) / Math.max(1, itens.length - 1);
+      if (animar) {
+        linha.to(item, { autoAlpha: 1, y: 0, duration: .28, ease: 'power2.out' }, entrada);
+      } else {
+        linha.set(item, { autoAlpha: 1 }, entrada);
+      }
+    });
+    linha.to(preenchimento, { scaleX: 1, duration: duracao, ease: 'none' }, inicio);
+  });
+  // Estende a timeline durante a permanência do último quadro.
+  linha.to({}, { duration: 1.5 }, fimNarracao);
+  return imagens;
+}
+
+function configurarReprodutor(cenas) {
+  const visor = document.querySelector('.visor');
+  const moldura = document.querySelector('.moldura');
+  const controles = document.querySelector('.controles');
+  const botao = controles.querySelector('button');
+  const barra = controles.querySelector('input');
+  const relogio = controles.querySelector('output');
+
+  const audio = new Audio();
+  audio.preload = 'auto';
+  barra.max = window.DURACAO;
+  let posicao = 0;
+  let faixa = -1;
+  let ativo = false;
+  let quadro = 0;
+  let sessao = 0;
+  let inicioCauda = 0;
+
+  function ajustarPalco() {
+    const escala = Math.min(visor.clientWidth / 1080, visor.clientHeight / 1920);
+    moldura.style.width = 1080 * escala + 'px';
+    moldura.style.height = 1920 * escala + 'px';
+    palco.style.transform = 'scale(' + escala + ')';
+  }
+
+  function mostrar(tempo) {
+    posicao = Math.min(tempo, window.DURACAO);
+    renderizar(posicao);
+    barra.value = posicao;
+    const segundos = Math.floor(posicao);
+    const texto = Math.floor(segundos / 60) + ':' + String(segundos % 60).padStart(2, '0');
+    relogio.textContent = texto;
+    barra.setAttribute('aria-valuetext', texto);
+  }
+
+  function estadoReproducao(valor) {
+    ativo = valor;
+    botao.dataset.ativo = String(valor);
+    botao.setAttribute('aria-label', valor ? 'Pausar' : 'Reproduzir');
+  }
+
+  function pausar() {
+    ++sessao;
+    estadoReproducao(false);
+    cancelAnimationFrame(quadro);
+    audio.pause();
+  }
+
+  function prepararFaixa() {
+    const indice = indiceDoSlide(posicao);
+    if (indice !== faixa) {
+      faixa = indice;
+      audio.src = 'voz/c' + faixa + '.mp3';
+    }
+    const proporcao = (posicao - limites[faixa]) / tempos[faixa];
+    audio.currentTime = proporcao * (Number.isFinite(audio.duration) ? audio.duration : tempos[faixa]);
+  }
+
+  function atualizar(agora) {
+    if (!ativo) return;
+    if (posicao >= fimNarracao) {
+      mostrar(fimNarracao + (agora - inicioCauda) / 1000);
+      if (posicao >= window.DURACAO) {
+        pausar();
+        return;
+      }
+    } else if (!audio.seeking) {
+      const duracao = Number.isFinite(audio.duration) ? audio.duration : tempos[faixa];
+      const tempoLocal = audio.currentTime / duracao * tempos[faixa];
+      mostrar(limites[faixa] + Math.min(tempoLocal, tempos[faixa] - .001));
+    }
+    quadro = requestAnimationFrame(atualizar);
+  }
+
+  async function reproduzir() {
+    const tentativa = ++sessao;
+    aviso.textContent = '';
+    estadoReproducao(true);
+    if (posicao >= fimNarracao) {
+      inicioCauda = performance.now() - (posicao - fimNarracao) * 1000;
+    } else {
+      prepararFaixa();
+      try {
+        await audio.play();
+      } catch {
+        if (tentativa === sessao) {
+          pausar();
+          aviso.textContent = 'Não foi possível reproduzir a narração.';
+        }
+        return;
+      }
+    }
+    if (tentativa === sessao) quadro = requestAnimationFrame(atualizar);
+  }
+
+  audio.addEventListener('ended', () => {
+    if (!ativo || !audio.ended) return;
+    pausar();
+    mostrar(limites[faixa + 1]);
+    reproduzir();
+  });
+
+  audio.addEventListener('error', () => {
+    if (!ativo || !audio.error) return;
+    pausar();
+    aviso.textContent = 'Não foi possível carregar a narração.';
+  });
+
+  botao.addEventListener('click', () => {
+    if (ativo) {
+      pausar();
+    } else {
+      if (posicao >= window.DURACAO) mostrar(0);
+      reproduzir();
+    }
+  });
+
+  barra.addEventListener('input', () => {
+    const retomar = ativo;
+    pausar();
+    mostrar(Number(barra.value));
+    if (retomar && posicao < window.DURACAO) reproduzir();
+  });
+
+  movimentoReduzido.addEventListener('change', () => {
+    montarSlides(cenas);
+    mostrar(posicao);
+  });
+  controles.hidden = false;
+  ajustarPalco();
+  new ResizeObserver(ajustarPalco).observe(visor);
+  mostrar(0);
+}
+
+async function carregarRoteiro() {
+  if (location.protocol === 'file:') {
+    return JSON.parse(document.querySelector('#roteiro-local').textContent);
+  }
+  const resposta = await fetch('roteiro.json');
+  if (!resposta.ok) throw new Error('Falha ao carregar o roteiro.');
+  return (await resposta.json()).cenas;
+}
+
+window.pronto = (async () => {
+  const cenas = await carregarRoteiro();
+  if (cenas.length !== tempos.length) throw new Error('O roteiro e os tempos têm quantidades diferentes de slides.');
+  const imagens = montarSlides(cenas);
+  renderizar(0);
+  // Uma ilustração que não carrega some do slide, sem travar a aula.
+  await Promise.all([document.fonts.ready, ...imagens.map(imagem => imagem.decode().catch(() => imagem.remove()))]);
+  if (!video) configurarReprodutor(cenas);
+})();
+window.pronto.catch(() => { aviso.textContent = 'Não foi possível carregar a aula.'; });
+</script>
+</body>
+</html>
