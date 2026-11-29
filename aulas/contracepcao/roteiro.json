@@ -1,0 +1,86 @@
+{
+ "titulo": "Contracepção",
+ "formato": "slides",
+ "area": 3,
+ "resumo": "Métodos de longa duração, critérios da OMS, contraindicações ao estrogênio, situações especiais e contracepção de emergência.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Contracepção",
+   "destaque": "Contracepção",
+   "topicos": [
+    "Métodos mais eficazes",
+    "Critérios de elegibilidade da OMS",
+    "Quando o estrogênio é proibido",
+    "Situações especiais",
+    "Contracepção de emergência"
+   ],
+   "fala": "Contracepção é tema frequente em ginecologia. Vamos ver os métodos mais eficazes, os critérios da OMS, as contraindicações ao estrogênio, situações especiais e a contracepção de emergência.",
+   "img": "../../img/flash/ginecologia.webp"
+  },
+  {
+   "rotulo": "Eficácia",
+   "titulo": "LARC: os mais eficazes",
+   "destaque": "mais eficazes",
+   "topicos": [
+    "DIU de cobre: até 10 anos",
+    "DIU de levonorgestrel",
+    "Implante de etonogestrel: 3 anos",
+    "Podem ser usados por adolescentes e nulíparas",
+    "Não dependem da usuária"
+   ],
+   "fala": "Os métodos reversíveis de longa duração são os mais eficazes porque não dependem da usuária: DIU de cobre, DIU hormonal e implante. Podem ser usados por adolescentes e nulíparas."
+  },
+  {
+   "rotulo": "OMS",
+   "titulo": "Critérios de elegibilidade",
+   "destaque": "elegibilidade",
+   "topicos": [
+    "Categoria 1: sem restrição",
+    "Categoria 2: vantagens superam riscos",
+    "Categoria 3: riscos superam vantagens",
+    "Categoria 4: risco inaceitável, não usar"
+   ],
+   "fala": "Os critérios de elegibilidade da OMS vão de um a quatro. Na categoria um, não há restrição; na dois, as vantagens superam os riscos; na três, os riscos superam; e na quatro, o risco é inaceitável e o método não deve ser usado."
+  },
+  {
+   "rotulo": "Estrogênio",
+   "titulo": "Quando o estrogênio é proibido",
+   "destaque": "proibido",
+   "topicos": [
+    "35 anos ou mais e 15 cigarros/dia ou mais",
+    "Enxaqueca com aura",
+    "Trombose ou trombofilia, AVC, coronariopatia",
+    "Hipertensão 160/100 ou mais",
+    "Amamentando até 6 semanas pós-parto",
+    "Câncer de mama atual"
+   ],
+   "fala": "O estrogênio é categoria quatro em mulheres de trinta e cinco anos ou mais que fumam quinze cigarros ou mais por dia, na enxaqueca com aura, em trombose, AVC e coronariopatia, na hipertensão grave, nas primeiras seis semanas de amamentação e no câncer de mama atual."
+  },
+  {
+   "rotulo": "Especiais",
+   "titulo": "Situações especiais",
+   "destaque": "especiais",
+   "topicos": [
+    "Amamentação: métodos só de progestagênio ou DIU",
+    "Epilepsia com indutores enzimáticos: preferir DIU ou injetável",
+    "Obesidade: progestagênio ou DIU",
+    "Pós-aborto: pode iniciar qualquer método no dia"
+   ],
+   "fala": "Na amamentação, prefira métodos só de progestagênio ou DIU. Com anticonvulsivantes indutores enzimáticos, a pílula perde eficácia: prefira DIU ou injetável. Após um aborto, qualquer método pode começar no mesmo dia."
+  },
+  {
+   "rotulo": "Emergência",
+   "titulo": "Contracepção de emergência",
+   "destaque": "de emergência",
+   "topicos": [
+    "Levonorgestrel 1,5 mg dose única",
+    "Até 72 h; eficácia menor até 120 h",
+    "DIU de cobre até 5 dias: o mais eficaz",
+    "Não é abortiva",
+    "Disponível sem receita e no SUS"
+   ],
+   "fala": "A contracepção de emergência com levonorgestrel em dose única funciona melhor quanto mais cedo, até setenta e duas horas, com menor eficácia até cento e vinte. O DIU de cobre colocado em até cinco dias é o método mais eficaz. Ela não é abortiva."
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "titulo": "Trauma torácico",
+ "formato": "slides",
+ "area": 1,
+ "resumo": "Lesões que matam no exame primário: pneumotórax hipertensivo e aberto, hemotórax maciço, tamponamento e tórax instável.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Trauma torácico",
+   "destaque": "torácico",
+   "topicos": [
+    "Pneumotórax hipertensivo",
+    "Pneumotórax aberto",
+    "Hemotórax maciço",
+    "Tamponamento cardíaco",
+    "Tórax instável"
+   ],
+   "fala": "No trauma torácico, algumas lesões matam em minutos e são tratadas ainda no exame primário. Vamos ver cada uma delas.",
+   "img": "../../img/flash/trauma.webp"
+  },
+  {
+   "rotulo": "Ar",
+   "titulo": "Pneumotórax hipertensivo",
+   "destaque": "hipertensivo",
+   "topicos": [
+    "Dispneia, hipotensão, jugular túrgida",
+    "Murmúrio abolido, hipertimpanismo",
+    "Desvio de traqueia (sinal tardio)",
+    "Diagnóstico clínico: não esperar raio X",
+    "Descompressão no 5º espaço, linha axilar média, e dreno"
+   ],
+   "fala": "No pneumotórax hipertensivo, há dispneia, hipotensão, jugulares túrgidas, murmúrio abolido e hipertimpanismo. O diagnóstico é clínico, sem esperar raio X. Descomprima com agulha no quinto espaço intercostal, na linha axilar média do adulto, e depois drene."
+  },
+  {
+   "rotulo": "Ferida",
+   "titulo": "Pneumotórax aberto",
+   "destaque": "aberto",
+   "topicos": [
+    "Ferida que aspira ar",
+    "Curativo de três pontas",
+    "Depois: dreno de tórax longe da ferida",
+    "Fechamento cirúrgico da ferida"
+   ],
+   "fala": "No pneumotórax aberto, a ferida aspira ar a cada inspiração. Faça curativo de três pontas, que funciona como válvula, e depois drene o tórax em local distante da ferida."
+  },
+  {
+   "rotulo": "Sangue",
+   "titulo": "Hemotórax maciço",
+   "destaque": "maciço",
+   "topicos": [
+    "Choque com murmúrio abolido e macicez",
+    "Drenagem com mais de 1.500 mL",
+    "Ou mais de 200 mL/h por 2 a 4 h",
+    "Toracotomia",
+    "Reposição com sangue: protocolo de transfusão maciça"
+   ],
+   "fala": "No hemotórax maciço, o paciente está chocado, com murmúrio abolido e macicez. Drenagem inicial com mais de mil e quinhentos mililitros, ou mais de duzentos por hora por duas a quatro horas, indica toracotomia. Reponha com hemocomponentes."
+  },
+  {
+   "rotulo": "Coração",
+   "titulo": "Tamponamento cardíaco",
+   "destaque": "cardíaco",
+   "topicos": [
+    "Tríade de Beck: hipotensão, jugular túrgida, bulhas abafadas",
+    "Pulso paradoxal",
+    "FAST confirma",
+    "Toracotomia ou janela pericárdica",
+    "Pericardiocentese apenas como ponte"
+   ],
+   "fala": "O tamponamento cardíaco aparece com a tríade de Beck: hipotensão, jugulares túrgidas e bulhas abafadas, além do pulso paradoxal. O FAST confirma. O tratamento definitivo é cirúrgico; a pericardiocentese serve só como ponte."
+  },
+  {
+   "rotulo": "Parede",
+   "titulo": "Tórax instável",
+   "destaque": "instável",
+   "topicos": [
+    "Duas ou mais costelas fraturadas em dois pontos",
+    "Movimento paradoxal",
+    "O problema é a contusão pulmonar",
+    "Analgesia, oxigênio, ventilação se necessário",
+    "Cuidado com excesso de volume"
+   ],
+   "fala": "No tórax instável, duas ou mais costelas estão fraturadas em dois pontos e o segmento se move de forma paradoxal. O maior problema é a contusão pulmonar por baixo. Trate com analgesia potente, oxigênio e ventilação se necessário, evitando excesso de volume."
+  }
+ ]
+}

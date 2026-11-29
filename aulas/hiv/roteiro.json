@@ -1,0 +1,84 @@
+{
+ "titulo": "HIV",
+ "formato": "slides",
+ "area": 0,
+ "resumo": "Diagnóstico, início da TARV para todos, esquema inicial, profilaxias, coinfecção com TB, PEP e PrEP.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "HIV para a prova",
+   "destaque": "a prova",
+   "topicos": [
+    "Diagnóstico",
+    "Tratar todos",
+    "Esquema inicial",
+    "Infecções oportunistas e profilaxias",
+    "PEP e PrEP"
+   ],
+   "fala": "HIV aparece em clínica, infectologia, obstetrícia e preventiva. Vamos ver diagnóstico, início do tratamento, esquema inicial, profilaxias, coinfecção com tuberculose, PEP e PrEP.",
+   "img": "../../img/flash/infectologia.webp"
+  },
+  {
+   "rotulo": "Diagnóstico",
+   "titulo": "Como diagnosticar",
+   "destaque": "diagnosticar",
+   "topicos": [
+    "Dois testes rápidos de fabricantes diferentes",
+    "Ou imunoensaio + teste complementar",
+    "Janela: até cerca de 30 dias",
+    "Na chegada: carga viral, CD4, sorologias, PPD"
+   ],
+   "fala": "O diagnóstico usa dois testes rápidos de fabricantes diferentes, ou imunoensaio laboratorial com teste complementar. Lembre da janela imunológica. Na primeira consulta, peça carga viral, CD4, sorologias e prova tuberculínica."
+  },
+  {
+   "rotulo": "Tratamento",
+   "titulo": "TARV para todos",
+   "destaque": "para todos",
+   "topicos": [
+    "Iniciar o mais cedo possível, independentemente do CD4",
+    "Esquema inicial: tenofovir + lamivudina + dolutegravir",
+    "Meta: carga viral indetectável",
+    "Indetectável = intransmissível por via sexual"
+   ],
+   "fala": "Todo paciente com HIV deve iniciar tratamento o mais cedo possível, independentemente do CD4. O esquema inicial preferencial é tenofovir, lamivudina e dolutegravir. A meta é carga viral indetectável, que torna a transmissão sexual nula."
+  },
+  {
+   "rotulo": "Oportunistas",
+   "titulo": "Profilaxias pelo CD4",
+   "destaque": "CD4",
+   "topicos": [
+    "Abaixo de 200: SMX-TMP (pneumocistose)",
+    "Abaixo de 100 e IgG positivo: SMX-TMP também cobre toxoplasmose",
+    "Abaixo de 50: pesquisar criptococo e citomegalovírus conforme protocolo",
+    "TB latente (PPD 5 mm ou mais): isoniazida ou rifapentina"
+   ],
+   "fala": "As profilaxias seguem o CD4. Abaixo de duzentos, sulfametoxazol-trimetoprima contra pneumocistose; abaixo de cem com toxoplasmose IgG positiva, a mesma droga protege. Tuberculose latente, com prova tuberculínica de cinco milímetros ou mais, recebe tratamento preventivo."
+  },
+  {
+   "rotulo": "Tuberculose",
+   "titulo": "HIV e tuberculose",
+   "destaque": "tuberculose",
+   "topicos": [
+    "Começar pelo tratamento da TB",
+    "CD4 abaixo de 50: TARV em até 2 semanas",
+    "Demais: TARV em até 8 semanas",
+    "Meningite tuberculosa ou criptocócica: adiar",
+    "Rifampicina: dobrar o dolutegravir"
+   ],
+   "fala": "Na coinfecção com tuberculose, comece pelo tratamento da tuberculose. Com CD4 abaixo de cinquenta, inicie a terapia antirretroviral em até duas semanas; nos demais, em até oito. Na meningite tuberculosa ou criptocócica, adie, pelo risco de síndrome inflamatória. Com rifampicina, o dolutegravir é dado duas vezes ao dia."
+  },
+  {
+   "rotulo": "Prevenção",
+   "titulo": "PEP e PrEP",
+   "destaque": "PrEP",
+   "topicos": [
+    "PEP: até 72 h após a exposição, por 28 dias",
+    "PEP: tenofovir + lamivudina + dolutegravir",
+    "PrEP: para quem tem risco contínuo",
+    "PrEP diária ou sob demanda",
+    "Gestante: TARV e parto conforme carga viral"
+   ],
+   "fala": "A profilaxia pós-exposição deve começar em até setenta e duas horas e dura vinte e oito dias. A profilaxia pré-exposição é para pessoas com risco contínuo, de uso diário ou sob demanda. Na gestante, a terapia antirretroviral e a via de parto dependem da carga viral."
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "titulo": "DPOC",
+ "formato": "slides",
+ "area": 0,
+ "resumo": "Diagnóstico espirométrico, tratamento da doença estável, o que reduz mortalidade e manejo da exacerbação.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Doença pulmonar obstrutiva crônica",
+   "destaque": "crônica",
+   "topicos": [
+    "Diagnóstico pela espirometria",
+    "Tratamento da doença estável",
+    "O que reduz mortalidade",
+    "Exacerbação",
+    "Oxigênio na dose certa"
+   ],
+   "fala": "A DPOC é causa importante de internação e cai com frequência. Vamos ao diagnóstico, ao tratamento da doença estável, ao que reduz mortalidade e ao manejo da exacerbação.",
+   "img": "../../img/flash/pneumologia.webp"
+  },
+  {
+   "rotulo": "Diagnóstico",
+   "titulo": "Espirometria confirma",
+   "destaque": "confirma",
+   "topicos": [
+    "Exposição: tabaco, fogão a lenha, ocupação",
+    "Dispneia progressiva, tosse, expectoração",
+    "VEF1/CVF abaixo de 0,7 após broncodilatador",
+    "Gravidade pelo VEF1: GOLD 1 a 4",
+    "Jovem ou pouco tabagismo: dosar alfa-1 antitripsina"
+   ],
+   "fala": "Pense em DPOC em quem tem exposição, como tabaco ou fogão a lenha, e dispneia progressiva com tosse. A espirometria confirma: relação VEF1 sobre CVF abaixo de zero vírgula sete após broncodilatador. O VEF1 gradua a obstrução. Em jovens ou pouco tabagistas, pesquise deficiência de alfa-1 antitripsina."
+  },
+  {
+   "rotulo": "Estável",
+   "titulo": "Tratamento da doença estável",
+   "destaque": "estável",
+   "topicos": [
+    "Broncodilatador de longa: LAMA ou LABA",
+    "Muitos sintomas: LAMA + LABA",
+    "Exacerbações e eosinófilos acima de 300: associar corticoide inalatório",
+    "Vacinas: influenza, pneumococo, covid",
+    "Reabilitação pulmonar"
+   ],
+   "fala": "A base é o broncodilatador de longa duração, LAMA ou LABA, e a dupla LAMA mais LABA se houver muitos sintomas. Corticoide inalatório entra quando há exacerbações e eosinófilos elevados. Vacinas e reabilitação pulmonar completam o cuidado."
+  },
+  {
+   "rotulo": "Sobrevida",
+   "titulo": "O que reduz mortalidade",
+   "destaque": "mortalidade",
+   "topicos": [
+    "Cessar o tabagismo",
+    "Oxigênio domiciliar por mais de 15 h/dia",
+    "Indicação: PaO2 até 55 ou SatO2 até 88%",
+    "PaO2 56 a 59 com cor pulmonale ou policitemia"
+   ],
+   "fala": "Duas medidas reduzem mortalidade e são as mais cobradas: parar de fumar e oxigênio domiciliar por mais de quinze horas por dia, quando a PaO2 é de cinquenta e cinco ou menos, ou a saturação de oitenta e oito ou menos, ou entre cinquenta e seis e cinquenta e nove com cor pulmonale ou policitemia."
+  },
+  {
+   "rotulo": "Exacerbação",
+   "titulo": "Na exacerbação",
+   "destaque": "exacerbação",
+   "topicos": [
+    "Broncodilatador de curta: salbutamol e ipratrópio",
+    "Prednisona 40 mg por 5 dias",
+    "Antibiótico se escarro purulento",
+    "Saturação alvo de 88 a 92%",
+    "VNI se pH abaixo de 7,35 com PaCO2 alta"
+   ],
+   "fala": "Na exacerbação, use broncodilatador de curta ação, prednisona quarenta miligramas por cinco dias e antibiótico se o escarro ficar purulento. O oxigênio mira saturação entre oitenta e oito e noventa e dois por cento. Acidose respiratória com pH abaixo de sete vírgula trinta e cinco indica ventilação não invasiva."
+  },
+  {
+   "rotulo": "Cuidado",
+   "titulo": "Oxigênio demais faz mal",
+   "destaque": "faz mal",
+   "topicos": [
+    "Retentor de CO2 piora com O2 alto",
+    "Sonolência e cefaleia: hipercapnia",
+    "Gasometria de controle",
+    "Falha da VNI: intubação"
+   ],
+   "fala": "Cuidado com oxigênio em excesso no retentor de gás carbônico: a hipercapnia piora, com sonolência e cefaleia. Faça gasometria de controle. Se a ventilação não invasiva falhar, intube."
+  }
+ ]
+}

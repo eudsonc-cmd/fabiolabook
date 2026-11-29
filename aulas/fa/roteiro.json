@@ -1,0 +1,98 @@
+{
+ "titulo": "Fibrilação atrial",
+ "formato": "slides",
+ "area": 0,
+ "resumo": "Diagnóstico no ECG, estabilidade, controle de frequência ou ritmo, CHA2DS2-VASc e anticoagulação.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Fibrilação atrial",
+   "destaque": "atrial",
+   "topicos": [
+    "ECG que você reconhece de longe",
+    "Instável ou estável",
+    "Frequência ou ritmo",
+    "Quem anticoagular",
+    "Qual anticoagulante"
+   ],
+   "fala": "Fibrilação atrial é a arritmia sustentada mais comum e cai todo ano. Vamos ver o ECG, a decisão entre instável e estável, controle de frequência ou de ritmo, e quem precisa de anticoagulação.",
+   "img": "../../img/flash/arritmias.webp"
+  },
+  {
+   "rotulo": "ECG",
+   "titulo": "Como reconhecer no ECG",
+   "destaque": "no ECG",
+   "topicos": [
+    "Ritmo irregularmente irregular",
+    "Ausência de onda P",
+    "Linha de base com ondas f",
+    "QRS estreito, salvo bloqueio de ramo"
+   ],
+   "fala": "No ECG, o ritmo é irregularmente irregular, não há onda P e a linha de base mostra ondas fibrilatórias. O QRS costuma ser estreito, a não ser que exista bloqueio de ramo ou via acessória."
+  },
+  {
+   "rotulo": "Emergência",
+   "titulo": "Instável: cardioversão elétrica",
+   "destaque": "elétrica",
+   "topicos": [
+    "Hipotensão, choque, dor anginosa, edema agudo, rebaixamento",
+    "Cardioversão sincronizada já",
+    "Sedação antes do choque",
+    "Não esperar anticoagulação"
+   ],
+   "fala": "Se o paciente está instável, com hipotensão, dor anginosa, edema agudo de pulmão ou rebaixamento de consciência, a conduta é cardioversão elétrica sincronizada imediata, com sedação. Não se espera anticoagulação nessa situação."
+  },
+  {
+   "rotulo": "Estável",
+   "titulo": "Controle de frequência",
+   "destaque": "frequência",
+   "topicos": [
+    "Betabloqueador: metoprolol",
+    "Ou diltiazem e verapamil, se FE preservada",
+    "Digoxina: IC ou idoso sedentário",
+    "Meta inicial: FC de repouso abaixo de 110",
+    "Amiodarona na IC grave"
+   ],
+   "fala": "No paciente estável, a primeira meta é controlar a frequência. Use betabloqueador, ou diltiazem e verapamil se a fração de ejeção for preservada. Digoxina ajuda na insuficiência cardíaca e no idoso sedentário. A meta inicial é frequência de repouso abaixo de cento e dez."
+  },
+  {
+   "rotulo": "Ritmo",
+   "titulo": "Cardioversão no paciente estável",
+   "destaque": "estável",
+   "topicos": [
+    "Anticoagular antes, sempre que possível",
+    "Menos de 24 h e baixo risco: pode cardioverter já",
+    "24 h ou mais, ou tempo incerto: 3 semanas de anticoagulação antes",
+    "Ou ecotransesofágico sem trombo",
+    "Anticoagular por 4 semanas depois"
+   ],
+   "fala": "Para reverter o ritmo no estável, comece a anticoagulação antes, sempre que possível. Com menos de vinte e quatro horas e baixo risco, pode cardioverter logo. Com vinte e quatro horas ou mais, ou tempo incerto, anticoagule por três semanas antes, ou faça ecotransesofágico sem trombo. Depois, sempre quatro semanas de anticoagulação. Provas antigas usavam quarenta e oito horas como corte."
+  },
+  {
+   "rotulo": "Risco",
+   "titulo": "CHA2DS2-VASc",
+   "destaque": "CHA2DS2-VASc",
+   "topicos": [
+    "C: insuficiência cardíaca · H: hipertensão",
+    "A2: idade 75 ou mais (2 pontos)",
+    "D: diabetes · S2: AVC ou AIT prévio (2 pontos)",
+    "V: doença vascular · A: 65 a 74 · Sc: sexo feminino",
+    "Homem 2 ou mais, mulher 3 ou mais: anticoagular"
+   ],
+   "fala": "O escore CHA2DS2-VASc decide a anticoagulação. Insuficiência cardíaca, hipertensão, diabetes, doença vascular, idade entre sessenta e cinco e setenta e quatro e sexo feminino valem um ponto. Idade de setenta e cinco ou mais e AVC prévio valem dois. Homem com dois ou mais, ou mulher com três ou mais, anticoagula."
+  },
+  {
+   "rotulo": "Remédio",
+   "titulo": "Qual anticoagulante",
+   "destaque": "anticoagulante",
+   "topicos": [
+    "Preferência: anticoagulantes diretos",
+    "Varfarina: prótese mecânica",
+    "Varfarina: estenose mitral moderada a grave",
+    "AAS não substitui anticoagulação",
+    "HAS-BLED avalia sangramento, não contraindica"
+   ],
+   "fala": "Os anticoagulantes diretos, como apixabana, rivaroxabana e dabigatrana, são preferidos. A exceção é a fibrilação valvar: prótese mecânica ou estenose mitral moderada a grave usam varfarina. AAS não substitui anticoagulação. E o HAS-BLED serve para corrigir fatores de sangramento, não para contraindicar."
+  }
+ ]
+}

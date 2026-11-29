@@ -1,0 +1,85 @@
+{
+ "titulo": "Meningites",
+ "formato": "slides",
+ "area": 0,
+ "resumo": "Quadro clínico, quando fazer TC antes da punção, líquor, antibiótico por idade, dexametasona e quimioprofilaxia.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Meningites",
+   "destaque": "Meningites",
+   "topicos": [
+    "Quadro clínico",
+    "Tomografia antes da punção?",
+    "Leitura do líquor",
+    "Antibiótico empírico",
+    "Quimioprofilaxia"
+   ],
+   "fala": "Meningite é emergência e tema certo de prova. Vamos ver o quadro clínico, quando fazer tomografia, a leitura do líquor, o antibiótico empírico e a quimioprofilaxia.",
+   "img": "../../img/flash/neurologia.webp"
+  },
+  {
+   "rotulo": "Clínica",
+   "titulo": "Como se apresenta",
+   "destaque": "se apresenta",
+   "topicos": [
+    "Febre, cefaleia, rigidez de nuca, alteração mental",
+    "Kernig e Brudzinski: pouco sensíveis",
+    "Petéquias: meningococo",
+    "Lactente: irritabilidade e fontanela abaulada"
+   ],
+   "fala": "O quadro clássico é febre, cefaleia, rigidez de nuca e alteração mental. Os sinais de Kernig e Brudzinski são específicos, mas pouco sensíveis. Petéquias e púrpura sugerem meningococo. No lactente, o quadro é inespecífico, com irritabilidade e fontanela abaulada."
+  },
+  {
+   "rotulo": "Imagem",
+   "titulo": "TC antes da punção",
+   "destaque": "punção",
+   "topicos": [
+    "Déficit focal ou papiledema",
+    "Rebaixamento importante (Glasgow abaixo de 10)",
+    "Crise convulsiva recente",
+    "Imunossupressão",
+    "Se precisar de TC: antibiótico antes"
+   ],
+   "fala": "Faça tomografia antes da punção se houver déficit focal, papiledema, rebaixamento importante, convulsão recente ou imunossupressão. Nesses casos, colha hemoculturas e dê o antibiótico antes da tomografia, sem atrasar."
+  },
+  {
+   "rotulo": "Líquor",
+   "titulo": "Como ler o líquor",
+   "destaque": "o líquor",
+   "topicos": [
+    "Bacteriana: neutrófilos, glicose baixa, proteína alta",
+    "Viral: linfócitos, glicose normal",
+    "Tuberculosa: linfócitos, glicose baixa, proteína muito alta",
+    "Fúngica: tinta da China e antígeno criptocócico"
+   ],
+   "fala": "No líquor, a meningite bacteriana tem neutrófilos, glicose baixa e proteína alta. A viral tem linfócitos e glicose normal. A tuberculosa tem linfócitos, glicose baixa e proteína muito alta. Na fúngica, pesquise criptococo com tinta da China e antígeno."
+  },
+  {
+   "rotulo": "Tratamento",
+   "titulo": "Antibiótico empírico",
+   "destaque": "empírico",
+   "topicos": [
+    "Adulto: ceftriaxona 2 g a cada 12 h",
+    "Acima de 50 anos ou imunossuprimido: + ampicilina (Listeria)",
+    "Até 2 meses: ampicilina + cefotaxima ou gentamicina",
+    "Dexametasona antes ou junto da 1ª dose",
+    "Suspeita de herpes: aciclovir"
+   ],
+   "fala": "No adulto, ceftriaxona em dose de meningite. Acima de cinquenta anos ou em imunossuprimidos, associe ampicilina para cobrir Listeria. Em menores de dois meses, ampicilina com cefotaxima ou gentamicina. A dexametasona vem antes ou junto da primeira dose. Na suspeita de encefalite herpética, aciclovir."
+  },
+  {
+   "rotulo": "Contatos",
+   "titulo": "Quimioprofilaxia",
+   "destaque": "Quimioprofilaxia",
+   "topicos": [
+    "Meningococo e Haemophilus: contatos íntimos",
+    "Rifampicina por 2 dias (meningococo)",
+    "Alternativas: ceftriaxona dose única, ciprofloxacino",
+    "Notificação imediata",
+    "Precaução por gotículas nas primeiras 24 h"
+   ],
+   "fala": "Contatos íntimos de doença meningocócica ou por Haemophilus recebem quimioprofilaxia, em geral com rifampicina. Ceftriaxona em dose única e ciprofloxacino são alternativas. Notifique de imediato e mantenha precaução por gotículas nas primeiras vinte e quatro horas de antibiótico."
+  }
+ ]
+}

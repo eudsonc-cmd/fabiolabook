@@ -1,0 +1,83 @@
+{
+ "titulo": "Rastreio de câncer de colo e de mama",
+ "formato": "slides",
+ "area": 3,
+ "resumo": "Citologia e DNA-HPV no colo uterino, condutas nas alterações, mamografia e BI-RADS.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Rastreio de colo e mama",
+   "destaque": "e mama",
+   "topicos": [
+    "Colo: citologia e DNA-HPV",
+    "Condutas nas alterações",
+    "Mama: mamografia",
+    "BI-RADS"
+   ],
+   "fala": "O rastreio dos cânceres de colo do útero e de mama é tema garantido em ginecologia e preventiva. Vamos ver quem rastrear, com qual exame, e o que fazer com cada resultado.",
+   "img": "../../img/flash/ginecologia.webp"
+  },
+  {
+   "rotulo": "Colo",
+   "titulo": "Rastreio do colo do útero",
+   "destaque": "do útero",
+   "topicos": [
+    "25 a 64 anos, após início da vida sexual",
+    "Citologia: 2 anuais normais, depois a cada 3 anos",
+    "DNA-HPV oncogênico: a cada 5 anos se negativo",
+    "Imunossuprimida: início com a vida sexual, anual",
+    "Gestante: rastreio segue igual"
+   ],
+   "fala": "O rastreio do colo do útero é para mulheres de vinte e cinco a sessenta e quatro anos que já iniciaram a vida sexual. Com citologia, faça dois exames anuais e, se normais, a cada três anos. Com o teste de DNA-HPV, que vem sendo implantado no SUS, o intervalo é de cinco anos se negativo."
+  },
+  {
+   "rotulo": "Citologia",
+   "titulo": "O que fazer com a citologia",
+   "destaque": "a citologia",
+   "topicos": [
+    "ASC-US e LSIL: repetir em 6 meses (12 meses abaixo de 30 anos com LSIL)",
+    "ASC-H, HSIL, AGC: colposcopia",
+    "Colposcopia com lesão: biópsia",
+    "HSIL confirmada: conização (EZT)"
+   ],
+   "fala": "Diante de alterações menores, como ASC-US e lesão de baixo grau, repita a citologia. Alterações maiores, como ASC-H, lesão de alto grau e atipia glandular, vão para colposcopia, com biópsia se houver lesão. Lesão de alto grau confirmada é tratada com excisão da zona de transformação."
+  },
+  {
+   "rotulo": "Mama",
+   "titulo": "Rastreio do câncer de mama",
+   "destaque": "de mama",
+   "topicos": [
+    "Mamografia de 50 a 74 anos, a cada 2 anos",
+    "40 a 49 anos: decisão compartilhada",
+    "Alto risco: começar mais cedo, com ressonância",
+    "Autoexame não é método de rastreio"
+   ],
+   "fala": "No rastreio organizado do SUS, a mamografia é feita de cinquenta a setenta e quatro anos, a cada dois anos. Entre quarenta e quarenta e nove, a decisão é compartilhada com a mulher. Mulheres de alto risco começam mais cedo, com ressonância. O autoexame não é método de rastreio."
+  },
+  {
+   "rotulo": "BI-RADS",
+   "titulo": "BI-RADS na prática",
+   "destaque": "na prática",
+   "topicos": [
+    "0: incompleto, complementar com imagem",
+    "1 e 2: rotina",
+    "3: provavelmente benigno, controle em 6 meses",
+    "4 e 5: biópsia",
+    "6: câncer já confirmado"
+   ],
+   "fala": "Na classificação BI-RADS, zero significa exame incompleto. Um e dois são benignos e seguem a rotina. Três é provavelmente benigno, com controle em seis meses. Quatro e cinco exigem biópsia, e seis é câncer já comprovado."
+  },
+  {
+   "rotulo": "Vacina",
+   "titulo": "Prevenção primária",
+   "destaque": "primária",
+   "topicos": [
+    "Vacina HPV: meninas e meninos de 9 a 14 anos, dose única",
+    "Grupos especiais até 45 anos",
+    "Vacinada continua no rastreio",
+    "Preservativo reduz, mas não elimina, o risco"
+   ],
+   "fala": "A prevenção primária é a vacina contra o HPV, para meninas e meninos de nove a quatorze anos, hoje em dose única, e para grupos especiais até quarenta e cinco anos. Quem foi vacinada continua no rastreio."
+  }
+ ]
+}

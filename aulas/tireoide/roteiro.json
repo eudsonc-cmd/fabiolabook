@@ -1,0 +1,86 @@
+{
+ "titulo": "Tireoide",
+ "formato": "slides",
+ "area": 0,
+ "resumo": "Hipotireoidismo, subclínico, Graves, tireoidites, crise tireotóxica e investigação do nódulo.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Doenças da tireoide",
+   "destaque": "tireoide",
+   "topicos": [
+    "Hipotireoidismo",
+    "Hipertireoidismo e Graves",
+    "Tireoidites",
+    "Nódulo de tireoide"
+   ],
+   "fala": "As doenças da tireoide caem em clínica e em cirurgia. Vamos ver hipotireoidismo, hipertireoidismo, tireoidites e nódulo de tireoide.",
+   "img": "../../img/flash/endocrinologia.webp"
+  },
+  {
+   "rotulo": "Hipo",
+   "titulo": "Hipotireoidismo",
+   "destaque": "Hipotireoidismo",
+   "topicos": [
+    "TSH alto e T4 livre baixo",
+    "Causa principal: Hashimoto (anti-TPO)",
+    "Levotiroxina em jejum, 1,6 mcg/kg/dia",
+    "Idoso e coronariopata: começar com dose baixa",
+    "Subclínico: tratar se TSH acima de 10 ou gestação"
+   ],
+   "fala": "No hipotireoidismo primário, o TSH está alto e o T4 livre baixo. A principal causa é a tireoidite de Hashimoto. Trate com levotiroxina em jejum, com dose baixa no idoso e no coronariopata. No subclínico, trate se TSH acima de dez, na gestação ou no desejo de gestar."
+  },
+  {
+   "rotulo": "Hiper",
+   "titulo": "Doença de Graves",
+   "destaque": "Graves",
+   "topicos": [
+    "Bócio difuso, oftalmopatia, mixedema pré-tibial",
+    "TRAb positivo, captação alta e difusa",
+    "Metimazol + betabloqueador",
+    "1º trimestre da gestação: propiltiouracil",
+    "Definitivo: iodo radioativo ou cirurgia"
+   ],
+   "fala": "A doença de Graves tem bócio difuso, oftalmopatia e mixedema pré-tibial, com TRAb positivo e captação alta e difusa. Trate com metimazol e betabloqueador. No primeiro trimestre da gestação, prefira propiltiouracil. O tratamento definitivo é iodo radioativo ou cirurgia."
+  },
+  {
+   "rotulo": "Tireoidite",
+   "titulo": "Tireoidites",
+   "destaque": "Tireoidites",
+   "topicos": [
+    "Subaguda (De Quervain): dor após virose, VHS alto",
+    "Captação baixa: não é hiperprodução",
+    "Tratar com AINE e betabloqueador",
+    "Pós-parto: indolor, fase de hiper e depois hipo",
+    "Antitireoidiano não funciona nas tireoidites"
+   ],
+   "fala": "Na tireoidite subaguda, a tireoide dói depois de uma virose, o VHS está alto e a captação é baixa, porque o hormônio só vaza da glândula. Trate com anti-inflamatório e betabloqueador. A tireoidite pós-parto é indolor. Antitireoidiano não ajuda nas tireoidites."
+  },
+  {
+   "rotulo": "Emergência",
+   "titulo": "Crise tireotóxica",
+   "destaque": "tireotóxica",
+   "topicos": [
+    "Febre, taquicardia, agitação, insuficiência cardíaca",
+    "Escore de Burch-Wartofsky",
+    "Propranolol",
+    "Propiltiouracil e, 1 h depois, iodo",
+    "Hidrocortisona e tratar o desencadeante"
+   ],
+   "fala": "A crise tireotóxica tem febre alta, taquicardia, agitação e insuficiência cardíaca. Trate com propranolol, propiltiouracil e, uma hora depois, iodo. Hidrocortisona e tratamento do fator desencadeante completam."
+  },
+  {
+   "rotulo": "Nódulo",
+   "titulo": "Nódulo de tireoide",
+   "destaque": "de tireoide",
+   "topicos": [
+    "Primeiro passo: TSH",
+    "TSH baixo: cintilografia; nódulo quente é benigno",
+    "TSH normal ou alto: ultrassom",
+    "Punção pelo TI-RADS e pelo tamanho",
+    "Citologia: classificação de Bethesda"
+   ],
+   "fala": "Diante de um nódulo, o primeiro exame é o TSH. Se estiver baixo, faça cintilografia: nódulo quente quase nunca é maligno. Se normal ou alto, o ultrassom e o TI-RADS definem a punção, cuja citologia segue a classificação de Bethesda."
+  }
+ ]
+}

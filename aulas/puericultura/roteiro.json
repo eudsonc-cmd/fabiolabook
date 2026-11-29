@@ -1,0 +1,86 @@
+{
+ "titulo": "Puericultura e desenvolvimento",
+ "formato": "slides",
+ "area": 2,
+ "resumo": "Consultas, crescimento, aleitamento, alimentação complementar, suplementos e marcos do desenvolvimento.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Puericultura",
+   "destaque": "Puericultura",
+   "topicos": [
+    "Calendário de consultas",
+    "Crescimento",
+    "Aleitamento e alimentação",
+    "Suplementos",
+    "Marcos do desenvolvimento"
+   ],
+   "fala": "Puericultura é o acompanhamento da criança saudável e cai muito em pediatria e preventiva. Vamos ver consultas, crescimento, alimentação, suplementos e marcos do desenvolvimento.",
+   "img": "../../img/flash/crescimento-e-desenvolvimento.webp"
+  },
+  {
+   "rotulo": "Consultas",
+   "titulo": "Calendário mínimo",
+   "destaque": "mínimo",
+   "topicos": [
+    "1ª semana de vida",
+    "1, 2, 4, 6, 9 e 12 meses",
+    "18 e 24 meses",
+    "Depois: anual",
+    "Curvas da OMS na caderneta"
+   ],
+   "fala": "O Ministério da Saúde recomenda consulta na primeira semana de vida, depois com um, dois, quatro, seis, nove e doze meses, depois com dezoito e vinte e quatro meses, e então anualmente, sempre com as curvas da OMS na caderneta."
+  },
+  {
+   "rotulo": "Crescimento",
+   "titulo": "Quanto a criança cresce",
+   "destaque": "cresce",
+   "topicos": [
+    "Perde até 10% do peso e recupera em 10 a 15 dias",
+    "Dobra o peso aos 4 a 5 meses, triplica com 1 ano",
+    "Cresce 25 cm no 1º ano",
+    "Perímetro cefálico: 2 cm/mês no 1º trimestre"
+   ],
+   "fala": "O recém-nascido perde até dez por cento do peso e recupera em dez a quinze dias. Dobra o peso de nascimento por volta dos quatro a cinco meses e triplica com um ano. No primeiro ano, cresce cerca de vinte e cinco centímetros."
+  },
+  {
+   "rotulo": "Alimentação",
+   "titulo": "Aleitamento e alimentação",
+   "destaque": "alimentação",
+   "topicos": [
+    "Aleitamento exclusivo até 6 meses",
+    "Manter até 2 anos ou mais",
+    "Aos 6 meses: comida da família, amassada",
+    "Sem açúcar até 2 anos; mel só após 1 ano",
+    "Leite de vaca integral só após 1 ano"
+   ],
+   "fala": "O aleitamento materno é exclusivo até seis meses e deve continuar até dois anos ou mais. Aos seis meses, introduza a comida da família, amassada. Nada de açúcar até dois anos, mel só depois de um ano, e leite de vaca integral também só depois de um ano."
+  },
+  {
+   "rotulo": "Suplementos",
+   "titulo": "Ferro e vitaminas",
+   "destaque": "vitaminas",
+   "topicos": [
+    "Vitamina D: 400 UI/dia até 1 ano (2 anos em grupos de risco)",
+    "Ferro: 1 mg/kg/dia dos 6 aos 24 meses (termo)",
+    "Prematuro ou baixo peso: ferro a partir de 30 dias",
+    "Vitamina A em áreas de risco, conforme o PNI"
+   ],
+   "fala": "Suplemente vitamina D, quatrocentas unidades por dia, no primeiro ano. Ferro profilático, um miligrama por quilo por dia, dos seis aos vinte e quatro meses no bebê a termo; prematuros e de baixo peso começam aos trinta dias de vida."
+  },
+  {
+   "rotulo": "Marcos",
+   "titulo": "Marcos do desenvolvimento",
+   "destaque": "desenvolvimento",
+   "topicos": [
+    "2 meses: sorriso social",
+    "4 meses: sustenta a cabeça",
+    "6 meses: senta com apoio, rola",
+    "9 meses: senta sem apoio, pinça inferior",
+    "12 meses: anda com apoio, primeiras palavras",
+    "18 meses: anda sozinho, 2 palavras juntas aos 2 anos"
+   ],
+   "fala": "Os marcos mais cobrados: sorriso social com dois meses, sustenta a cabeça com quatro, senta com apoio aos seis, senta sem apoio aos nove, anda com apoio e fala as primeiras palavras com um ano, e anda sozinho até dezoito meses. Perda de marcos já adquiridos é sinal de alerta."
+  }
+ ]
+}
