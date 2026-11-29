@@ -56,5 +56,11 @@ DB.aulas = [
     v: "aulas/obstrucao/aula.mp4", p: "aulas/obstrucao/index.html" },
   { i: "diarreia", n: "Diarreia aguda e desidratação na criança", a: 2, tipo: "Slides narrados", dur: 117,
     d: "Avaliação do estado de hidratação, planos A, B e C, zinco, antibiótico só quando indicado e sinais de alerta.",
-    v: "aulas/diarreia/aula.mp4", p: "aulas/diarreia/index.html" }
+    v: "aulas/diarreia/aula.mp4", p: "aulas/diarreia/index.html" },
+  { i: "sangramento1", n: "Sangramentos da primeira metade da gestação", a: 3, tipo: "Slides narrados", dur: 134,
+    d: "Abortamento e suas formas, gravidez ectópica, metotrexato, mola hidatiforme e imunoglobulina anti-D.",
+    v: "aulas/sangramento1/aula.mp4", p: "aulas/sangramento1/index.html" },
+  { i: "etica", n: "Ética médica e saúde do trabalhador", a: 4, tipo: "Slides narrados", dur: 125,
+    d: "Sigilo, autonomia, declaração de óbito, atestados, acidente de trabalho, CAT e notificações relacionadas ao trabalho.",
+    v: "aulas/etica/aula.mp4", p: "aulas/etica/index.html" }
 ];
