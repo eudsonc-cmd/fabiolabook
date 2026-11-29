@@ -712,3 +712,28 @@ textarea[data-note=livre] { min-height: 184px; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   #cur { visibility: hidden; }
 }
+
+/* Identidade visual da tela inicial */
+.brand-logo {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  aspect-ratio: 454 / 100;
+  font: inherit;
+}
+
+html[data-theme=dark] .brand-logo {
+  filter: brightness(0) saturate(100%) invert(83%) sepia(25%) saturate(600%) hue-rotate(298deg);
+}
+
+#homeBody .sec h2::before {
+  content: "";
+  display: inline-block;
+  width: .48em;
+  height: .24em;
+  margin-inline-end: .36em;
+  border-bottom: 2px solid var(--brand);
+  border-radius: 0 0 75% 20%;
+  transform: rotate(-25deg);
+  vertical-align: .18em;
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Símbolo FabíolaBook</title>
+  <g fill="#8c3f58" transform="translate(0 -3)">
+    <path d="M23 20h44v12h-4c-1-5-3-7-9-7H41v20h10c4 0 5-2 6-5h4v16h-4c-1-4-2-6-6-6H41v13c0 4 2 5 8 5v4H23v-4c6 0 8-1 8-5V29c0-4-2-5-8-5z"/>
+    <path d="M21 79c10-3 20-2 30 2 10-10 19-14 31-15v5c-12 2-21 7-30 16-11-6-21-6-31-3z"/>
+    <path d="M73 36h5v7h7v5h-7v7h-5v-7h-7v-5h7z"/>
+  </g>
+</svg>

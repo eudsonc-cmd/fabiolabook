@@ -66,7 +66,7 @@
     const fv = favs().map(k => INDEX.find(x => x.key === k)).filter(Boolean);
     const st = LS.g("quiz", {}), done = Object.keys(st).length;
     const tile = (href, icon, t, hot) => `<a class="tile${hot ? " hot" : ""}" href="${href}">${ic(icon)}<span>${t}</span></a>`;
-    return { title: "<b>Fabíola</b>Book", theme: true, html: `
+    return { title: '<img class="brand-logo" src="img/logo.svg" width="454" height="100" alt="FabíolaBook">', theme: true, html: `
       <section class="hero"><p class="eyebrow">${hi}, Fabíola</p><h1>O que você precisa agora?</h1>
       ${searchBox("q", "Fármaco, conduta, escore ou ECG")}</section>
       <div id="res"></div>
