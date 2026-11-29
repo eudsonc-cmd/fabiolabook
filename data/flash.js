@@ -15,8 +15,8 @@
     ["Critérios diagnósticos de diabetes", "Jejum de 126 ou mais; glicada de 6,5% ou mais; TOTG de 2 h de 200 ou mais (repetir); casual de 200 ou mais com sintomas."],
     ["Pré-diabetes", "Jejum de 100 a 125; glicada de 5,7 a 6,4%; TOTG de 2 h de 140 a 199."],
     ["Diabético com doença cardiovascular: o que associar à metformina?", "iSGLT2 ou análogo de GLP-1 com benefício cardiovascular comprovado."],
-    ["Cetoacidose: quando NÃO iniciar insulina?", "Potássio abaixo de 3,3 mEq/L: repor potássio antes."],
-    ["Cetoacidose: quando dar bicarbonato?", "Só com pH abaixo de 6,9."],
+    ["Cetoacidose: quando NÃO iniciar insulina?", "Potássio abaixo de 3,5 mEq/L (consenso de 2024; antes 3,3): repor potássio antes."],
+    ["Cetoacidose: quando dar bicarbonato?", "Só com pH abaixo de 7,0 (consenso de 2024; antes 6,9)."],
     ["Estado hiperosmolar: diferença para cetoacidose", "Glicemia muito alta (acima de 600), osmolalidade acima de 320, sem acidose importante e sem cetose relevante. Prioridade: hidratação."],
     ["Metformina: quando suspender pela função renal?", "Taxa de filtração abaixo de 30; reduzir a dose entre 30 e 45."]]);
   add(0, "Insuficiência cardíaca", [
