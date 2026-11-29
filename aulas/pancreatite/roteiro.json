@@ -1,0 +1,97 @@
+{
+ "titulo": "Pancreatite aguda",
+ "formato": "slides",
+ "area": 1,
+ "resumo": "Critérios diagnósticos, causas, gravidade (Atlanta), hidratação, dieta precoce, quando operar e colecistectomia.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Pancreatite aguda",
+   "destaque": "aguda",
+   "topicos": [
+    "Diagnóstico: dois de três",
+    "Causas: litíase e álcool",
+    "Gravidade pela classificação de Atlanta",
+    "Tratamento: hidratar e alimentar",
+    "Complicações locais"
+   ],
+   "fala": "Pancreatite aguda é tema clássico de cirurgia. Vamos ao diagnóstico, às causas, à gravidade, ao tratamento e às complicações.",
+   "img": "../../img/flash/abdome-agudo.webp"
+  },
+  {
+   "rotulo": "Diagnóstico",
+   "titulo": "Dois de três critérios",
+   "destaque": "critérios",
+   "topicos": [
+    "Dor epigástrica em faixa",
+    "Lipase ou amilase 3 vezes o limite",
+    "Imagem típica",
+    "TC só se dúvida ou após 72 h sem melhora"
+   ],
+   "fala": "O diagnóstico exige dois de três: dor epigástrica típica, em faixa, lipase ou amilase acima de três vezes o limite, e imagem compatível. A tomografia não é necessária na chegada; peça se houver dúvida diagnóstica ou após setenta e duas horas sem melhora."
+  },
+  {
+   "rotulo": "Causas",
+   "titulo": "Litíase e álcool",
+   "destaque": "álcool",
+   "topicos": [
+    "Litíase biliar: a mais comum",
+    "Álcool",
+    "Hipertrigliceridemia acima de 1.000",
+    "Pós-CPRE, hipercalcemia, fármacos",
+    "Ultrassom de abdome em todos"
+   ],
+   "fala": "As causas mais comuns são litíase biliar e álcool. Lembre também de triglicerídeos acima de mil, de hipercalcemia, de fármacos e da pancreatite pós-CPRE. Todo paciente faz ultrassom de abdome para procurar cálculo."
+  },
+  {
+   "rotulo": "Gravidade",
+   "titulo": "Classificação de Atlanta",
+   "destaque": "Atlanta",
+   "topicos": [
+    "Leve: sem falência orgânica",
+    "Moderada: falência transitória, menos de 48 h",
+    "Grave: falência persistente, mais de 48 h",
+    "Marcadores: PCR acima de 150 em 48 h, BISAP, SIRS persistente"
+   ],
+   "fala": "Pela classificação de Atlanta revisada, a pancreatite leve não tem falência orgânica. A moderadamente grave tem falência transitória, de menos de quarenta e oito horas, ou complicação local. A grave tem falência que persiste por mais de quarenta e oito horas."
+  },
+  {
+   "rotulo": "Tratamento",
+   "titulo": "Hidratar, analgesiar, alimentar",
+   "destaque": "alimentar",
+   "topicos": [
+    "Ringer lactato com meta e reavaliação",
+    "Evitar hidratação agressiva",
+    "Analgesia, inclusive opioide",
+    "Dieta oral precoce, assim que tolerar",
+    "Sonda enteral se não tolerar; evitar parenteral",
+    "Antibiótico só se infecção"
+   ],
+   "fala": "O tratamento é suporte: Ringer lactato com metas, sem hidratação agressiva, analgesia adequada, inclusive com opioide, e dieta oral precoce assim que tolerar. Se não tolerar, prefira via enteral. Antibiótico profilático não está indicado."
+  },
+  {
+   "rotulo": "Complicações",
+   "titulo": "Coleções e necrose",
+   "destaque": "necrose",
+   "topicos": [
+    "Até 4 semanas: coleção aguda ou necrose aguda",
+    "Depois de 4 semanas: pseudocisto ou necrose encapsulada",
+    "Necrose infectada: gás na TC ou piora clínica",
+    "Abordagem em degraus: drenagem e necrosectomia tardia"
+   ],
+   "fala": "Nas primeiras quatro semanas surgem coleção líquida aguda ou necrose aguda. Depois de quatro semanas, pseudocisto ou necrose encapsulada. Se a necrose infectar, com gás na tomografia ou piora clínica, use antibiótico e a abordagem em degraus, adiando a necrosectomia."
+  },
+  {
+   "rotulo": "Biliar",
+   "titulo": "Colecistectomia e CPRE",
+   "destaque": "CPRE",
+   "topicos": [
+    "Leve biliar: colecistectomia na mesma internação",
+    "CPRE em 24 h só se colangite",
+    "Obstrução persistente: CPRE eletiva",
+    "Necrose: adiar a colecistectomia"
+   ],
+   "fala": "Na pancreatite biliar leve, a colecistectomia é feita na mesma internação, para evitar recidiva. CPRE de urgência só com colangite associada. Nos casos com coleções, adie a cirurgia."
+  }
+ ]
+}

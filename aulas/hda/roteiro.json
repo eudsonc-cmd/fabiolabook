@@ -1,0 +1,86 @@
+{
+ "titulo": "Hemorragia digestiva alta",
+ "formato": "slides",
+ "area": 0,
+ "resumo": "Estabilização, Glasgow-Blatchford, úlcera péptica e Forrest, varizes com terlipressina, ceftriaxona e ligadura.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Hemorragia digestiva alta",
+   "destaque": "alta",
+   "topicos": [
+    "Estabilizar primeiro",
+    "Transfusão restritiva",
+    "Úlcera péptica",
+    "Varizes esofágicas",
+    "Profilaxias que caem"
+   ],
+   "fala": "Hemorragia digestiva alta é sangramento acima do ângulo de Treitz, com hematêmese ou melena. Vamos ver a estabilização, a úlcera péptica, as varizes esofágicas e as profilaxias.",
+   "img": "../../img/flash/gastro-e-nefro.webp"
+  },
+  {
+   "rotulo": "Chegada",
+   "titulo": "Primeiro, estabilizar",
+   "destaque": "estabilizar",
+   "topicos": [
+    "Dois acessos calibrosos",
+    "Cristaloide com cautela",
+    "Hemoglobina alvo 7; 8 se coronariopata",
+    "Varizes: evitar hipervolemia",
+    "Glasgow-Blatchford 0 ou 1: alta precoce"
+   ],
+   "fala": "Primeiro, estabilizar: dois acessos calibrosos e reposição com cristaloide, sem exagero. A transfusão é restritiva, com alvo de hemoglobina de sete, ou oito no coronariopata. O escore de Glasgow-Blatchford de zero ou um permite alta com endoscopia ambulatorial."
+  },
+  {
+   "rotulo": "Úlcera",
+   "titulo": "Úlcera péptica: o que fazer",
+   "destaque": "o que fazer",
+   "topicos": [
+    "Omeprazol ou pantoprazol 80 mg EV, depois infusão ou bolus",
+    "Endoscopia em até 24 horas",
+    "Forrest Ia, Ib e IIa: tratar na endoscopia",
+    "IIb: remover coágulo e avaliar",
+    "Pesquisar e tratar H. pylori"
+   ],
+   "fala": "Na úlcera péptica, comece inibidor de bomba em alta dose endovenosa e faça endoscopia em até vinte e quatro horas. Sangramento em jato, babando, ou vaso visível, Forrest um A, um B e dois A, recebem terapia endoscópica. Depois, pesquise e trate o H. pylori."
+  },
+  {
+   "rotulo": "Forrest",
+   "titulo": "Classificação de Forrest",
+   "destaque": "Forrest",
+   "topicos": [
+    "Ia: sangramento em jato",
+    "Ib: sangramento em babação",
+    "IIa: vaso visível",
+    "IIb: coágulo aderido",
+    "IIc: hematina · III: base limpa"
+   ],
+   "fala": "A classificação de Forrest separa o risco de ressangramento. Um A é jato, um B é babação, dois A é vaso visível, dois B é coágulo aderido, dois C é hematina e três é base limpa, de baixo risco."
+  },
+  {
+   "rotulo": "Cirrose",
+   "titulo": "Varizes: três medidas antes da endoscopia",
+   "destaque": "da endoscopia",
+   "topicos": [
+    "Terlipressina 2 mg EV a cada 4 h",
+    "Ou octreotida em bomba",
+    "Ceftriaxona 1 g/dia por até 7 dias",
+    "Endoscopia em até 12 h: ligadura elástica",
+    "Falha: balão e TIPS"
+   ],
+   "fala": "No cirrótico com suspeita de varizes, três medidas vêm antes da endoscopia: vasoconstritor esplâncnico, como terlipressina ou octreotida, antibiótico profilático com ceftriaxona e endoscopia em até doze horas, com ligadura elástica. Se falhar, balão de tamponamento como ponte e TIPS."
+  },
+  {
+   "rotulo": "Depois",
+   "titulo": "Profilaxia secundária",
+   "destaque": "secundária",
+   "topicos": [
+    "Betabloqueador não seletivo: propranolol ou carvedilol",
+    "Ligadura seriada até erradicar",
+    "Lactulose para encefalopatia",
+    "Na úlcera: IBP e erradicar H. pylori"
+   ],
+   "fala": "Depois do primeiro sangramento varicoso, a profilaxia secundária combina betabloqueador não seletivo, como propranolol ou carvedilol, com ligadura seriada até erradicar as varizes. Na úlcera, mantenha inibidor de bomba e erradique o H. pylori."
+  }
+ ]
+}

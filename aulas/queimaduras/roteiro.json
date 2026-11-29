@@ -1,0 +1,98 @@
+{
+ "titulo": "Queimaduras",
+ "formato": "slides",
+ "area": 1,
+ "resumo": "Profundidade, regra dos nove, fórmula de Parkland, meta de diurese, via aérea, escarotomia e critérios de transferência.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Queimaduras",
+   "destaque": "Queimaduras",
+   "topicos": [
+    "Profundidade",
+    "Superfície corporal queimada",
+    "Hidratação de Parkland",
+    "Via aérea e inalação",
+    "Quando transferir"
+   ],
+   "fala": "Queimaduras caem tanto em cirurgia quanto em trauma. Vamos classificar a profundidade, calcular a superfície queimada, hidratar com Parkland e reconhecer lesão inalatória.",
+   "img": "../../img/flash/trauma.webp"
+  },
+  {
+   "rotulo": "Profundidade",
+   "titulo": "Grau da queimadura",
+   "destaque": "queimadura",
+   "topicos": [
+    "Primeiro grau: eritema, sem bolha; não entra no cálculo",
+    "Segundo grau superficial: bolha, dor intensa",
+    "Segundo grau profundo: pálida, menos dor",
+    "Terceiro grau: branca ou marrom, indolor, endurecida"
+   ],
+   "fala": "Primeiro grau é só eritema, sem bolha, e não entra no cálculo. O segundo grau superficial tem bolhas e dói muito. O profundo é mais pálido e dói menos. O terceiro grau é branco ou marrom, seco e indolor."
+  },
+  {
+   "rotulo": "Cálculo",
+   "titulo": "Regra dos nove",
+   "destaque": "nove",
+   "topicos": [
+    "Cabeça 9 · cada membro superior 9",
+    "Tronco anterior 18 · posterior 18",
+    "Cada membro inferior 18 · períneo 1",
+    "Criança: cabeça maior, use Lund-Browder",
+    "Palma do paciente: cerca de 1%"
+   ],
+   "fala": "No adulto, a regra dos nove: cabeça nove, cada braço nove, tronco anterior dezoito, posterior dezoito, cada perna dezoito e períneo um. Na criança a cabeça é proporcionalmente maior, e a palma da mão do paciente vale cerca de um por cento."
+  },
+  {
+   "rotulo": "Hidratação",
+   "titulo": "Fórmula de Parkland",
+   "destaque": "Parkland",
+   "topicos": [
+    "Adulto: 4 mL × peso × % SCQ, de Ringer lactato",
+    "ATLS atual: 2 mL no adulto, 3 mL na criança",
+    "Metade nas primeiras 8 h, desde a queimadura",
+    "Metade nas 16 h seguintes",
+    "Ajustar pela diurese"
+   ],
+   "fala": "A hidratação usa Ringer lactato. A fórmula clássica de Parkland é quatro mililitros vezes peso vezes porcentagem queimada; o ATLS atual recomenda iniciar com dois no adulto e três na criança. Metade nas primeiras oito horas, contadas da queimadura, e metade nas dezesseis seguintes."
+  },
+  {
+   "rotulo": "Meta",
+   "titulo": "A diurese manda",
+   "destaque": "manda",
+   "topicos": [
+    "Adulto: 0,5 mL/kg/h",
+    "Criança: 1 mL/kg/h",
+    "Elétrica com mioglobinúria: 1 a 1,5 mL/kg/h",
+    "Sonda vesical em grandes queimados"
+   ],
+   "fala": "Quem guia o volume é a diurese: meio mililitro por quilo por hora no adulto, um na criança, e um a um e meio na queimadura elétrica com urina escura. A fórmula é só o ponto de partida."
+  },
+  {
+   "rotulo": "Via aérea",
+   "titulo": "Lesão inalatória",
+   "destaque": "inalatória",
+   "topicos": [
+    "Queimadura de face, vibrissas, escarro carbonáceo",
+    "Rouquidão, estridor, ambiente fechado",
+    "Intubar cedo, antes do edema",
+    "Oxigênio a 100%: monóxido de carbono",
+    "Circunferencial em tórax ou membro: escarotomia"
+   ],
+   "fala": "Desconfie de lesão inalatória com queimadura de face, vibrissas chamuscadas, escarro carbonáceo, rouquidão ou incêndio em local fechado. Intube cedo, antes do edema. Oxigênio a cem por cento trata o monóxido de carbono. Queimadura circunferencial em tórax ou membro pede escarotomia."
+  },
+  {
+   "rotulo": "Transferir",
+   "titulo": "Centro de queimados",
+   "destaque": "queimados",
+   "topicos": [
+    "Segundo grau acima de 10% da SCQ",
+    "Qualquer terceiro grau",
+    "Face, mãos, pés, genitais, períneo, articulações",
+    "Elétrica, química, inalatória",
+    "Criança ou comorbidade relevante"
+   ],
+   "fala": "Encaminhe ao centro de queimados: segundo grau acima de dez por cento, qualquer terceiro grau, áreas nobres como face, mãos, pés, genitais e articulações, queimaduras elétricas, químicas ou inalatórias, e pacientes com comorbidades."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "titulo": "Doenças exantemáticas",
+ "formato": "slides",
+ "area": 2,
+ "resumo": "Sarampo, rubéola, eritema infeccioso, exantema súbito, escarlatina, varicela e Kawasaki: pistas que diferenciam.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Doenças exantemáticas",
+   "destaque": "exantemáticas",
+   "topicos": [
+    "Sarampo e rubéola",
+    "Eritema infeccioso",
+    "Exantema súbito",
+    "Escarlatina",
+    "Varicela",
+    "Kawasaki"
+   ],
+   "fala": "As doenças exantemáticas se diferenciam por pistas típicas. Vamos ver sarampo, rubéola, eritema infeccioso, exantema súbito, escarlatina, varicela e Kawasaki.",
+   "img": "../../img/flash/infeccoes.webp"
+  },
+  {
+   "rotulo": "Sarampo",
+   "titulo": "Sarampo: os três Cs",
+   "destaque": "três Cs",
+   "topicos": [
+    "Tosse, coriza e conjuntivite",
+    "Manchas de Koplik antes do exantema",
+    "Exantema morbiliforme, craniocaudal",
+    "Complicação: pneumonia; vitamina A",
+    "Notificação imediata"
+   ],
+   "fala": "O sarampo começa com febre alta, tosse, coriza e conjuntivite. As manchas de Koplik aparecem na mucosa oral antes do exantema, que é maculopapular e desce da cabeça para os pés. Dê vitamina A e notifique em até vinte e quatro horas."
+  },
+  {
+   "rotulo": "Rubéola",
+   "titulo": "Rubéola",
+   "destaque": "Rubéola",
+   "topicos": [
+    "Quadro leve, exantema róseo",
+    "Linfonodos retroauriculares e occipitais",
+    "Artralgia em adolescentes",
+    "Grave na gestação: síndrome da rubéola congênita"
+   ],
+   "fala": "A rubéola é leve, com exantema róseo e linfonodos retroauriculares e occipitais aumentados. O grande risco é na gestação, com a síndrome da rubéola congênita: surdez, catarata e cardiopatia."
+  },
+  {
+   "rotulo": "Parvovírus e HHV-6",
+   "titulo": "Eritema infeccioso e exantema súbito",
+   "destaque": "súbito",
+   "topicos": [
+    "Parvovírus B19: face esbofeteada, rendilhado",
+    "Crise aplásica na anemia falciforme",
+    "HHV-6: 3 dias de febre alta",
+    "Exantema aparece quando a febre some"
+   ],
+   "fala": "O eritema infeccioso, do parvovírus B19, dá a face esbofeteada e depois um exantema rendilhado; na anemia falciforme pode causar crise aplásica. No exantema súbito, do herpes vírus seis, a criança tem três dias de febre alta e o exantema surge quando a febre desaparece."
+  },
+  {
+   "rotulo": "Bactéria",
+   "titulo": "Escarlatina",
+   "destaque": "Escarlatina",
+   "topicos": [
+    "Estreptococo do grupo A",
+    "Exantema em lixa, sinal de Pastia",
+    "Palidez perioral (Filatov)",
+    "Língua em framboesa",
+    "Amoxicilina ou penicilina benzatina"
+   ],
+   "fala": "A escarlatina é do estreptococo do grupo A: exantema áspero, em lixa, mais intenso nas dobras, que é o sinal de Pastia, palidez em volta da boca e língua em framboesa. Trate com amoxicilina ou penicilina benzatina."
+  },
+  {
+   "rotulo": "Vesículas",
+   "titulo": "Varicela",
+   "destaque": "Varicela",
+   "topicos": [
+    "Lesões em estágios diferentes ao mesmo tempo",
+    "Começa no tronco, prurido",
+    "Não usar AAS: síndrome de Reye",
+    "Aciclovir: maiores de 12 anos, crônicos, imunossuprimidos",
+    "Complicação mais comum: infecção de pele"
+   ],
+   "fala": "Na varicela, lesões em vários estágios coexistem: mácula, pápula, vesícula e crosta, com muito prurido. Não use AAS pelo risco de síndrome de Reye. Aciclovir para maiores de doze anos, doentes crônicos e imunossuprimidos."
+  },
+  {
+   "rotulo": "Não esquecer",
+   "titulo": "Doença de Kawasaki",
+   "destaque": "Kawasaki",
+   "topicos": [
+    "Febre por 5 dias ou mais",
+    "Conjuntivite sem secreção, lábios rachados",
+    "Alteração de extremidades, exantema, linfonodo cervical",
+    "Risco: aneurisma coronariano",
+    "Imunoglobulina EV e AAS"
+   ],
+   "fala": "Febre por cinco dias ou mais, com conjuntivite sem secreção, lábios fissurados, alteração das extremidades, exantema e linfonodo cervical: pense em Kawasaki. O risco é aneurisma coronariano. Trate com imunoglobulina e AAS e faça ecocardiograma."
+  }
+ ]
+}

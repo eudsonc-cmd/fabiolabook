@@ -68,5 +68,17 @@ DB.aulas = [
     v: "aulas/reanimacao/aula.mp4", p: "aulas/reanimacao/index.html" },
   { i: "trauma", n: "Atendimento inicial ao trauma", a: 1, tipo: "Motion graphics", dur: 95,
     d: "A sequência XABCDE do ATLS: hemorragia, via aérea, tórax, circulação, neurológico e exposição.",
-    v: "aulas/trauma/aula.mp4", p: "aulas/trauma/index.html" }
+    v: "aulas/trauma/aula.mp4", p: "aulas/trauma/index.html" },
+  { i: "hda", n: "Hemorragia digestiva alta", a: 0, tipo: "Slides narrados", dur: 93,
+    d: "Estabilização, Glasgow-Blatchford, úlcera péptica e Forrest, varizes com terlipressina, ceftriaxona e ligadura.",
+    v: "aulas/hda/aula.mp4", p: "aulas/hda/index.html" },
+  { i: "pancreatite", n: "Pancreatite aguda", a: 1, tipo: "Slides narrados", dur: 102,
+    d: "Critérios diagnósticos, causas, gravidade (Atlanta), hidratação, dieta precoce, quando operar e colecistectomia.",
+    v: "aulas/pancreatite/aula.mp4", p: "aulas/pancreatite/index.html" },
+  { i: "queimaduras", n: "Queimaduras", a: 1, tipo: "Slides narrados", dur: 105,
+    d: "Profundidade, regra dos nove, fórmula de Parkland, meta de diurese, via aérea, escarotomia e critérios de transferência.",
+    v: "aulas/queimaduras/aula.mp4", p: "aulas/queimaduras/index.html" },
+  { i: "exantemas", n: "Doenças exantemáticas", a: 2, tipo: "Slides narrados", dur: 102,
+    d: "Sarampo, rubéola, eritema infeccioso, exantema súbito, escarlatina, varicela e Kawasaki: pistas que diferenciam.",
+    v: "aulas/exantemas/aula.mp4", p: "aulas/exantemas/index.html" }
 ];
