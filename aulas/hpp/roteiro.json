@@ -1,0 +1,22 @@
+{
+ "titulo": "Hemorragia pós-parto",
+ "formato": "slides",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Hemorragia pós-parto", "destaque": "pós-parto", "topicos": ["Definição", "Os 4 Ts", "Prevenção", "Tratamento em etapas", "Quando ir para a cirurgia"],
+   "fala": "A hemorragia pós-parto é uma das principais causas de morte materna no Brasil, e cai todo ano. Vamos à definição, às causas, à prevenção e ao tratamento em etapas."},
+  {"rotulo": "Definição", "titulo": "Quanto é demais", "destaque": "demais", "topicos": ["500 mL ou mais em 24 h depois do parto vaginal", "1.000 mL ou mais depois da cesárea", "Ou qualquer perda com instabilidade", "Índice de choque: FC dividida pela PAS", "Índice de 1 ou mais: alerta"],
+   "fala": "Hemorragia pós-parto é a perda de quinhentos mililitros ou mais nas primeiras vinte e quatro horas após o parto vaginal, ou de mil mililitros após a cesárea, ou qualquer perda que cause instabilidade. O índice de choque, frequência dividida pela pressão sistólica, ajuda: um ou mais é sinal de alerta."},
+  {"rotulo": "Causas", "titulo": "Os quatro Ts", "destaque": "quatro Ts", "topicos": ["Tônus: atonia uterina, cerca de 70%", "Trauma: lacerações, rotura, inversão uterina", "Tecido: restos placentários, acretismo", "Trombina: distúrbios de coagulação"],
+   "fala": "As causas se resumem nos quatro Ts. Tônus, a atonia uterina, responde por cerca de setenta por cento. Trauma, como lacerações, rotura e inversão uterina. Tecido, os restos de placenta e o acretismo. E trombina, os distúrbios da coagulação."},
+  {"rotulo": "Prevenção", "titulo": "Ocitocina para todas", "destaque": "para todas", "topicos": ["Ocitocina 10 UI IM logo depois do nascimento", "Tração controlada do cordão", "Massagem uterina depois da dequitação", "Avaliar o tônus a cada 15 min na primeira hora"],
+   "fala": "A prevenção vale para todas as mulheres: ocitocina dez unidades intramuscular logo depois do nascimento, tração controlada do cordão e vigilância do tônus uterino na primeira hora."},
+  {"rotulo": "Primeira hora de ouro", "titulo": "Agir em paralelo", "destaque": "em paralelo", "topicos": ["Chamar ajuda", "Dois acessos calibrosos e cristaloide aquecido", "Massagem uterina bimanual", "Esvaziar a bexiga", "Ácido tranexâmico 1 g EV em até 3 h"],
+   "fala": "Diante da hemorragia, aja em paralelo. Chame ajuda, garanta dois acessos calibrosos, faça massagem uterina bimanual e esvazie a bexiga. E faça ácido tranexâmico, um grama na veia, em até três horas do parto."},
+  {"rotulo": "Uterotônicos", "titulo": "Na sequência certa", "destaque": "sequência certa", "topicos": ["Ocitocina EV em infusão", "Metilergometrina 0,2 mg IM", "Proibida em hipertensas", "Misoprostol 800 mcg via retal", "Sem resposta: balão de tamponamento intrauterino"],
+   "fala": "Na atonia, use os uterotônicos em sequência: ocitocina na veia, depois metilergometrina intramuscular, que é proibida em hipertensas, e misoprostol. Sem resposta, coloque o balão de tamponamento intrauterino, que funciona como ponte para o tratamento definitivo."},
+  {"rotulo": "Cirurgia", "titulo": "Quando o resto falha", "destaque": "o resto falha", "topicos": ["Suturas compressivas (B-Lynch)", "Ligadura de artérias uterinas", "Embolização, se disponível", "Histerectomia: não atrasar", "Traje antichoque não pneumático para transporte"],
+   "fala": "Quando nada disso resolve, vem a cirurgia: suturas compressivas, como a de B-Lynch, ligadura de artérias uterinas, embolização onde houver, e histerectomia, sem atrasar. Para transporte, o traje antichoque não pneumático ganha tempo."},
+  {"rotulo": "Transfusão", "titulo": "Protocolo de transfusão maciça", "destaque": "maciça", "topicos": ["Hemácias, plasma e plaquetas em proporção equilibrada", "Fibrinogênio acima de 200 mg/dL", "Crioprecipitado se fibrinogênio baixo", "Aquecer e corrigir cálcio"],
+   "fala": "Em sangramento grave, acione o protocolo de transfusão maciça, com hemácias, plasma e plaquetas em proporção equilibrada. Mantenha o fibrinogênio acima de duzentos, use crioprecipitado se estiver baixo, aqueça a paciente e corrija o cálcio."}
+ ]
+}

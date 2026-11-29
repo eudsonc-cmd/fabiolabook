@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuberculose · FabíolaBook</title>
+<link rel="stylesheet" href="../_comum/fonts/fonts.css">
+<script>document.documentElement.classList.toggle('video', new URLSearchParams(location.search).get('video') === '1');</script>
+<style>
+  :root {
+    color-scheme: light;
+    --marinho: #233e50;
+    --verde: #33776d;
+    --ouro: #916027;
+    --papel: #fffefa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--marinho); background: #e2ece7; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .interface {
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: 10px;
+    padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  }
+  .visor { width: 100%; min-height: 0; display: grid; place-items: center; }
+  .moldura { position: relative; overflow: hidden; border-radius: 18px; box-shadow: 0 16px 48px #244a3b24; }
+  .palco {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    transform-origin: top left;
+    background: radial-gradient(ellipse at 100% 6%, #f5eedb, transparent 48%), linear-gradient(155deg, #e3eeea, #e6eff2);
+  }
+  .video, .video body, .video .interface, .video .visor, .video .moldura {
+    width: 1080px;
+    height: 1920px;
+    margin: 0;
+    padding: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .video .controles, .controles[hidden] { display: none; }
+  .marca {
+    position: absolute;
+    top: 106px;
+    left: 96px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    color: var(--verde);
+  }
+  .marca svg { width: 36px; height: 36px; }
+  .ornamento { position: absolute; top: 0; right: 0; width: 277px; height: 211px; }
+  .cena { position: absolute; inset: 211px 64px 222px; visibility: hidden; }
+  .cartao {
+    height: 100%;
+    padding: 74px 66px 64px;
+    border-radius: 48px;
+    background: var(--papel);
+    border: 1px solid #ffffff;
+    box-shadow: 0 20px 54px #244a3b15;
+  }
+  .rotulo {
+    margin: 0 0 24px;
+    color: var(--verde);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font: 600 100px/.94 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -.035em;
+  }
+  h1 em { display: block; color: var(--ouro); font-weight: 600; }
+  .topicos { margin: 51px 0 0; padding: 0; list-style: none; border-top: 1px solid #dbe6e0; }
+  .topicos li {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    gap: 25px;
+    align-items: baseline;
+    padding: 25px 0;
+    border-bottom: 1px solid #dbe6e0;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.24;
+    overflow-wrap: break-word;
+  }
+  .topicos li::before {
+    content: '';
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #649e8d;
+    transform: translateY(-.19em);
+  }
+  .topicos.densa li { padding: 20px 0; font-size: 43px; }
+  .rodape { position: absolute; inset: auto 96px 104px; }
+  .capitulos { display: flex; gap: 12px; }
+  .capitulos span {
+    flex: 1;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #ceded7;
+  }
+  .capitulos i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--verde);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .pagina {
+    display: block;
+    margin-top: 23px;
+    color: var(--verde);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: .11em;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(100%, 420px);
+    padding: 5px 14px 5px 5px;
+    border-radius: 28px;
+    background: var(--papel);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    color: white;
+    background: var(--verde);
+    cursor: pointer;
+  }
+  button svg { width: 18px; height: 18px; fill: currentColor; }
+  button[data-ativo="true"] .tocar, button[data-ativo="false"] .pausar { display: none; }
+  input { flex: 1; min-width: 0; accent-color: var(--verde); cursor: pointer; }
+  output { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .aviso { position: absolute; bottom: 82px; margin: 0 12px; padding: 10px 14px; border-radius: 12px; background: var(--papel); }
+  .aviso:empty { display: none; }
+</style>
+</head>
+<body>
+<main class="interface" aria-label="Aula narrada: Tuberculose">
+  <div class="visor">
+    <div class="moldura">
+      <div class="palco">
+        <div class="marca">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6c-4-3-9-3-14-1v22c5-2 10-2 14 1 4-3 9-3 14-1V5c-5-2-10-2-14 1Zm0 0v22"/>
+          </svg>
+          FabíolaBook
+        </div>
+        <svg class="ornamento" viewBox="0 0 277 211" fill="none" aria-hidden="true">
+          <path d="M84 0a193 193 0 0 0 193 193M116 0a161 161 0 0 0 161 161M148 0a129 129 0 0 0 129 129" stroke="#a5c5b9" stroke-width="2"/>
+          <circle cx="169" cy="70" r="6" fill="#bb925e"/>
+        </svg>
+        <footer class="rodape" aria-hidden="true">
+          <div class="capitulos"></div>
+          <span class="pagina"></span>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <div class="controles" hidden>
+    <button type="button" data-ativo="false" aria-label="Reproduzir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tocar" d="M8 4v16l13-8z"/><path class="pausar" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+    </button>
+    <input type="range" aria-label="Posição na aula" min="0" value="0" step="0.01">
+    <output aria-hidden="true">0:00</output>
+  </div>
+  <div class="aviso" role="status"></div>
+</main>
+<script src="../_comum/gsap.min.js"></script>
+<script src="tempos.js"></script>
+<!-- Cópia dos textos exibidos para abertura direta pelo sistema de arquivos. -->
+<script type="application/json" id="roteiro-local">
+[{"rotulo": "Aula", "titulo": "Tuberculose", "destaque": "", "topicos": ["Quem investigar", "Diagnóstico", "Esquema básico", "Infecção latente", "Situações especiais"], "fala": "Tuberculose aparece em clínica, pediatria e preventiva. Nesta aula: quem investigar, como diagnosticar, o esquema básico, a infecção latente e as situações especiais."}, {"rotulo": "Busca ativa", "titulo": "Tosse por 3 semanas", "destaque": "3 semanas", "topicos": ["Sintomático respiratório: tosse por 3 semanas ou mais", "Populações vulneráveis: qualquer tempo de tosse", "Pessoas privadas de liberdade, situação de rua, HIV, indígenas", "Febre vespertina, sudorese noturna, emagrecimento"], "fala": "O sintomático respiratório é quem tem tosse há três semanas ou mais. Em populações vulneráveis, como pessoas privadas de liberdade, em situação de rua, com HIV ou indígenas, qualquer tempo de tosse já justifica investigar. Febre vespertina, sudorese noturna e emagrecimento reforçam a suspeita."}, {"rotulo": "Diagnóstico", "titulo": "Teste rápido molecular", "destaque": "molecular", "topicos": ["TRM-TB no escarro: primeira escolha", "Detecta resistência à rifampicina", "Baciloscopia onde não houver TRM", "Cultura com teste de sensibilidade nos casos especiais", "Radiografia: lobos superiores, cavitação"], "fala": "O teste rápido molecular no escarro é a primeira escolha, e ainda detecta resistência à rifampicina. Onde não houver, faz-se baciloscopia. A cultura com teste de sensibilidade entra nos retratamentos, contatos de resistentes e populações vulneráveis. Na radiografia, o típico são lesões nos lobos superiores, com cavitação."}, {"rotulo": "Tratamento", "titulo": "Esquema básico", "destaque": "básico", "topicos": ["2 meses de RHZE", "4 meses de RH", "Meningoencefalite e osteoarticular: 10 meses de RH", "Tomar em jejum, uma vez ao dia", "Tratamento diretamente observado"], "fala": "O esquema básico tem dois meses de rifampicina, isoniazida, pirazinamida e etambutol, seguidos de quatro meses de rifampicina e isoniazida. Na meningoencefalite e na forma osteoarticular, a manutenção vai a dez meses. A tomada é diária, em jejum, de preferência observada por um profissional."}, {"rotulo": "Efeitos adversos", "titulo": "Os que mais caem", "destaque": "mais caem", "topicos": ["Rifampicina: urina alaranjada, interações, reduz anticoncepcional", "Isoniazida: neuropatia (dar piridoxina), hepatite", "Pirazinamida: hiperuricemia, artralgia", "Etambutol: neurite óptica", "Hepatite: suspender se transaminases acima de 5 vezes"], "fala": "Os efeitos que mais caem: rifampicina deixa a urina alaranjada e reduz o efeito do anticoncepcional; isoniazida causa neuropatia, prevenida com piridoxina; pirazinamida eleva o ácido úrico; e etambutol causa neurite óptica. Hepatite com transaminases acima de cinco vezes o normal, ou três vezes com sintomas, obriga a suspender."}, {"rotulo": "Infecção latente", "titulo": "Tratar quem pode adoecer", "destaque": "pode adoecer", "topicos": ["Contato com PPD de 5 mm ou mais ou IGRA positivo", "Afastar doença ativa antes", "3HP: rifapentina com isoniazida, 12 doses semanais", "Ou isoniazida por 6 a 9 meses, ou rifampicina por 4 meses"], "fala": "Na infecção latente, trate contatos e grupos de risco com prova tuberculínica de cinco milímetros ou mais, ou IGRA positivo, depois de afastar doença ativa. Os esquemas são rifapentina com isoniazida em doze doses semanais, isoniazida por seis a nove meses, ou rifampicina por quatro meses."}, {"rotulo": "Especiais", "titulo": "HIV, gestação e criança", "destaque": "e criança", "topicos": ["HIV: tratar a TB e iniciar antirretroviral em até 2 semanas", "Meningite tuberculosa: antirretroviral depois de 4 a 8 semanas", "Gestante: esquema básico com piridoxina", "Criança abaixo de 10 anos: RHZ, sem etambutol", "Notificação compulsória"], "fala": "Com HIV, trate a tuberculose e comece o antirretroviral em até duas semanas, exceto na meningite, quando se espera de quatro a oito semanas. Na gestante, o esquema é o mesmo, com piridoxina. Abaixo de dez anos, usa-se o esquema sem etambutol. E toda tuberculose é de notificação compulsória."}, {"rotulo": "Controle", "titulo": "Seguimento e contatos", "destaque": "contatos", "topicos": ["Baciloscopia mensal na forma pulmonar", "Positiva no 2º mês: cultura e teste de sensibilidade", "Avaliar todos os contatos", "Abandono: 30 dias sem tomar depois de iniciado"], "fala": "No seguimento, faça baciloscopia mensal na forma pulmonar; se continuar positiva no segundo mês, peça cultura e teste de sensibilidade. Avalie todos os contatos. E lembre: abandono é ficar trinta dias ou mais sem tomar a medicação depois de iniciado o tratamento."}]
+</script>
+<script>
+'use strict';
+
+const video = document.documentElement.classList.contains('video');
+const palco = document.querySelector('.palco');
+const aviso = document.querySelector('.aviso');
+const pagina = document.querySelector('.pagina');
+const capitulos = document.querySelector('.capitulos');
+const tempos = window.TEMPOS;
+const limites = [0];
+for (const tempo of tempos) limites.push(Math.round((limites.at(-1) + tempo) * 100) / 100);
+const fimNarracao = limites.at(-1);
+window.DURACAO = fimNarracao + 1.5;
+
+const linha = gsap.timeline({ paused: true });
+const slides = [];
+const movimentoReduzido = !video && matchMedia('(prefers-reduced-motion: reduce)');
+const destaques = [];
+
+function indiceDoSlide(tempo) {
+  const proximo = limites.findIndex(limite => limite > tempo);
+  return proximo < 0 ? tempos.length - 1 : proximo - 1;
+}
+
+function renderizar(tempo) {
+  const posicao = gsap.utils.clamp(0, window.DURACAO, Number(tempo) || 0);
+  linha.seek(posicao);
+  const indice = indiceDoSlide(posicao);
+  slides.forEach((slide, ordem) => {
+    slide.style.visibility = ordem === indice ? 'visible' : 'hidden';
+  });
+  pagina.textContent = String(indice + 1).padStart(2, '0') + ' / ' + String(tempos.length).padStart(2, '0');
+}
+
+window.seek = renderizar;
+
+function montarSlides(cenas) {
+  linha.clear();
+  slides.splice(0).forEach(cena => cena.remove());
+  capitulos.replaceChildren();
+  const animar = !movimentoReduzido?.matches;
+
+  cenas.forEach(({ rotulo, titulo, topicos }, indice) => {
+    const cena = document.createElement('section');
+    cena.className = 'cena';
+    cena.innerHTML = '<div class="cartao"><p class="rotulo"></p><h1></h1><ul class="topicos" role="list"></ul></div>';
+    cena.querySelector('.rotulo').textContent = rotulo;
+    const cabecalho = cena.querySelector('h1');
+    const destaque = cenas[indice].destaque ?? destaques[indice] ?? "";
+    if (destaque && titulo.endsWith(' ' + destaque)) {
+      const enfase = document.createElement('em');
+      enfase.textContent = destaque;
+      cabecalho.append(titulo.slice(0, -destaque.length), enfase);
+    } else {
+      cabecalho.textContent = titulo;
+    }
+    const lista = cena.querySelector('.topicos');
+    lista.classList.toggle('densa', topicos.length > 5);
+    const itens = topicos.map(topico => {
+      const item = document.createElement('li');
+      const texto = document.createElement('span');
+      texto.textContent = topico;
+      item.append(texto);
+      lista.append(item);
+      return item;
+    });
+    palco.insertBefore(cena, palco.querySelector('.rodape'));
+    slides.push(cena);
+
+    const segmento = document.createElement('span');
+    const preenchimento = document.createElement('i');
+    segmento.append(preenchimento);
+    capitulos.append(segmento);
+
+    const inicio = limites[indice];
+    const duracao = tempos[indice];
+    const cartao = cena.firstElementChild;
+    if (animar && indice > 0) {
+      linha.fromTo(cartao, { opacity: .7, y: 14 }, {
+        opacity: 1, y: 0, duration: .3, ease: 'power2.out', immediateRender: false
+      }, inicio);
+    }
+    gsap.set(itens, { autoAlpha: 0, y: animar ? 12 : 0 });
+    itens.forEach((item, ordem) => {
+      const entrada = inicio + .24 + ordem * (duracao * .64 - .24) / Math.max(1, itens.length - 1);
+      if (animar) {
+        linha.to(item, { autoAlpha: 1, y: 0, duration: .28, ease: 'power2.out' }, entrada);
+      } else {
+        linha.set(item, { autoAlpha: 1 }, entrada);
+      }
+    });
+    linha.to(preenchimento, { scaleX: 1, duration: duracao, ease: 'none' }, inicio);
+  });
+  // Estende a timeline durante a permanência do último quadro.
+  linha.to({}, { duration: 1.5 }, fimNarracao);
+}
+
+function configurarReprodutor(cenas) {
+  const visor = document.querySelector('.visor');
+  const moldura = document.querySelector('.moldura');
+  const controles = document.querySelector('.controles');
+  const botao = controles.querySelector('button');
+  const barra = controles.querySelector('input');
+  const relogio = controles.querySelector('output');
+
+  const audio = new Audio();
+  audio.preload = 'auto';
+  barra.max = window.DURACAO;
+  let posicao = 0;
+  let faixa = -1;
+  let ativo = false;
+  let quadro = 0;
+  let sessao = 0;
+  let inicioCauda = 0;
+
+  function ajustarPalco() {
+    const escala = Math.min(visor.clientWidth / 1080, visor.clientHeight / 1920);
+    moldura.style.width = 1080 * escala + 'px';
+    moldura.style.height = 1920 * escala + 'px';
+    palco.style.transform = 'scale(' + escala + ')';
+  }
+
+  function mostrar(tempo) {
+    posicao = Math.min(tempo, window.DURACAO);
+    renderizar(posicao);
+    barra.value = posicao;
+    const segundos = Math.floor(posicao);
+    const texto = Math.floor(segundos / 60) + ':' + String(segundos % 60).padStart(2, '0');
+    relogio.textContent = texto;
+    barra.setAttribute('aria-valuetext', texto);
+  }
+
+  function estadoReproducao(valor) {
+    ativo = valor;
+    botao.dataset.ativo = String(valor);
+    botao.setAttribute('aria-label', valor ? 'Pausar' : 'Reproduzir');
+  }
+
+  function pausar() {
+    ++sessao;
+    estadoReproducao(false);
+    cancelAnimationFrame(quadro);
+    audio.pause();
+  }
+
+  function prepararFaixa() {
+    const indice = indiceDoSlide(posicao);
+    if (indice !== faixa) {
+      faixa = indice;
+      audio.src = 'voz/c' + faixa + '.mp3';
+    }
+    const proporcao = (posicao - limites[faixa]) / tempos[faixa];
+    audio.currentTime = proporcao * (Number.isFinite(audio.duration) ? audio.duration : tempos[faixa]);
+  }
+
+  function atualizar(agora) {
+    if (!ativo) return;
+    if (posicao >= fimNarracao) {
+      mostrar(fimNarracao + (agora - inicioCauda) / 1000);
+      if (posicao >= window.DURACAO) {
+        pausar();
+        return;
+      }
+    } else if (!audio.seeking) {
+      const duracao = Number.isFinite(audio.duration) ? audio.duration : tempos[faixa];
+      const tempoLocal = audio.currentTime / duracao * tempos[faixa];
+      mostrar(limites[faixa] + Math.min(tempoLocal, tempos[faixa] - .001));
+    }
+    quadro = requestAnimationFrame(atualizar);
+  }
+
+  async function reproduzir() {
+    const tentativa = ++sessao;
+    aviso.textContent = '';
+    estadoReproducao(true);
+    if (posicao >= fimNarracao) {
+      inicioCauda = performance.now() - (posicao - fimNarracao) * 1000;
+    } else {
+      prepararFaixa();
+      try {
+        await audio.play();
+      } catch {
+        if (tentativa === sessao) {
+          pausar();
+          aviso.textContent = 'Não foi possível reproduzir a narração.';
+        }
+        return;
+      }
+    }
+    if (tentativa === sessao) quadro = requestAnimationFrame(atualizar);
+  }
+
+  audio.addEventListener('ended', () => {
+    if (!ativo || !audio.ended) return;
+    pausar();
+    mostrar(limites[faixa + 1]);
+    reproduzir();
+  });
+
+  audio.addEventListener('error', () => {
+    if (!ativo || !audio.error) return;
+    pausar();
+    aviso.textContent = 'Não foi possível carregar a narração.';
+  });
+
+  botao.addEventListener('click', () => {
+    if (ativo) {
+      pausar();
+    } else {
+      if (posicao >= window.DURACAO) mostrar(0);
+      reproduzir();
+    }
+  });
+
+  barra.addEventListener('input', () => {
+    const retomar = ativo;
+    pausar();
+    mostrar(Number(barra.value));
+    if (retomar && posicao < window.DURACAO) reproduzir();
+  });
+
+  movimentoReduzido.addEventListener('change', () => {
+    montarSlides(cenas);
+    mostrar(posicao);
+  });
+  controles.hidden = false;
+  ajustarPalco();
+  new ResizeObserver(ajustarPalco).observe(visor);
+  mostrar(0);
+}
+
+async function carregarRoteiro() {
+  if (location.protocol === 'file:') {
+    return JSON.parse(document.querySelector('#roteiro-local').textContent);
+  }
+  const resposta = await fetch('roteiro.json');
+  if (!resposta.ok) throw new Error('Falha ao carregar o roteiro.');
+  return (await resposta.json()).cenas;
+}
+
+window.pronto = (async () => {
+  const cenas = await carregarRoteiro();
+  if (cenas.length !== tempos.length) throw new Error('O roteiro e os tempos têm quantidades diferentes de slides.');
+  montarSlides(cenas);
+  renderizar(0);
+  await document.fonts.ready;
+  if (!video) configurarReprodutor(cenas);
+})();
+window.pronto.catch(() => { aviso.textContent = 'Não foi possível carregar a aula.'; });
+</script>
+</body>
+</html>

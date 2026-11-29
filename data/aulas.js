@@ -11,5 +11,17 @@ DB.aulas = [
     v: "aulas/sepse/aula.mp4", p: "aulas/sepse/index.html" },
   { i: "sus", n: "SUS e atenção primária", a: 4, tipo: "Slides narrados", dur: 134,
     d: "Princípios do SUS, Leis 8.080 e 8.142, atributos de Starfield, Saúde da Família, níveis de prevenção e notificação.",
-    v: "aulas/sus/aula.mp4", p: "aulas/sus/index.html" }
+    v: "aulas/sus/aula.mp4", p: "aulas/sus/index.html" },
+  { i: "sca", n: "Síndrome coronariana aguda", a: 0, tipo: "Slides narrados", dur: 145,
+    d: "ECG na porta, topografia do infarto, terapia inicial, reperfusão, contraindicações à trombólise e complicações.",
+    v: "aulas/sca/aula.mp4", p: "aulas/sca/index.html" },
+  { i: "avc", n: "AVC isquêmico agudo", a: 0, tipo: "Slides narrados", dur: 142,
+    d: "Reconhecimento, tomografia, trombólise e suas contraindicações, trombectomia, cuidados gerais e prevenção secundária.",
+    v: "aulas/avc/aula.mp4", p: "aulas/avc/index.html" },
+  { i: "hpp", n: "Hemorragia pós-parto", a: 3, tipo: "Slides narrados", dur: 117,
+    d: "Definição, os 4 Ts, prevenção com ocitocina, ácido tranexâmico, uterotônicos, cirurgia e transfusão maciça.",
+    v: "aulas/hpp/aula.mp4", p: "aulas/hpp/index.html" },
+  { i: "tb", n: "Tuberculose", a: 0, tipo: "Slides narrados", dur: 147,
+    d: "Busca ativa, teste rápido molecular, esquema básico, efeitos adversos, infecção latente e situações especiais.",
+    v: "aulas/tb/aula.mp4", p: "aulas/tb/index.html" }
 ];
