@@ -31,7 +31,7 @@ DB.resumos = [];
     [["Perfil frio e úmido. Tratamento inicial?", ["Furosemida isolada", "Inotrópico (dobutamina) e depois diurético", "Betabloqueador EV", "Volume"], 1, "Hipoperfusão com congestão."],
      ["Qual NÃO reduz mortalidade na IC FE reduzida?", ["Carvedilol", "Furosemida", "Espironolactona", "Dapagliflozina"], 1, "Diurético melhora sintomas."]]);
   R(0, "sca", "Síndrome coronariana aguda", "coracao", [
-    ["Porta", "ECG em até 10 min", "Supra de ST ou BRE novo: IAM com supra", "Sem supra: troponina seriada", "Troponina sobe/cai: IAM sem supra"],
+    ["Porta", "ECG em até 10 min", "Supra de ST: IAM com supra", "BRE (novo ou não): critérios de Sgarbossa + clínica; instável = tratar como supra", "Sem supra: troponina seriada; sobe/cai + quadro isquêmico = IAM sem supra"],
     ["Topografia", "V1-V4: anterior (DA)", "DII, DIII, aVF: inferior (CD)", "DI, aVL, V5, V6: lateral (Cx)", "Inferior: pedir V3R/V4R"],
     ["Terapia", "AAS + 2º antiagregante", "Anticoagulante", "Estatina alta intensidade", "O2 só se Sat abaixo de 90%"],
     ["Reperfusão (até 12 h)", "Angioplastia: porta-balão até 90 min", "Sem hemodinâmica em 120 min: trombólise em 30 min", "Depois da trombólise: cateterismo em 2 a 24 h"]],
@@ -149,7 +149,7 @@ DB.resumos = [];
     ["3 perguntas", "Termo? Respira ou chora? Tônus bom?", "Sim: pele a pele, clampeamento em 1 a 3 min"],
     ["Passos iniciais (30 s)", "Calor · posicionar · aspirar só se preciso · secar"],
     ["VPP em até 60 s", "Apneia, respiração irregular ou FC abaixo de 100", "Termo: ar ambiente", "Oxímetro na mão direita"],
-    ["Massagem", "FC abaixo de 60 após 30 s de VPP", "3:1 com O2 100%", "Adrenalina 0,01-0,03 mg/kg EV (umbilical)"]],
+    ["Massagem e adrenalina", "FC abaixo de 60 após 30 s de VPP efetiva: intubar + massagem 3:1 com O2 100%", "Ainda abaixo de 60 após 60 s de massagem: adrenalina 0,01-0,03 mg/kg EV (umbilical)"]],
     "Ventilar é o passo mais importante.",
     [["RN em apneia após passos iniciais:", ["Massagem", "VPP com máscara", "Adrenalina", "Intubar e aspirar traqueia"], 1, ""],
      ["Relação compressão-ventilação no RN:", ["15:2", "3:1", "30:2", "5:1"], 1, ""]]);
@@ -169,7 +169,7 @@ DB.resumos = [];
   R(2, "desidratacao", "Diarreia e desidratação", "copo", [
     ["Plano A", "Casa: mais líquidos, SRO após evacuações", "Zinco 10-14 dias"],
     ["Plano B", "SRO 50-100 mL/kg em 4-6 h na unidade"],
-    ["Plano C", "EV: SF 20 mL/kg em 30 min (abaixo de 5 anos), repetir"],
+    ["Plano C", "Expansão: SF 20 mL/kg em 30 min (abaixo de 5 anos)", "Reavaliar após cada etapa; repetir até sair dos sinais de desidratação", "Depois: manutenção + reposição EV", "SRO assim que conseguir beber; hidratada → plano A"],
     ["Antibiótico", "Só disenteria com comprometimento, cólera grave, imunossuprimido", "Antidiarreico: contraindicado"]],
     "Diarreia com sangue + palidez + oligúria = SHU.",
     [["Criança irritada, sedenta, olhos fundos, prega lenta:", ["Plano A", "Plano B", "Plano C", "Antibiótico"], 1, ""]]);
@@ -243,8 +243,8 @@ DB.resumos = [];
     "Sífilis primária: úlcera indolor e endurecida.",
     [["Corrimento com odor de peixe e células-guia:", ["Candidíase", "Vaginose bacteriana", "Tricomoníase", "Cervicite"], 1, ""]]);
   R(3, "rastreio-gine", "Rastreio de colo e mama", "flor", [
-    ["Colo", "Citologia 25 a 64 anos, a cada 3 anos após 2 normais", "ASC-US: repetir (6 m se 30+)", "HSIL: colposcopia"],
-    ["Mama", "Mamografia 50-69 anos a cada 2 anos", "40-49: decisão compartilhada", "BI-RADS 0: complementar · 3: 6 meses · 4-5: biópsia"],
+    ["Colo", "Onde implantado: DNA-HPV 25 a 64 anos, a cada 5 anos se negativo", "Sem DNA-HPV: citologia a cada 3 anos após 2 normais", "HPV 16/18 ou HSIL: colposcopia"],
+    ["Mama", "Mamografia 50-74 anos a cada 2 anos", "40-49: decisão compartilhada", "BI-RADS 0: complementar · 3: 6 meses · 4-5: biópsia"],
     ["Endométrio", "Sangramento pós-menopausa + endométrio acima de 4 mm: biópsia"]],
     "Antes de 25 anos não se rastreia colo.",
     [["HSIL na citologia:", ["Repetir em 6 meses", "Colposcopia", "Histerectomia", "Nada"], 1, ""]]);
