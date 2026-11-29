@@ -458,3 +458,10 @@ textarea.in { display: block; min-height: 106px; resize: vertical; }
 .rxf.on .pin { opacity: 1; }
 .ach { margin: 0; padding-left: 1.3em; line-height: 1.55; }
 .ach li { margin: 6px 0; }
+
+.fcard { display: flex; flex-direction: column; justify-content: center; gap: 18px; width: 100%; min-height: 300px; margin: 14px 0; padding: 28px 22px; border: 1px solid var(--line, rgba(0,0,0,.1)); border-radius: 22px; background: var(--card, #fff); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fcard .fq { font-family: var(--serif, Georgia, serif); font-size: 1.35rem; line-height: 1.35; }
+.fcard .fa { padding-top: 16px; border-top: 1px solid var(--line, rgba(0,0,0,.1)); font-size: 1.02rem; line-height: 1.55; }
+.fcard small { color: var(--muted); }
+.fbtn { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.fbtn .btn { margin: 0; }

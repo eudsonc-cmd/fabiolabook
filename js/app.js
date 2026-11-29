@@ -199,6 +199,8 @@
     return { title: "Estudo", html: `
       <p class="note">${DB.questions.length} questões autorais no estilo PSU e Enare.</p><div class="stat"><div><b>${ids.length}</b><small>respondidas</small></div><div><b>${ids.length ? Math.round(okN / ids.length * 100) + "%" : "–"}</b><small>de acerto</small></div><div><b>${wrong.length}</b><small>para rever</small></div></div>
       <button class="btn" data-go="all" data-n="10">Simulado rápido · 10 questões</button><div class="row2"><button class="btn ghost" data-go="all" data-n="30">30 questões</button><button class="btn ghost" data-go="all" data-n="50">50 questões</button></div>
+      <a class="btn ghost" href="#/fontes">Provas oficiais anteriores do Enare e do PSU</a>
+      <a class="btn ghost" href="#/flash">Flashcards · ${DB.flash.length} cartões</a>
       ${wrong.length ? `<button class="btn ghost" data-go="wrong">Rever as ${wrong.length} que errei</button>` : ""}
       ${sec("Por área")}
       <div class="list">${DB.areas.map((a, i) => `<a class="row" href="#" data-go="${i}"><span class="t"><b>${a}</b><small>${DB.questions.filter(q => q.a === i).length} questões</small></span>${ic("back")}</a>`).join("")}</div>
@@ -212,6 +214,51 @@
           Q = { pool, i: 0, ok: 0, name: g === "all" ? "Simulado" : g === "wrong" ? "Revisão" : DB.areas[+g] }; location.hash = "#/quiz";
         }));
         const r = $("#rst"); if (r) r.addEventListener("click", () => { if (confirm("Apagar todo o histórico de respostas?")) { LS.s("quiz", {}); go(); } });
+      } };
+  }
+  // ───────── Flashcards com repetição espaçada simples (caixas de Leitner)
+  let FC = null;
+  const DAY = 864e5, GAP = [0, 1, 3, 7, 21, 60];
+  function flash() {
+    const st = LS.g("fc", {}), now = Date.now(), due = c => !st[c.i] || st[c.i].d <= now;
+    const learned = DB.flash.filter(c => st[c.i] && st[c.i].b >= 3).length, dueAll = DB.flash.filter(due);
+    const start = (cards, name) => { FC = { cards: shuffle(cards).slice(0, 30), i: 0, name }; location.hash = "#/fc"; };
+    return { title: "Flashcards", back: 1, html: `
+      <div class="stat"><div><b>${DB.flash.length}</b><small>cartões</small></div><div><b>${dueAll.length}</b><small>para hoje</small></div><div><b>${learned}</b><small>memorizados</small></div></div>
+      <button class="btn" id="go-due" ${dueAll.length ? "" : "disabled"}>${dueAll.length ? "Revisar os de hoje" : "Nada para revisar hoje"}</button>
+      ${sec("Por área")}
+      <div class="list">${DB.areas.map((ar, k) => { const c = DB.flash.filter(x => x.a === k); return `<a class="row" href="#" data-a="${k}"><span class="t"><b>${ar}</b><small>${c.length} cartões · ${c.filter(due).length} para hoje</small></span>${ic("back")}</a>`; }).join("")}</div>
+      ${sec("Por tema")}
+      <div class="chips" style="flex-wrap:wrap">${[...new Set(DB.flash.map(x => x.t))].map(t => `<button class="chip" data-t="${esc(t)}">${t}</button>`).join("")}</div>
+      <p class="note">Toque no cartão para ver a resposta e diga como foi. O que você erra volta logo; o que você sabe volta em 1, 3, 7, 21 e 60 dias.</p>
+      ${Object.keys(st).length ? `<button class="btn ghost" id="fc-zero">Zerar o progresso dos flashcards</button>` : ""}`,
+      after() {
+        $("#go-due").addEventListener("click", () => dueAll.length && start(dueAll, "Revisão de hoje"));
+        $$("[data-a]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); const k = +b.dataset.a, c = DB.flash.filter(x => x.a === k), d = c.filter(due); start(d.length ? d : c, DB.areas[k]); }));
+        $$("[data-t]").forEach(b => b.addEventListener("click", () => start(DB.flash.filter(x => x.t === b.dataset.t), b.dataset.t)));
+        const z = $("#fc-zero"); if (z) z.addEventListener("click", () => { if (confirm("Apagar o progresso dos flashcards?")) { LS.s("fc", {}); go(); } });
+      } };
+  }
+  function fc() {
+    if (!FC || !FC.cards.length) { location.hash = "#/flash"; return flash(); }
+    if (FC.i >= FC.cards.length) return { title: FC.name, back: 1, html: `<div class="result ok"><div class="v">Revisão concluída</div><div class="x">Os cartões que você errou voltam ainda hoje.</div></div><a class="btn" href="#/flash">Voltar aos flashcards</a>` };
+    const c = FC.cards[FC.i];
+    return { title: FC.name, back: 1, html: `
+      <div class="prog"><i style="width:${FC.i / FC.cards.length * 100}%"></i></div>
+      <p class="eyebrow" style="margin-top:14px">${FC.i + 1} de ${FC.cards.length} · ${DB.areas[c.a]} · ${c.t}</p>
+      <button class="fcard" id="card" aria-live="polite"><span class="fq">${c.f}</span><span class="fa" hidden>${c.b}</span><small>Toque para ver a resposta</small></button>
+      <div class="fbtn" id="rate" hidden><button class="btn ghost" data-r="0">Errei</button><button class="btn ghost" data-r="1">Difícil</button><button class="btn" data-r="2">Sabia</button></div>`,
+      after() {
+        $("#card").addEventListener("click", () => { $(".fa").hidden = false; $("#card small").hidden = true; $("#rate").hidden = false; });
+        $$("[data-r]").forEach(b => b.addEventListener("click", () => {
+          const st = LS.g("fc", {}), o = st[c.i] || { b: 0 }, r = +b.dataset.r, now = Date.now();
+          if (r === 0) st[c.i] = { b: 0, d: now + 6e5 };
+          else if (r === 1) st[c.i] = { b: Math.max(1, o.b), d: now + DAY };
+          else { const nb = Math.min(o.b + 1, GAP.length - 1); st[c.i] = { b: nb, d: now + GAP[nb] * DAY }; }
+          LS.s("fc", st);
+          if (r === 0) FC.cards.push(c);
+          FC.i++; go();
+        }));
       } };
   }
   function quiz() {
@@ -344,8 +391,8 @@
   }
 
   // ───────── Navegação
-  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, atlas, rx, ecg, emerg, lab, notas, fontes };
-  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo" };
+  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, flash, fc, atlas, rx, ecg, emerg, lab, notas, fontes };
+  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", flash: "estudo", fc: "estudo" };
   const TABS = [["", "home", "Início"], ["bulario", "pill", "Bulário"], ["condutas", "clip", "Condutas"], ["calc", "calc", "Cálculos"], ["estudo", "cap", "Estudo"]];
   let lastHash = null;
   function go() {
