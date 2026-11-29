@@ -9,6 +9,11 @@
     if (o.p) y += G(d, -o.pr, o.p, .028);
     y += G(d, -.028 * o.w, -o.q, .009 * o.w) + G(d, 0, o.r, .012 * o.w) + G(d, .03 * o.w, -o.s, .013 * o.w);
     if (o.st) y += o.st * sig((d - .04 * o.w) / .008) * sig((o.to - d) / .03);
+    if (o.delta) y += G(d, -.035, o.delta, .02);
+    if (o.r2) y += G(d, .065 * o.w, o.r2, .012 * o.w);
+    if (o.prd) y += G(d, -.065, -o.prd, .025);
+    if (o.u) y += G(d, o.to + .17, o.u, .045);
+    if (o.spk) y += G(d, -.045 * o.w, o.spk, .0025);
     return y + G(d, o.to, o.ta, o.tw);
   }
   const reg = (hr, o, t0 = .45) => { const b = [], rr = 60 / hr; for (let t = t0; t < 6.6; t += rr) b.push([t, { ...N, ...o }]); return b; };
@@ -33,7 +38,17 @@
     isquemia: () => ({ b: reg(78, { st: -.18, ta: -.25 }) }),
     hiperk: () => ({ b: reg(62, { p: .03, w: 1.7, ta: .85, tw: .035, to: .26, s: .5 }) }),
     esv: () => { const b = reg(72), rr = 60 / 72; b[3] = [b[3][0] - .32 * rr, { ...N, p: 0, w: 2.2, r: 1.3, s: .6, ta: -.45, to: .32 }]; return { b }; },
-    qtlongo: () => ({ b: reg(60, { to: .44, tw: .075 }) })
+    qtlongo: () => ({ b: reg(60, { to: .44, tw: .075 }) }),
+    wpw: () => ({ b: reg(72, { pr: .09, delta: .38, w: 1.35, q: 0 }) }),
+    brd: () => ({ b: reg(72, { r: .45, s: .35, r2: .95, w: 1.25, ta: -.22, q: 0 }) }),
+    bre: () => ({ b: reg(72, { q: 0, r: .25, s: 1.05, w: 2.1, st: .2, ta: .38, to: .33 }) }),
+    pericardite: () => ({ b: reg(92, { st: .17, ta: .3, prd: .07, q: 0 }) }),
+    hipok: () => ({ b: reg(76, { ta: .07, tw: .06, u: .2, st: -.06 }) }),
+    torsades: () => ({ b: [], base: t => (.25 + .8 * Math.abs(S(TAU * .33 * t))) * S(TAU * 3.9 * t) }),
+    juncional: () => ({ b: reg(50, { p: 0 }) }),
+    tam: () => { const r = rnd(11), b = []; for (let t = .35; t < 6.6; t += .46 + r() * .2) b.push([t, { ...N, p: .05 + r() * .14, pr: .11 + r() * .09 }]); return { b }; },
+    marcapasso: () => ({ b: reg(70, { p: 0, spk: 1.6, w: 1.9, q: 0, r: 1, s: .5, ta: -.35, to: .34 }) }),
+    brugada: () => ({ b: reg(72, { q: 0, r: .55, s: 0, st: .42, ta: -.3, to: .3, tw: .06 }) })
   };
 
   // Traçado de 6 s a 25 mm/s: 100 px por segundo e 40 px por mV.
@@ -69,6 +84,16 @@
     { i: "isquemia", n: "Infra de ST e inversão de T", c: ["Infradesnivelamento horizontal ou descendente de ST", "Onda T invertida e simétrica"], x: "No contexto de dor torácica, síndrome coronariana sem supra: troponina seriada, antiagregação, anticoagulação e estratificação." },
     { i: "hiperk", n: "Hipercalemia", c: ["Onda T alta, apiculada e de base estreita", "Achatamento de P e aumento do PR", "Alargamento do QRS, até padrão sinusoidal"], x: "Gluconato de cálcio 10% 10 mL EV, insulina com glicose, salbutamol e remoção do potássio." },
     { i: "esv", n: "Extrassístole ventricular", c: ["Batimento precoce de QRS largo, sem P antes", "Onda T oposta ao QRS", "Pausa compensatória"], x: "Isolada e sem cardiopatia: tranquilizar. Frequente: investigar cardiopatia e eletrólitos." },
+    { i: "wpw", n: "Pré-excitação (Wolff-Parkinson-White)", c: ["PR curto, abaixo de 120 ms", "Onda delta: início do QRS empastado", "QRS alargado"], x: "FA pré-excitada (irregular, de QRS largo e variável): não usar adenosina, betabloqueador, bloqueador de cálcio nem digoxina. Instável: cardioversão; estável: procainamida ou amiodarona. Definitivo: ablação da via acessória." },
+    { i: "brd", n: "Bloqueio de ramo direito", c: ["QRS de 120 ms ou mais", "rSR' (orelha de coelho) em V1 e V2", "S empastada em DI e V6"], x: "Pode ser variante normal. Novo, com dor torácica ou dispneia: pensar em embolia pulmonar e isquemia." },
+    { i: "bre", n: "Bloqueio de ramo esquerdo", c: ["QRS de 120 ms ou mais", "QS ou rS largo em V1", "R alargada e entalhada em DI, aVL, V5 e V6, sem q septal", "ST e T opostos ao QRS"], x: "Quase sempre indica cardiopatia. Com dor torácica, usar os critérios de Sgarbossa para infarto." },
+    { i: "pericardite", n: "Pericardite aguda", c: ["Supra de ST difuso e côncavo, em várias paredes", "Infra do segmento PR", "Sem imagem em espelho (exceto aVR e V1)"], x: "AINE em dose alta ou AAS com colchicina por 3 meses. Ecocardiograma para derrame; troponina alta sugere miopericardite." },
+    { i: "hipok", n: "Hipocalemia", c: ["Onda T achatada", "Onda U proeminente", "Infra de ST discreto e QT (QU) aparentemente longo"], x: "Repor potássio (e magnésio). Risco de arritmias, sobretudo com digoxina." },
+    { i: "torsades", n: "Torsades de pointes", c: ["Taquicardia ventricular polimórfica", "QRS que mudam de amplitude girando em torno da linha de base", "Associada a QT longo"], x: "Sulfato de magnésio 2 g EV. Sem pulso: desfibrilar. Suspender fármacos que alargam o QT e corrigir potássio." },
+    { i: "juncional", n: "Ritmo juncional", c: ["QRS estreito sem onda P antes", "Frequência de 40 a 60 bpm", "P retrógrada pode aparecer depois do QRS"], x: "Procurar causa: intoxicação digitálica, isquemia inferior, fármacos. Tratar se instável." },
+    { i: "tam", n: "Taquicardia atrial multifocal", c: ["Ritmo irregular, acima de 100 bpm", "Pelo menos 3 morfologias diferentes de onda P", "PR variável"], x: "Típica de DPOC descompensada. Tratar a doença de base, corrigir hipóxia, potássio e magnésio. Cardioversão não funciona." },
+    { i: "marcapasso", n: "Ritmo de marca-passo", c: ["Espícula antes do QRS", "QRS largo, com morfologia de bloqueio de ramo esquerdo (estimulação do VD)"], x: "Verificar captura (espícula seguida de QRS) e sensibilidade. Falha de captura: avaliar bateria e cabo." },
+    { i: "brugada", n: "Padrão de Brugada (tipo 1)", c: ["Supra de ST de 2 mm ou mais em V1 e V2, descendente e convexo", "Seguido de onda T invertida", "Pode surgir com febre"], x: "Risco de morte súbita. Tratar febre, evitar fármacos desencadeantes e encaminhar para avaliação de cardiodesfibrilador." },
     { i: "qtlongo", n: "QT longo", c: ["QTc acima de 450 ms em homens e 460 ms em mulheres", "Risco alto com QTc de 500 ms ou mais"], x: "Rever fármacos, corrigir potássio e magnésio. Torsades: sulfato de magnésio 2 g EV." }
   ] };
 })();
