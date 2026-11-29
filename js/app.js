@@ -378,7 +378,7 @@
     return { title: FC.name, back: 1, html: `
       <div class="prog"><i style="width:${FC.i / FC.cards.length * 100}%"></i></div>
       <p class="eyebrow" style="margin-top:14px">${FC.i + 1} de ${FC.cards.length} · ${DB.areas[c.a]} · ${c.t}</p>
-      <button class="fcard" id="card" aria-live="polite"><span class="fq">${c.f}</span><span class="fa" hidden>${c.b}</span><small>Toque para ver a resposta</small></button>
+      <button class="fcard" id="card" aria-live="polite">${((s) => (DB.flashImg || []).includes(s) ? `<img class="fimg" src="img/flash/${s}.webp" alt="">` : "")(norm(c.t).replace(/[^a-z0-9]+/g, "-"))}<span class="fq">${c.f}</span><span class="fa" hidden>${c.b}</span><small>Toque para ver a resposta</small></button>
       <div class="fbtn" id="rate" hidden><button class="btn ghost" data-r="0">Errei</button><button class="btn ghost" data-r="1">Difícil</button><button class="btn" data-r="2">Sabia</button></div>`,
       after() {
         $("#card").addEventListener("click", () => { $(".fa").hidden = false; $("#card small").hidden = true; $("#rate").hidden = false; });

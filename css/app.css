@@ -467,3 +467,6 @@ textarea.in { display: block; min-height: 106px; resize: vertical; }
 .fbtn .btn { margin: 0; }
 
 .aulav { display: block; width: 100%; max-height: 72vh; margin: 16px auto 8px; border-radius: 18px; background: #000; }
+
+.fcard .fimg { display: block; width: calc(100% + 44px); margin: -28px -22px 4px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 22px 22px 0 0; background: #fbf5ec; }
+.fcard { overflow: hidden; justify-content: flex-start; }

@@ -203,4 +203,6 @@
     ["PAIR", "Entalhe em 3, 4 ou 6 kHz. Notificar no SINAN e emitir CAT."]]);
 
   DB.flash = F;
+  // Temas que já têm ilustração em img/flash/<tema>.webp (preenchido quando as imagens entram no projeto).
+  DB.flashImg = [];
 })();
