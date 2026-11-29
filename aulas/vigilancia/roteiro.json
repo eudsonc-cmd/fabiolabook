@@ -1,0 +1,87 @@
+{
+ "titulo": "Vigilância em saúde e notificação",
+ "formato": "slides",
+ "area": 4,
+ "resumo": "Notificação compulsória imediata e semanal, investigação de surto, conceitos de endemia e epidemia e o papel do médico.",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Vigilância em saúde",
+   "destaque": "em saúde",
+   "topicos": [
+    "Tipos de vigilância",
+    "Notificação compulsória",
+    "Imediata ou semanal",
+    "Surto, epidemia, endemia",
+    "O papel do médico"
+   ],
+   "fala": "A vigilância em saúde é tema garantido em preventiva. Vamos ver os tipos de vigilância, a notificação compulsória, os prazos e os conceitos de surto, epidemia e endemia.",
+   "img": "../../img/flash/sus.webp"
+  },
+  {
+   "rotulo": "Conceito",
+   "titulo": "Os ramos da vigilância",
+   "destaque": "vigilância",
+   "topicos": [
+    "Epidemiológica: doenças e agravos",
+    "Sanitária: produtos, serviços e ambientes",
+    "Ambiental: água, ar, vetores",
+    "Saúde do trabalhador",
+    "Situação de saúde: análise de dados"
+   ],
+   "fala": "A vigilância em saúde reúne a epidemiológica, que acompanha doenças e agravos, a sanitária, que fiscaliza produtos, serviços e ambientes, a ambiental, a de saúde do trabalhador e a análise da situação de saúde."
+  },
+  {
+   "rotulo": "Notificar",
+   "titulo": "Quem notifica e quando",
+   "destaque": "quando",
+   "topicos": [
+    "Obrigação de médicos e outros profissionais",
+    "Basta a suspeita: não esperar confirmação",
+    "Também responsáveis por serviços e escolas",
+    "Sigilo preservado",
+    "Notificação negativa semanal em algumas doenças"
+   ],
+   "fala": "Notificar é obrigação do médico, de outros profissionais de saúde e dos responsáveis por serviços e escolas. Basta a suspeita, não é preciso esperar confirmação. Algumas doenças exigem até a notificação negativa semanal."
+  },
+  {
+   "rotulo": "Prazo",
+   "titulo": "Notificação imediata: 24 horas",
+   "destaque": "24 horas",
+   "topicos": [
+    "Sarampo, rubéola, paralisia flácida aguda",
+    "Raiva humana, febre amarela, cólera, botulismo",
+    "Óbito por dengue",
+    "Acidente de trabalho grave ou fatal; violência sexual; tentativa de suicídio (ao município)",
+    "Surto ou evento inusitado"
+   ],
+   "fala": "A notificação imediata, em até vinte e quatro horas, vale para doenças de alto potencial de disseminação ou gravidade, como sarampo, rubéola, paralisia flácida aguda, raiva humana, febre amarela, cólera e botulismo, além do óbito por dengue e de qualquer surto ou evento inusitado. Acidente de trabalho grave ou fatal, violência sexual e tentativa de suicídio também são comunicados ao município em até vinte e quatro horas."
+  },
+  {
+   "rotulo": "Prazo",
+   "titulo": "Notificação semanal",
+   "destaque": "semanal",
+   "topicos": [
+    "Tuberculose, hanseníase",
+    "Sífilis adquirida, em gestante e congênita",
+    "HIV, hepatites virais",
+    "Casos de dengue, leishmanioses",
+    "Demais violências interpessoais e autoprovocadas"
+   ],
+   "fala": "Na notificação semanal entram tuberculose, hanseníase, sífilis, HIV, hepatites virais, os casos de dengue, leishmanioses e as demais violências. Confira sempre a lista vigente do Ministério da Saúde, porque ela é atualizada com frequência."
+  },
+  {
+   "rotulo": "Conceitos",
+   "titulo": "Surto, epidemia, endemia",
+   "destaque": "endemia",
+   "topicos": [
+    "Endemia: ocorrência dentro do esperado",
+    "Epidemia: acima do esperado",
+    "Surto: epidemia localizada, casos relacionados",
+    "Pandemia: vários continentes",
+    "Diagrama de controle: limite superior"
+   ],
+   "fala": "Endemia é a ocorrência dentro do esperado. Epidemia é acima do esperado, o que se vê no diagrama de controle quando os casos ultrapassam o limite superior. Surto é uma epidemia localizada, com casos relacionados. Pandemia atinge vários continentes."
+  }
+ ]
+}

@@ -2,21 +2,106 @@
  "titulo": "Cetoacidose diabética",
  "formato": "slides",
  "cenas": [
-  {"rotulo": "Aula", "titulo": "Cetoacidose diabética", "destaque": "diabética", "topicos": ["Diagnóstico", "Hidratação", "Potássio antes da insulina", "Insulina e glicose", "Critérios de resolução"],
-   "fala": "Cetoacidose diabética cai em clínica e em pediatria. A sequência certa é o que a prova cobra: hidratar, olhar o potássio, dar insulina, acrescentar glicose e saber quando a crise acabou."},
-  {"rotulo": "Diagnóstico", "titulo": "A tríade", "destaque": "tríade", "topicos": ["Glicemia acima de 250 mg/dL", "pH abaixo de 7,3 ou bicarbonato abaixo de 18", "Cetonemia ou cetonúria", "Ânion gap aumentado", "Desencadeantes: infecção, falta de insulina, infarto, iSGLT2"],
-   "fala": "O diagnóstico é a tríade: glicemia acima de duzentos e cinquenta, acidose com pH abaixo de sete vírgula três ou bicarbonato abaixo de dezoito, e cetose. O ânion gap está aumentado. Procure sempre o desencadeante: infecção, falta de insulina, infarto, e o uso de inibidores de SGLT2, que pode causar cetoacidose com glicemia quase normal."},
-  {"rotulo": "Passo 1", "titulo": "Hidratar primeiro", "destaque": "primeiro", "topicos": ["Soro fisiológico 15 a 20 mL/kg na primeira hora", "Depois, conforme o sódio corrigido", "Sódio corrigido normal ou alto: salina 0,45%", "Criança: expansão cautelosa, 10 a 20 mL/kg"],
-   "fala": "O primeiro passo é a hidratação: soro fisiológico, quinze a vinte mililitros por quilo na primeira hora. Depois, a escolha da solução segue o sódio corrigido: se estiver normal ou alto, salina a zero vírgula quarenta e cinco por cento. Na criança, a expansão é mais cautelosa, pelo risco de edema cerebral."},
-  {"rotulo": "Passo 2", "titulo": "Olhe o potássio", "destaque": "o potássio", "topicos": ["Abaixo de 3,3: repor e adiar a insulina", "Entre 3,3 e 5,2: repor junto com a insulina", "Acima de 5,2: insulina sem repor e dosar a cada 2 h", "A insulina joga o potássio para dentro da célula"],
-   "fala": "Antes da insulina, o potássio. Abaixo de três vírgula três, reponha e adie a insulina, porque ela leva o potássio para dentro da célula e pode causar arritmia. Entre três vírgula três e cinco vírgula dois, reponha junto. Acima de cinco vírgula dois, comece a insulina sem repor, e dose o potássio a cada duas horas."},
-  {"rotulo": "Passo 3", "titulo": "Insulina regular venosa", "destaque": "venosa", "topicos": ["0,1 UI/kg/h em infusão contínua", "Meta: queda da glicemia de 50 a 75 mg/dL por hora", "Glicemia em 200 a 250: acrescentar soro glicosado", "Não suspender a insulina enquanto houver acidose", "Bicarbonato só se pH abaixo de 6,9"],
-   "fala": "Insulina regular venosa, zero vírgula um unidade por quilo por hora. A glicemia deve cair de cinquenta a setenta e cinco por hora. Quando chegar a duzentos ou duzentos e cinquenta, acrescente soro glicosado e mantenha a insulina: o que precisa ser corrigido é a acidose. Bicarbonato, só com pH abaixo de seis vírgula nove."},
-  {"rotulo": "Resolução", "titulo": "Quando acabou", "destaque": "acabou", "topicos": ["Glicemia abaixo de 200", "E dois de: bicarbonato de 15 ou mais", "pH acima de 7,3", "Ânion gap de 12 ou menos", "Insulina SC 1 a 2 h antes de desligar a bomba"],
-   "fala": "A cetoacidose está resolvida com glicemia abaixo de duzentos e pelo menos dois destes: bicarbonato de quinze ou mais, pH acima de sete vírgula três e ânion gap de doze ou menos. Aí se passa para insulina subcutânea, aplicada uma a duas horas antes de desligar a bomba, para não voltar a cetose."},
-  {"rotulo": "Estado hiperosmolar", "titulo": "O primo sem acidose", "destaque": "sem acidose", "topicos": ["Glicemia acima de 600", "Osmolalidade efetiva acima de 320", "pH acima de 7,3, cetose discreta", "Idoso, desidratação grave, rebaixamento", "Prioridade: volume"],
-   "fala": "O estado hiperglicêmico hiperosmolar é o primo sem acidose: glicemia acima de seiscentos, osmolalidade acima de trezentos e vinte, pouca cetose, em geral no idoso desidratado e sonolento. A prioridade é repor volume; a insulina vem em dose menor."},
-  {"rotulo": "Complicações", "titulo": "O que cai sobre complicações", "destaque": "complicações", "topicos": ["Hipocalemia: a mais perigosa", "Hipoglicemia por falta de glicose no soro", "Edema cerebral: principal causa de morte na criança", "Acidose hiperclorêmica por excesso de soro fisiológico"],
-   "fala": "Para fechar, as complicações: hipocalemia, a mais perigosa; hipoglicemia, quando se esquece da glicose no soro; edema cerebral, principal causa de morte na criança, com cefaleia, bradicardia e rebaixamento, tratado com manitol ou salina hipertônica; e acidose hiperclorêmica pelo excesso de soro fisiológico."}
+  {
+   "rotulo": "Aula",
+   "titulo": "Cetoacidose diabética",
+   "destaque": "diabética",
+   "topicos": [
+    "Diagnóstico",
+    "Hidratação",
+    "Potássio antes da insulina",
+    "Insulina e glicose",
+    "Critérios de resolução"
+   ],
+   "fala": "Cetoacidose diabética cai em clínica e em pediatria. A sequência certa é o que a prova cobra: hidratar, olhar o potássio, dar insulina, acrescentar glicose e saber quando a crise acabou."
+  },
+  {
+   "rotulo": "Diagnóstico",
+   "titulo": "A tríade",
+   "destaque": "tríade",
+   "topicos": [
+    "Glicemia acima de 250 mg/dL",
+    "pH abaixo de 7,3 ou bicarbonato abaixo de 18",
+    "Cetonemia ou cetonúria",
+    "Ânion gap aumentado",
+    "Desencadeantes: infecção, falta de insulina, infarto, iSGLT2"
+   ],
+   "fala": "O diagnóstico é a tríade: glicemia acima de duzentos e cinquenta, acidose com pH abaixo de sete vírgula três ou bicarbonato abaixo de dezoito, e cetose. O ânion gap está aumentado. Procure sempre o desencadeante: infecção, falta de insulina, infarto, e o uso de inibidores de SGLT2, que pode causar cetoacidose com glicemia quase normal."
+  },
+  {
+   "rotulo": "Passo 1",
+   "titulo": "Hidratar primeiro",
+   "destaque": "primeiro",
+   "topicos": [
+    "Soro fisiológico 15 a 20 mL/kg na primeira hora",
+    "Depois, conforme o sódio corrigido",
+    "Sódio corrigido normal ou alto: salina 0,45%",
+    "Criança: expansão cautelosa, 10 a 20 mL/kg"
+   ],
+   "fala": "O primeiro passo é a hidratação: soro fisiológico, quinze a vinte mililitros por quilo na primeira hora. Depois, a escolha da solução segue o sódio corrigido: se estiver normal ou alto, salina a zero vírgula quarenta e cinco por cento. Na criança, a expansão é mais cautelosa, pelo risco de edema cerebral."
+  },
+  {
+   "rotulo": "Passo 2",
+   "titulo": "Olhe o potássio",
+   "destaque": "o potássio",
+   "topicos": [
+    "Abaixo de 3,5: repor e adiar a insulina",
+    "Entre 3,5 e 5,0: repor junto com a insulina",
+    "Acima de 5,0: insulina sem repor e dosar a cada 2 h",
+    "A insulina joga o potássio para dentro da célula"
+   ],
+   "fala": "Antes da insulina, o potássio. Abaixo de três vírgula cinco, reponha e adie a insulina, porque ela leva o potássio para dentro da célula e pode causar arritmia. Entre três vírgula cinco e cinco, reponha junto. Acima de cinco, comece a insulina sem repor, e dose o potássio a cada duas horas."
+  },
+  {
+   "rotulo": "Passo 3",
+   "titulo": "Insulina regular venosa",
+   "destaque": "venosa",
+   "topicos": [
+    "0,1 UI/kg/h em infusão contínua",
+    "Meta: queda da glicemia de 50 a 75 mg/dL por hora",
+    "Glicemia em 200 a 250: acrescentar soro glicosado",
+    "Não suspender a insulina enquanto houver acidose",
+    "Bicarbonato só se pH abaixo de 7,0"
+   ],
+   "fala": "Insulina regular venosa, zero vírgula um unidade por quilo por hora. A glicemia deve cair de cinquenta a setenta e cinco por hora. Quando chegar a duzentos ou duzentos e cinquenta, acrescente soro glicosado e mantenha a insulina: o que precisa ser corrigido é a acidose. Bicarbonato, só com pH abaixo de sete."
+  },
+  {
+   "rotulo": "Resolução",
+   "titulo": "Quando acabou",
+   "destaque": "acabou",
+   "topicos": [
+    "Glicemia abaixo de 200",
+    "E dois de: bicarbonato de 15 ou mais",
+    "pH acima de 7,3",
+    "Ânion gap de 12 ou menos",
+    "Insulina SC 1 a 2 h antes de desligar a bomba"
+   ],
+   "fala": "A cetoacidose está resolvida com glicemia abaixo de duzentos e pelo menos dois destes: bicarbonato de quinze ou mais, pH acima de sete vírgula três e ânion gap de doze ou menos. Aí se passa para insulina subcutânea, aplicada uma a duas horas antes de desligar a bomba, para não voltar a cetose."
+  },
+  {
+   "rotulo": "Estado hiperosmolar",
+   "titulo": "O primo sem acidose",
+   "destaque": "sem acidose",
+   "topicos": [
+    "Glicemia acima de 600",
+    "Osmolalidade efetiva acima de 320",
+    "pH acima de 7,3, cetose discreta",
+    "Idoso, desidratação grave, rebaixamento",
+    "Prioridade: volume"
+   ],
+   "fala": "O estado hiperglicêmico hiperosmolar é o primo sem acidose: glicemia acima de seiscentos, osmolalidade acima de trezentos e vinte, pouca cetose, em geral no idoso desidratado e sonolento. A prioridade é repor volume; a insulina vem em dose menor."
+  },
+  {
+   "rotulo": "Complicações",
+   "titulo": "O que cai sobre complicações",
+   "destaque": "complicações",
+   "topicos": [
+    "Hipocalemia: a mais perigosa",
+    "Hipoglicemia por falta de glicose no soro",
+    "Edema cerebral: principal causa de morte na criança",
+    "Acidose hiperclorêmica por excesso de soro fisiológico"
+   ],
+   "fala": "Para fechar, as complicações: hipocalemia, a mais perigosa; hipoglicemia, quando se esquece da glicose no soro; edema cerebral, principal causa de morte na criança, com cefaleia, bradicardia e rebaixamento, tratado com manitol ou salina hipertônica; e acidose hiperclorêmica pelo excesso de soro fisiológico."
+  }
  ]
 }

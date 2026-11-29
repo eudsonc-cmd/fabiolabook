@@ -24,7 +24,7 @@ DB.aulas = [
   { i: "tb", n: "Tuberculose", a: 0, tipo: "Slides narrados", dur: 147,
     d: "Busca ativa, teste rápido molecular, esquema básico, efeitos adversos, infecção latente e situações especiais.",
     v: "aulas/tb/aula.mp4", p: "aulas/tb/index.html" },
-  { i: "cad", n: "Cetoacidose diabética", a: 0, tipo: "Slides narrados", dur: 150,
+  { i: "cad", n: "Cetoacidose diabética", a: 0, tipo: "Slides narrados", dur: 148,
     d: "Diagnóstico, hidratação, potássio antes da insulina, insulina e glicose, critérios de resolução e estado hiperosmolar.",
     v: "aulas/cad/aula.mp4", p: "aulas/cad/index.html" },
   { i: "ic", n: "Insuficiência cardíaca", a: 0, tipo: "Slides narrados", dur: 121,
@@ -137,5 +137,8 @@ DB.aulas = [
     v: "aulas/parto/aula.mp4", p: "aulas/parto/index.html" },
   { i: "aps", n: "Atenção primária e Estratégia Saúde da Família", a: 4, tipo: "Slides narrados", dur: 83,
     d: "Atributos de Starfield, organização da ESF, níveis de prevenção, Política Nacional de Atenção Básica e ferramentas da MFC.",
-    v: "aulas/aps/aula.mp4", p: "aulas/aps/index.html" }
+    v: "aulas/aps/aula.mp4", p: "aulas/aps/index.html" },
+  { i: "vigilancia", n: "Vigilância em saúde e notificação", a: 4, tipo: "Slides narrados", dur: 98,
+    d: "Notificação compulsória imediata e semanal, investigação de surto, conceitos de endemia e epidemia e o papel do médico.",
+    v: "aulas/vigilancia/aula.mp4", p: "aulas/vigilancia/index.html" }
 ];
