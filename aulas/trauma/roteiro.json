@@ -1,0 +1,26 @@
+{
+ "titulo": "Atendimento inicial ao trauma",
+ "cenas": [
+  {"rotulo": "Trauma na prova", "frase": "Trate primeiro o que", "destaque": "mata primeiro.",
+   "cena": "Entrada de um pronto-socorro com uma ambulância simpática chegando e uma equipe pequena aguardando com a maca, cena calma e organizada, sem sangue.",
+   "fala": "No atendimento ao politraumatizado, a regra é tratar primeiro o que mata primeiro. A sequência é X, A, B, C, D, E. Vamos letra por letra."},
+  {"rotulo": "X", "frase": "Sangramento grave vem", "destaque": "antes de tudo.",
+   "cena": "Um torniquete moderno e uma compressa sobre um braço estilizado, sem sangue visível, com mãos enluvadas.",
+   "fala": "X é a hemorragia externa exsanguinante. Antes mesmo da via aérea, controle o sangramento grave com compressão direta e, nos membros, com torniquete."},
+  {"rotulo": "A", "frase": "Via aérea com a coluna", "destaque": "protegida.",
+   "cena": "Paciente deitado com colar cervical, profissional segurando a cabeça com as duas mãos e uma máscara de oxigênio ao lado.",
+   "fala": "A é via aérea com proteção da coluna cervical. Fale com o paciente: se ele responde bem, a via aérea está pérvia. Com Glasgow de oito ou menos, a via aérea definitiva, em geral a intubação, está indicada."},
+  {"rotulo": "B", "frase": "Pneumotórax hipertensivo é", "destaque": "clínico.",
+   "cena": "Tórax estilizado com dois pulmões, um deles menor, e uma agulha de descompressão posicionada na lateral do tórax.",
+   "fala": "B é ventilação. Procure as lesões que matam rápido: pneumotórax hipertensivo, aberto, hemotórax maciço e tórax instável. O pneumotórax hipertensivo é diagnóstico clínico: descomprima com agulha no quinto espaço intercostal, na linha axilar média, antes de qualquer exame."},
+  {"rotulo": "C", "frase": "Hipotensão no trauma é", "destaque": "hemorragia.",
+   "cena": "Dois acessos venosos no braço do paciente, bolsas de sangue e de plasma num suporte, e um aparelho de ultrassom portátil ao lado.",
+   "fala": "C é circulação. Hipotensão no trauma é hemorragia até prova em contrário. Dois acessos calibrosos, até um litro de cristaloide e, se continuar instável, sangue precoce. Ácido tranexâmico em até três horas. O FAST procura sangue no abdome e no pericárdio."},
+  {"rotulo": "D e E", "frase": "Glasgow, pupilas e", "destaque": "aquecer.",
+   "cena": "Lanterna pequena examinando as pupilas do paciente, e um cobertor térmico prateado sendo colocado sobre ele.",
+   "fala": "D é a avaliação neurológica: Glasgow, pupilas e sinais de lateralização. E é exposição: despir o paciente para examinar todo o corpo e, logo em seguida, aquecer. Hipotermia piora a coagulação e aumenta a mortalidade."},
+  {"rotulo": "Para revisar", "frase": "Volte ao A sempre que", "destaque": "piorar.",
+   "cena": "Seis cartões em fileira com as letras X, A, B, C, D e E em cores suaves, com uma seta curva voltando ao início.",
+   "fala": "Resumindo: X, sangramento; A, via aérea e coluna; B, ventilação; C, circulação; D, neurológico; E, exposição. Se o paciente piorar em qualquer momento, recomece pelo A."}
+ ]
+}

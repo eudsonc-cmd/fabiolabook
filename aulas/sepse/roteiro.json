@@ -1,0 +1,22 @@
+{
+ "titulo": "Sepse e choque séptico",
+ "formato": "slides",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Sepse", "destaque": "", "topicos": ["Definição atual", "Triagem na porta", "Pacote da primeira hora", "Choque séptico", "Reavaliação e metas"],
+   "fala": "Sepse cai em todas as provas, em clínica, cirurgia e pediatria. Nesta aula: a definição atual, como triar, o pacote da primeira hora, o choque séptico e o que reavaliar depois."},
+  {"rotulo": "Definição", "titulo": "Infecção com disfunção de órgão", "destaque": "disfunção de órgão", "topicos": ["Resposta desregulada do hospedeiro à infecção", "Disfunção orgânica: aumento de 2 pontos ou mais no SOFA", "Não basta ter febre e leucocitose", "Critérios de SIRS saíram da definição"],
+   "fala": "Pela definição atual, sepse é a disfunção orgânica causada por uma resposta desregulada à infecção. Na prática, um aumento de dois pontos ou mais no escore SOFA. Febre e leucocitose sozinhas não fazem sepse: os critérios de resposta inflamatória sistêmica saíram da definição."},
+  {"rotulo": "Triagem", "titulo": "Suspeite cedo", "destaque": "cedo", "topicos": ["qSOFA: FR de 22 ou mais", "PAS de 100 ou menos", "Alteração do nível de consciência", "Dois ou mais: maior risco de morte", "Ferramenta de alerta, não de diagnóstico"],
+   "fala": "Na porta, o quick SOFA ajuda a lembrar: frequência respiratória de vinte e dois ou mais, pressão sistólica de cem ou menos e alteração mental. Dois ou mais indicam maior risco de morte. Mas ele é um alerta, não um critério diagnóstico. Na dúvida, trate como sepse."},
+  {"rotulo": "Primeira hora", "titulo": "O pacote da primeira hora", "destaque": "primeira hora", "topicos": ["Dosar lactato", "Hemoculturas antes do antibiótico", "Antibiótico de amplo espectro", "Cristaloide 30 mL/kg se hipotensão ou lactato de 4 ou mais", "Noradrenalina se PAM abaixo de 65"],
+   "fala": "O pacote da primeira hora tem cinco passos. Dosar lactato. Colher hemoculturas, sem atrasar o antibiótico. Antibiótico de amplo espectro. Trinta mililitros por quilo de cristaloide se houver hipotensão ou lactato de quatro ou mais. E vasopressor se a pressão arterial média seguir abaixo de sessenta e cinco."},
+  {"rotulo": "Choque séptico", "titulo": "Quando a pressão não volta", "destaque": "não volta", "topicos": ["Vasopressor para manter PAM de 65 ou mais", "E lactato acima de 2 mesmo com volume", "Noradrenalina é a primeira escolha", "Associar vasopressina se a dose subir", "Hidrocortisona 200 mg/dia se o choque persistir"],
+   "fala": "Choque séptico é quando o paciente precisa de vasopressor para manter a pressão média de sessenta e cinco e tem lactato acima de dois, mesmo depois do volume. Noradrenalina é a primeira escolha. Se a dose subir, associe vasopressina. Choque persistente: hidrocortisona, duzentos miligramas por dia."},
+  {"rotulo": "Foco", "titulo": "Tratar a origem", "destaque": "a origem", "topicos": ["Drenar abscesso, desobstruir via biliar ou urinária", "Retirar cateter infectado", "Cirurgia quando indicada, nas primeiras horas", "Antibiótico sem controle do foco não basta"],
+   "fala": "Sem controle do foco, o antibiótico não resolve. Drene o abscesso, desobstrua a via biliar ou urinária, retire o cateter infectado e indique cirurgia quando necessário, de preferência nas primeiras horas."},
+  {"rotulo": "Reavaliação", "titulo": "Metas para acompanhar", "destaque": "acompanhar", "topicos": ["PAM de 65 ou mais", "Diurese de 0,5 mL/kg/h ou mais", "Lactato caindo: repetir em 2 a 4 h", "Tempo de enchimento capilar normalizando", "Cuidado com excesso de volume"],
+   "fala": "Depois, reavalie sempre. As metas são pressão média de sessenta e cinco ou mais, diurese de meio mililitro por quilo por hora, lactato caindo, que deve ser repetido em duas a quatro horas, e enchimento capilar voltando ao normal. E cuidado com o excesso de volume."},
+  {"rotulo": "Na prova", "titulo": "O que mais cai", "destaque": "mais cai", "topicos": ["Antibiótico em até 1 hora", "Hemocultura não pode atrasar o antibiótico", "Noradrenalina, não dopamina", "Bicarbonato não trata acidose lática com pH acima de 7,2", "Descalonar o antibiótico com as culturas"],
+   "fala": "Para fechar, o que mais cai: antibiótico em até uma hora; hemocultura não pode atrasar o antibiótico; noradrenalina, e não dopamina; bicarbonato não trata acidose lática com pH acima de sete vírgula dois; e descalone o antibiótico quando as culturas chegarem."}
+ ]
+}

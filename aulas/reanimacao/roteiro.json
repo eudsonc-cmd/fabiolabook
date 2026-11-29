@@ -1,0 +1,26 @@
+{
+ "titulo": "Reanimação neonatal",
+ "cenas": [
+  {"rotulo": "O minuto de ouro", "frase": "Os primeiros 60 segundos", "destaque": "decidem.",
+   "cena": "Sala de parto clara e acolhedora, um berço aquecido com uma lâmpada suave, um relógio de parede com o ponteiro destacado no primeiro minuto.",
+   "fala": "Na reanimação neonatal, o primeiro minuto é o minuto de ouro. Em até sessenta segundos o bebê que precisa de ajuda deve estar sendo ventilado. Vamos ao fluxo."},
+  {"rotulo": "Três perguntas", "frase": "Termo, respira e tem", "destaque": "tônus?",
+   "cena": "Recém-nascido logo após o nascimento, chorando, com três pequenos ícones flutuando ao lado: um calendário, um pulmão e um braço flexionado.",
+   "fala": "Ao nascer, faça três perguntas. A gestação é a termo? O bebê respira ou chora? Tem bom tônus? Se a resposta for sim para as três, o lugar dele é no colo da mãe, pele a pele, com clampeamento do cordão entre um e três minutos."},
+  {"rotulo": "Passos iniciais", "frase": "Calor, posição e", "destaque": "secar.",
+   "cena": "Bebê sob calor radiante, sendo secado com um campo macio por mãos enluvadas, cabeça levemente estendida num coxim.",
+   "fala": "Se alguma resposta for não, leve o bebê ao berço aquecido e faça os passos iniciais em até trinta segundos: prover calor, posicionar a cabeça em leve extensão, aspirar boca e narinas só se houver secreção, e secar."},
+  {"rotulo": "Ventilação", "frase": "Ventilar é o passo", "destaque": "mais importante.",
+   "cena": "Mãos segurando uma máscara pequena acoplada a um balão autoinflável sobre o rosto do bebê; um oxímetro no pulso direito do bebê.",
+   "fala": "Se continuar em apneia, com respiração irregular ou frequência cardíaca abaixo de cem, inicie a ventilação com pressão positiva antes de completar um minuto de vida. No bebê a termo, comece em ar ambiente, e coloque o oxímetro na mão direita. A ventilação é o procedimento mais importante de toda a reanimação."},
+  {"rotulo": "Massagem", "frase": "Abaixo de 60: três para", "destaque": "um.",
+   "cena": "Dois polegares posicionados no terço inferior do esterno do bebê, com um pequeno ritmo visual de três batidas e uma respiração.",
+   "fala": "Se, depois de trinta segundos de ventilação adequada, a frequência cardíaca estiver abaixo de sessenta, intube, aumente o oxigênio para cem por cento e comece a massagem cardíaca com os dois polegares no terço inferior do esterno. São três compressões para uma ventilação."},
+  {"rotulo": "Medicação", "frase": "Adrenalina pela veia", "destaque": "umbilical.",
+   "cena": "Seringa pequena e um cateter fino ao lado do coto umbilical do bebê, com um frasco discreto de medicação.",
+   "fala": "Se a frequência seguir abaixo de sessenta depois de sessenta segundos de massagem, faça adrenalina, de preferência pela veia umbilical: zero vírgula zero um a zero vírgula zero três miligramas por quilo. Se houver sinais de perda de sangue, expansor de volume com soro fisiológico, dez mililitros por quilo."},
+  {"rotulo": "Na prova", "frase": "Ventilação vem antes de", "destaque": "tudo.",
+   "cena": "Bebê rosado e tranquilo dormindo no colo da mãe, com um sol suave pela janela.",
+   "fala": "Para fechar. Líquido meconial com bebê deprimido: não se aspira a traqueia de rotina, ventila-se. Prematuro abaixo de trinta e quatro semanas: saco plástico e touca para manter a temperatura. E lembre: a ventilação vem antes de tudo."}
+ ]
+}

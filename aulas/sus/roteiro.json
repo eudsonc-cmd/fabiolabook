@@ -1,0 +1,22 @@
+{
+ "titulo": "SUS e atenção primária",
+ "formato": "slides",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "SUS e atenção primária", "destaque": "atenção primária", "topicos": ["Princípios do SUS", "Leis 8.080 e 8.142", "Atributos da atenção primária", "Níveis de prevenção", "Notificação compulsória"],
+   "fala": "Medicina preventiva pesa muito no Enare. Nesta aula: os princípios do SUS, as leis 8.080 e 8.142, os atributos da atenção primária, os níveis de prevenção e a notificação compulsória."},
+  {"rotulo": "Princípios", "titulo": "Os doutrinários", "destaque": "doutrinários", "topicos": ["Universalidade: saúde é direito de todos", "Integralidade: promoção, prevenção, tratamento e reabilitação", "Equidade: mais para quem mais precisa"],
+   "fala": "Os princípios doutrinários são três. Universalidade: acesso para todos. Integralidade: o cuidado completo, da promoção à reabilitação. E equidade: tratar desigualmente os desiguais, dando mais a quem mais precisa. Igualdade não é equidade, e a prova adora essa troca."},
+  {"rotulo": "Organização", "titulo": "Os organizativos", "destaque": "organizativos", "topicos": ["Descentralização, com direção única em cada esfera", "Regionalização", "Hierarquização", "Participação da comunidade"],
+   "fala": "Os princípios organizativos dizem como o sistema funciona: descentralização, com direção única em cada esfera de governo; regionalização e hierarquização da rede; e participação da comunidade."},
+  {"rotulo": "Leis", "titulo": "8.080 e 8.142", "destaque": "8.142", "topicos": ["Lei 8.080: organiza o SUS", "Lei 8.142: participação social e financiamento", "Conselhos: 50% usuários, 25% trabalhadores, 25% gestores e prestadores", "Conferências a cada 4 anos", "CIT e CIB: pactuação entre gestores"],
+   "fala": "A Lei oito mil e oitenta organiza o SUS. A oito mil cento e quarenta e dois trata da participação social e das transferências de recursos. Nos conselhos, metade são usuários, um quarto trabalhadores e um quarto gestores e prestadores. As conferências acontecem a cada quatro anos. E a pactuação entre gestores ocorre nas comissões tripartite e bipartite."},
+  {"rotulo": "Atenção primária", "titulo": "Os atributos de Starfield", "destaque": "de Starfield", "topicos": ["Essenciais: primeiro contato", "Longitudinalidade", "Integralidade", "Coordenação do cuidado", "Derivados: orientação familiar, comunitária e competência cultural"],
+   "fala": "Segundo Barbara Starfield, os atributos essenciais da atenção primária são primeiro contato, longitudinalidade, integralidade e coordenação do cuidado. Os derivados são orientação familiar, orientação comunitária e competência cultural. Longitudinalidade é o vínculo ao longo do tempo."},
+  {"rotulo": "Estratégia Saúde da Família", "titulo": "A equipe e o território", "destaque": "o território", "topicos": ["Médico, enfermeiro, técnico de enfermagem e agentes comunitários", "2.000 a 3.500 pessoas por equipe", "Território adscrito e cadastro das famílias", "Apoio da eMulti (antigo NASF)"],
+   "fala": "A equipe de Saúde da Família tem médico, enfermeiro, técnico de enfermagem e agentes comunitários de saúde. Cuida de dois mil a três mil e quinhentos habitantes num território definido, e conta com o apoio matricial da equipe multiprofissional, o antigo NASF."},
+  {"rotulo": "Prevenção", "titulo": "Os quatro níveis", "destaque": "quatro níveis", "topicos": ["Primária: evitar a doença (vacina)", "Secundária: diagnóstico precoce (rastreio)", "Terciária: reduzir sequelas (reabilitação)", "Quaternária: evitar a sobremedicalização"],
+   "fala": "Prevenção primária evita a doença, como a vacina. Secundária detecta cedo, como o rastreamento. Terciária reduz sequelas, como a reabilitação. E quaternária protege o paciente de intervenções desnecessárias."},
+  {"rotulo": "Notificação", "titulo": "Notifique a suspeita", "destaque": "a suspeita", "topicos": ["Não espere confirmar", "Imediata, em 24 h: sarampo, raiva, febre amarela, pólio, cólera", "Semanal: tuberculose, hanseníase", "Violência: sempre notificar", "Qualquer profissional pode notificar"],
+   "fala": "Na notificação compulsória, notifica-se a suspeita, sem esperar a confirmação. Sarampo, raiva, febre amarela, poliomielite e cólera são imediatas, em até vinte e quatro horas. Tuberculose e hanseníase são semanais. Violência sempre se notifica. E qualquer profissional de saúde pode e deve notificar."}
+ ]
+}

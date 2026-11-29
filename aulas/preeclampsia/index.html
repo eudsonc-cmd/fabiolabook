@@ -344,7 +344,7 @@ function montarSlides(cenas) {
     cena.innerHTML = '<div class="cartao"><p class="rotulo"></p><h1></h1><ul class="topicos" role="list"></ul></div>';
     cena.querySelector('.rotulo').textContent = rotulo;
     const cabecalho = cena.querySelector('h1');
-    const destaque = destaques[indice];
+    const destaque = cenas[indice].destaque ?? destaques[indice] ?? "";
     if (destaque && titulo.endsWith(' ' + destaque)) {
       const enfase = document.createElement('em');
       enfase.textContent = destaque;
