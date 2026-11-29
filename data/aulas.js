@@ -62,5 +62,11 @@ DB.aulas = [
     v: "aulas/sangramento1/aula.mp4", p: "aulas/sangramento1/index.html" },
   { i: "etica", n: "Ética médica e saúde do trabalhador", a: 4, tipo: "Slides narrados", dur: 125,
     d: "Sigilo, autonomia, declaração de óbito, atestados, acidente de trabalho, CAT e notificações relacionadas ao trabalho.",
-    v: "aulas/etica/aula.mp4", p: "aulas/etica/index.html" }
+    v: "aulas/etica/aula.mp4", p: "aulas/etica/index.html" },
+  { i: "reanimacao", n: "Reanimação neonatal", a: 2, tipo: "Motion graphics", dur: 110,
+    d: "Os três critérios ao nascer, passos iniciais, ventilação no primeiro minuto, massagem e adrenalina.",
+    v: "aulas/reanimacao/aula.mp4", p: "aulas/reanimacao/index.html" },
+  { i: "trauma", n: "Atendimento inicial ao trauma", a: 1, tipo: "Motion graphics", dur: 95,
+    d: "A sequência XABCDE do ATLS: hemorragia, via aérea, tórax, circulação, neurológico e exposição.",
+    v: "aulas/trauma/aula.mp4", p: "aulas/trauma/index.html" }
 ];
