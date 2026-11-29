@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dengue · FabíolaBook</title>
+<link rel="stylesheet" href="../_comum/fonts/fonts.css">
+<script>document.documentElement.classList.toggle('video', new URLSearchParams(location.search).get('video') === '1');</script>
+<style>
+  :root { color-scheme: light; --tinta: #253d4c; --verde: #337a71; --ocre: #93602b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #dae7e1; color: var(--tinta); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .interface { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 10px; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
+  .visor { width: 100%; height: 100%; display: grid; place-items: center; min-height: 0; }
+  .moldura { position: relative; overflow: hidden; border-radius: 20px; box-shadow: 0 14px 48px #244a3b24; }
+  .palco { position: absolute; inset: 0 auto auto 0; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; transform-origin: top left; background: #e1edf0; }
+  .video, .video body, .video .interface, .video .visor, .video .moldura { width: 1080px; height: 1920px; margin: 0; padding: 0; overflow: hidden; display: block; border-radius: 0; box-shadow: none; }
+  .video .controles, .controles[hidden] { display: none; }
+  .cena { position: absolute; inset: 0; visibility: hidden; }
+  .cena svg { display: block; width: 100%; height: 100%; }
+  .marca { position: absolute; top: 102px; left: 92px; right: 92px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .19em; font-size: 22px; font-weight: 700; color: #345e5e; text-transform: uppercase; }
+  .marca span:first-child { display: flex; align-items: center; gap: 18px; }
+  .marca i { width: 19px; height: 19px; display: inline-block; border: 2px solid #427f74; border-radius: 6px 50% 50% 50%; transform: rotate(45deg); }
+  .cartao { position: absolute; top: 1264px; left: 74px; right: 74px; height: 490px; border-radius: 60px; background: #fffefa; box-shadow: 0 22px 65px #294e4820; padding: 55px 64px 48px; text-align: center; }
+  .traco { display: block; width: 68px; height: 6px; margin: 0 auto 26px; background: #77b6a7; border-radius: 10px; }
+  .rotulo { margin: 0 0 22px; text-transform: uppercase; letter-spacing: .23em; font-size: 25px; font-weight: 700; color: var(--verde); }
+  .frase { margin: 0; font: 600 91px/.91 'Cormorant Garamond', Georgia, serif; letter-spacing: -.035em; }
+  .frase em { display: block; margin-top: 8px; font-weight: 600; color: var(--ocre); }
+  .capitulos { position: absolute; top: 1821px; left: 92px; right: 92px; display: flex; gap: 11px; justify-content: center; }
+  .capitulos span { width: 38px; height: 5px; border-radius: 6px; background: #507e6c32; }
+  .capitulos .atual { width: 57px; background: #508879; }
+  .controles { width: min(100%, 490px); display: flex; gap: 12px; align-items: center; background: #fffefa; padding: 5px 14px 5px 5px; border-radius: 32px; }
+  button { cursor: pointer; flex: 0 0 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: #337a71; }
+  button svg { width: 18px; height: 18px; fill: currentColor; }
+  button[data-ativo="true"] .tocar, button[data-ativo="false"] .pausar { display: none; }
+  input { flex: 1; min-width: 0; accent-color: #337a71; cursor: pointer; }
+  output { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .aviso { position: absolute; z-index: 2; bottom: 68px; background: #fffefa; padding: 8px 16px; border-radius: 12px; }
+  .aviso:empty { display: none; }
+</style>
+</head>
+<body>
+<main class="interface" aria-label="Aula animada sobre dengue">
+  <div class="visor"><div class="moldura"><div class="palco"></div></div></div>
+  <div class="controles" hidden>
+    <button type="button" data-ativo="false" aria-label="Reproduzir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tocar" d="M8 4v16l13-8z"/><path class="pausar" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+    </button>
+    <input type="range" aria-label="Progresso da aula" min="0" value="0" step="0.001">
+    <output aria-hidden="true">0:00</output>
+  </div>
+  <div class="aviso" role="status"></div>
+</main>
+<!-- Textos do roteiro para abertura direta pelo sistema de arquivos. -->
+<script type="application/json" id="roteiro-local">
+[
+  {"rotulo": "Dengue na prova", "frase": "Classificar é o que define a", "destaque": "hidratação.", "cena": "Uma médica jovem num posto de saúde, olhando uma prancheta; ao fundo, janela com um mosquito pequeno e discreto voando."},
+  {"rotulo": "As três fases", "frase": "O perigo começa quando a", "destaque": "febre cai.", "cena": "Linha do tempo com três trechos: fase febril (termômetro), fase crítica entre o terceiro e o sétimo dia (destacada), recuperação (pessoa sorrindo)."},
+  {"rotulo": "Grupo A", "frase": "Sem alarme, sem risco:", "destaque": "casa e água.", "cena": "Paciente em casa, no sofá, com uma jarra de água, um copo e um envelope de soro de reidratação."},
+  {"rotulo": "Grupo B", "frase": "Sangramento de pele ou", "destaque": "condição especial.", "cena": "Braço com manguito de pressão e pequenas petéquias (prova do laço); ao lado, ícones simples de gestante, bebê e idoso."},
+  {"rotulo": "Sinais de alarme", "frase": "Qualquer um muda o grupo para", "destaque": "C.", "cena": "Cartão com ícones simples e limpos: dor na barriga, vômito, gota de sangue, pessoa tonta, fígado, gráfico subindo (hematócrito)."},
+  {"rotulo": "Grupo C", "frase": "Soro na veia, já na", "destaque": "primeira hora.", "cena": "Leito de enfermaria com paciente recebendo soro; um relógio marcando uma hora; profissional anotando."},
+  {"rotulo": "Grupo D", "frase": "Choque é", "destaque": "terapia intensiva.", "cena": "Sala de emergência com monitor mostrando pressão baixa, paciente deitado, duas bolsas de soro correndo."},
+  {"rotulo": "O que não fazer", "frase": "Para a dor, só dipirona ou", "destaque": "paracetamol.", "cena": "Mesa com caixas de remédio genéricas: duas riscadas (anti-inflamatório e AAS) e duas com um visto (dipirona e paracetamol)."},
+  {"rotulo": "Para revisar", "frase": "Grupo define o", "destaque": "volume.", "cena": "Quatro cartões lado a lado, A, B, C e D, com cores suaves diferentes e um resumo de uma linha cada."}
+]
+</script>
+<script src="../_comum/gsap.min.js"></script>
+<script src="tempos.js"></script>
+<script>
+'use strict';
+
+const video = document.documentElement.classList.contains('video');
+const palco = document.querySelector('.palco');
+const visor = document.querySelector('.visor');
+const moldura = document.querySelector('.moldura');
+const aviso = document.querySelector('.aviso');
+const tempos = window.TEMPOS;
+let soma = 0;
+const inicios = tempos.map(duracao => {
+  const inicio = soma;
+  soma += duracao;
+  return inicio;
+});
+window.DURACAO = soma + 1.5;
+const movimentoReduzido = !video && matchMedia('(prefers-reduced-motion: reduce)');
+const linha = gsap.timeline({ paused: true });
+
+const tinta = '#344e5b';
+const verde = '#63998a';
+const agua = '#a8d5d9';
+const coral = '#b85d63';
+
+const ret = (x,y,w,h,raio,cor) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${raio}" fill="${cor}"/>`;
+const el = (x,y,rx,ry,cor,traco="none") => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${cor}" stroke="${traco}" stroke-width="4"/>`;
+const p = (d,cor='none',traco='none',largura=5) => `<path d="${d}" fill="${cor}" stroke="${traco}" stroke-width="${largura}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const g = (x,y,conteudo,escala=1,classe='') => `<g transform="translate(${x} ${y}) scale(${escala})"><g class="${classe}">${conteudo}</g></g>`;
+const legenda = (x,y,valor,tamanho=25,cor=tinta) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="${tamanho}" font-weight="700" fill="${cor}">${valor}</text>`;
+const sombra = (x,y,w) => el(x,y,w,24,'#537b7025');
+const brilho = (x,y,escala=1) => g(x,y,p('M0 -17Q2 -2 17 0Q2 2 0 17Q-2 2 -17 0Q-2 -2 0 -17Z','#fffdf6'),escala,'flutua');
+
+function rosto(pele='#d79e80', cabelo='#48404c', estilo='curto', sono=false, olhar=0) {
+  return el(-69,12,16,20,pele)+el(69,12,16,20,pele)+el(0,0,73,76,pele)
+    + p(estilo==='coque' ? 'M-73 1Q-89 -76 -16 -80Q77 -100 75 -2Q42 -17 22 -45Q-6 -13 -73 1Z'
+      : 'M-74 -1Q-85 -54 -57 -67Q-37 -91 11 -81Q72 -85 76 -13Q60 -11 37 -35Q3 -13 -74 -1Z',cabelo)
+    + (sono ? p('M-32 7q7 6 14 0m36 0q7 6 14 0','none',tinta,4)
+      : el(-24+olhar,6+olhar,4,6,tinta)+el(24+olhar,6+olhar,4,6,tinta))
+    + el(-43,24,11,6,'#c7777d99')+el(43,24,11,6,'#c7777d99')
+    + p(sono ? 'M-8 34q8 -3 16 0' : 'M-10 30q10 12 20 0','none','#704750',4);
+}
+
+function profissional() {
+  return sombra(0,359,171)
+    + p('M-94 240H-12L-20 342H-88ZM10 240H94L87 342H19Z','#5b7180')
+    + ret(-102,327,87,28,14,tinta)+ret(15,327,87,28,14,tinta)
+    + el(-66,-64,45,42,'#4a3b48')+ret(-24,54,48,66,20,'#bc806a')
+    + p('M-48 84Q-132 95 -139 162L-148 250Q0 281 149 250L137 155Q124 95 48 84L0 119Z','#fffaf3')
+    + p('M-47 86L0 116L48 86L34 258H-33Z','#82afa4')
+    + p('M-48 85l-31 48 43 19-18 28 21 76m81-171 29 48-42 20 18 27-19 76','none','#d9e7df',5)
+    + rosto('#ce9476','#4a3b48','coque',false,5)
+    + g(61,169,`<g transform="rotate(13)">${ret(-48,-58,96,120,12,'#b58e71')}${ret(-38,-46,76,96,7,'#fff5df')}${ret(-21,-65,42,19,6,'#658b88')}${p('M-23 -15h45m-45 19h41m-41 19h30','none','#a6bbb0',4)}</g>`)
+    + p('M-101 150Q-107 204 -62 207L31 180','none','#f0eee4',35)
+    + el(32,180,20,13,'#ce9476')+el(110,187,13,19,'#ce9476');
+}
+
+const termometro = () => p('M-13 25V-44a13 13 0 0 1 26 0v69a27 27 0 1 1 -26 0Z','#fdf4e8','#a96765',5)
+  + p('M0 -19v56m17 -61h12m-12 20h9','none',coral,5)+el(0,47,13,13,coral);
+const gota = (cor=coral) => p('M0 -48C-12 -24 -36 1 -36 21a36 36 0 1 0 72 0C36 1 12 -24 0 -48Z',cor)
+  + p('M-18 22q0 14 11 17','none','#fff7ed',4);
+const tique = () => p('M-17 1l11 11 24-26','none','#3d796b',6);
+const risco = () => p('M-13 -13l26 26m0-26l-26 26','none','#a7555d',6);
+
+function janela(x,y,w,h) {
+  return g(x,y,ret(-w/2-11,-h/2-11,w+22,h+22,36,'#fdf7e8')
+    + ret(-w/2,-h/2,w,h,26,'#c2e0e4')
+    + p(`M${-w/2} ${h/2-36}q${w/4} -64 ${w/2} -12q${w/4} -40 ${w/2} 9v13q0 26 -26 26h${-w+52}q-26 0 -26 -26Z`,'#a9cbbb')
+    + ret(-5,-h/2,10,h,3,'#fff8e9')+ret(-w/2,-4,w,8,3,'#fff8e9'));
+}
+
+function mosquito() {
+  return el(-13,-9,15,6,'#fffef0')+el(13,-9,15,6,'#fffef0')
+    + p('M0 -5L-6 11m6-10L-16 10M0 0l15 10M0 -5l7-7','none','#4c6a6d',2)
+    + el(0,0,4,10,'#4c6a6d')+el(3,-9,4,4,'#4c6a6d');
+}
+
+function planta() {
+  return p('M0 12Q-12 -44 -49 -56Q-63 -21 0 12ZM0 12Q5 -50 42 -66Q55 -25 0 12ZM0 12Q-42 -24 -58 -7Q-49 16 0 12Z','#79a895')
+    + p('M0 17v-40','none','#568675',4)+p('M-33 11h66l-11 48h-44Z','#c68d79');
+}
+
+function pacienteLeito(emergencia) {
+  return sombra(0,190,337)
+    + ret(-317,-27,25,194,10,'#698989')+ret(282,34,22,132,9,'#698989')
+    + ret(-303,62,603,21,10,'#54777f')+ret(-305,-1,607,68,28,'#fff9ed')
+    + g(-221,-9,`<g transform="rotate(-9)">${ret(-75,-35,150,70,28,'#d9e9df')}</g>`)
+    + g(-218,-33,`<g transform="rotate(-18)">${rosto('#d6a185','#594759','curto',true)}</g>`,.65)
+    + p('M-172 -21Q-130 -46 -72 -22L39 19L-8 50H-176Z','#a4c7bf')
+    + p('M-48 -15Q25 -25 108 0L247 4Q278 17 271 61L-70 61Q-77 23 -48 -15Z',emergencia?'#a2a8c9':'#91bdaf')
+    + p('M-45 -9Q-73 26 -65 54','none',emergencia?'#cbd0e6':'#c0ded0',7)
+    + p('M-135 -8Q-106 18 -25 25','none','#d6a185',23)+ret(-46,13,21,23,5,'#fff8e9');
+}
+
+function suporte(duplo) {
+  const bolsa = x => g(x,0,ret(-27,0,54,86,13,'#f8fbef')
+    + p('M-21 42q22 7 42 0v28q0 10-11 10h-20q-11 0-11-10Z',agua)
+    + p('M-13 20h26m-20 10h14','none','#88aaa9',3)+ret(-5,85,10,11,3,verde));
+  return p('M0 -22V339m-43 0h86M-66 -12h132','none','#698989',7)
+    + bolsa(duplo?-40:-30)+(duplo?bolsa(42):'')
+    + p(duplo?'M-40 95v38q0 22 22 22h32q28 0 28-25V95M1 155v30q0 21-27 21h-154q-30 0-30 36v23'
+      :'M-30 95v28q0 22-33 22h-152q-40 0-40 40v84','none','#668e9c',4);
+}
+
+const ilustracoes = [
+  () => janela(715,520,315,289)
+    + g(765,477,mosquito(),1,'flutua')
+    + g(264,449,ret(-60,-56,120,114,18,'#fffbef')+ret(-14,-31,28,64,5,'#82ad9f')+ret(-32,-13,64,28,5,'#82ad9f'))
+    + g(488,673,profissional(),1.25,'entrada')
+    + g(802,1005,sombra(0,65,74)+planta(),1.05)+brilho(322,618,.7),
+
+  () => {
+    const etapas = [
+      [257,'Febril','', '#f7e1d9',termometro()],
+      [540,'Crítica','3º ao 7º dia','#f5e6cb',p('M-48 -22h26l15 33 18 -55 18 46h24','none','#a77345',7)],
+      [823,'Recuperação','', '#dcece3',rosto('#cb9278','#4e4555')]
+    ];
+    return sombra(540,1003,377)+ret(121,460,838,508,49,'#fffbef')
+      + ret(409,488,262,443,35,'#fbf0db')
+      + p('M258 770H822','none','#b3c8bf',6)+p('M446 770h188','none','#c59355',8)
+      + etapas.map(([x,nome,dias,cor,icone],i) => el(x,623,87,87,cor)
+        + g(x,619,icone,i===2?.70:1,'entrada')
+        + el(x,770,11,11,i===1?'#b68149':'#6f9d8d')
+        + legenda(x,836,nome,29)
+        + (dias?legenda(x,881,dias,23,'#86552e'):'')).join('')
+      + brilho(667,490,.75)+brilho(931,438,.8);
+  },
+
+  () => janela(292,498,279,219)
+    + g(308,906,planta(),.85)
+    + sombra(535,1030,369)
+    + ret(241,716,489,257,68,'#a4bbb1')
+    + ret(297,743,363,200,42,'#b6cdc0')
+    + g(461,704,rosto('#bb826a','#4a4153')+p('M-93 183Q-89 88 -39 77Q0 93 40 76Q97 93 107 183Z','#c1afd1')
+      + p('M-54 118q-11 43 38 48l47 5','none','#bb826a',19),1,'entrada')
+    + ret(228,844,491,121,48,'#86aa9c')
+    + ret(259,829,70,133,32,'#93b4a5')+ret(628,829,87,133,32,'#93b4a5')
+    + ret(270,953,24,60,9,'#647f78')+ret(650,953,24,60,9,'#647f78')
+    + g(755,933,el(13,78,126,16,'#537b7025')+ret(-69,1,13,69,5,'#a5826d')
+      +ret(82,1,13,69,5,'#a5826d')+ret(-118,-13,242,26,12,'#d3a78e')
+      +p('M-69 -110h72v69q0 23-23 23h-26q-23 0-23-23Z','#f1faf9','#749f9e',4)
+      +p('M3 -97q54-4 30 37Q22-50 3-52m-72-58 -10-9h89l-7 9','none','#749f9e',4)
+      +p('M-63 -72q28 8 60 0v31q0 17-17 17h-27q-16 0-16-17Z',agua)
+      +p('M28 -66h43l-6 45H34Z','#d0eeee','#749f9e',3)
+      +ret(78,-91,58,72,8,'#fff6df')+legenda(107,-52,'SORO',12,'#40786f'),1,'entrada'),
+
+  () => {
+    const retrato = (x, nome, icone, cor) => g(x,969,el(0,-27,58,58,cor)+icone+legenda(0,64,nome,23));
+    return sombra(540,1059,342)+ret(144,452,792,617,49,'#fffaed')
+      + g(202,598,p('M32 -59Q167 -62 277 -44L563 -25Q586 -25 606 -8L647 5Q674 18 649 33L583 54Q555 64 518 57L272 36Q130 53 32 55Q-21 51 -21 -3Q-20 -53 32 -59Z','#dda88b')
+        + ret(128,-69,164,128,27,'#74978e')+ret(142,-55,38,99,12,'#93b4a6')
+        + p('M212 59q5 60 82 62h28','none','#5c827b',8)
+        + el(347,122,37,37,'#dbe8df')+el(347,122,28,28,'#fff8e9')
+        + p('M347 122l12-11','none','#587c75',4)
+        + [[330,-12],[347,8],[373,-14],[391,16],[417,-2],[442,19],[458,3]].map(([x,y])=>el(x,y,4,4,coral)).join(''),1,'entrada')
+      + p('M192 824h696','none','#dfebe2',3)
+      + retrato(310,'Gestante',g(-4,-51,el(0,48,33,27,'#9db9a7')+rosto('#b97e67','#4d4350'),.37)
+        + el(13,-6,23,21,'#9db9a7')+p('M-7 -12q0 11 22 14','none','#547d6d',4),'#e1eee3')
+      + retrato(540,'Bebê',g(0,-37,rosto('#dfaa8b','#785748'),.37)+p('M-26 -19Q0 4 26-19Q20 15 0 21Q-20 15-26-19Z','#c6afd7'),'#eee4f2')
+      + retrato(770,'Idoso',g(0,-41,el(0,68,49,33,'#c59a78')+rosto('#d8aa8f','#e8e5df')
+        +el(-23,8,14,11,'none','#546a72')
+        +el(23,8,14,11,'none','#546a72')
+        +p('M-9 7h18','none','#546a72',4),.44),'#f1e5d4');
+  },
+
+  () => {
+    const sinais = [
+      ['Dor abdominal', '#f6e2d8',p('M-24 -42Q-17 -21 -31 1Q-47 35 -23 44H23Q47 35 31 1Q17 -21 24 -42','none','#a16c62',6)
+        +el(2,10,15,14,'#e8a196')+p('M2 0v20m-10-10h20','none','#97595b',4)],
+      ['Vômitos', '#e7e9d9',p('M-10 -42q-44 4-35 43l-7 15h21v21h48M-35 0h7m17 17h13','none','#5c7e6a',6)
+        +p('M10 22q21 0 22 16m-18-26q27 -1 33 19','none','#719678',5)],
+      ['Sangramento', '#f4dfe2',gota()],
+      ['Tontura', '#ece4f1',g(0,12,rosto('#d5a086','#55495c'),.48)
+        +p('M-46 -33q17 -21 42-15m17 0q19 2 32 16m-8-15 8 15-17 3','none','#81688b',4)],
+      ['Fígado aumentado', '#f3e6d7',p('M-48 -6Q-46 -40 6 -34Q31 -24 51 -27Q60 -15 36 12Q19 19 0 14Q-16 40 -38 27Q-48 17 -48 -6Z','#ad796b')
+        +p('M15 -29Q10 1 0 14','none','#f4d8c5',4)],
+      ['Hematócrito em alta', '#dfede7',p('M-40 -33v70h82m-66-13 19-24 15 9 29-38m-16 2 16-2 1 16','none','#548677',6)]
+    ];
+    return sombra(540,1091,367)+ret(124,421,832,675,52,'#fffaf1')
+      + p('M403 469v577m274-577v577M163 758h754','none','#e9e5db',3)
+      + sinais.map(([nome,cor,icone],i)=>g(266+(i%3)*274,574+Math.floor(i/3)*293,
+        el(0,0,76,76,cor)+g(0,0,icone,.9,'entrada')+legenda(0,122,nome,20))).join('')
+      + brilho(910,443,.75);
+  },
+
+  () => janela(325,513,308,231)
+    + g(640,520,el(0,0,75,75,'#fff9eb')+el(0,0,62,62,'#d9ebe3')
+      + p('M0 -51v7m51 44h-7M0 51v-7M-51 0h7M0 -34V0l20-32','none','#567d75',5)
+      + el(0,0,5,5,'#567d75'))
+    + g(802,696,profissional(),.79,'entrada')
+    + g(488,886,pacienteLeito(false),.90,'entrada')
+    + g(678,661,suporte(false),.92)+brilho(234,631,.65),
+
+  () => ret(137,406,806,561,48,'#d7e5e7')
+    + ret(174,445,732,492,31,'#e6edec')
+    + g(359,580,ret(-139,-99,278,195,27,'#688790')
+      +ret(-124,-83,248,148,16,'#2f515e')
+      +p('M-105 -22h21l14-12 13 30 14-46 16 28h43','none','#b7dbca',4)
+      +legenda(69,-8,'70/40',30,'#ffdfbb')+legenda(0,40,'PRESSÃO BAIXA',16,'#e4efeb')
+      +el(0,80,5,5,'#c6e4d3')+ret(-11,96,22,65,6,'#688790')+ret(-65,153,130,12,6,'#688790'),1,'entrada')
+    + g(521,883,pacienteLeito(true),1,'entrada')
+    + g(676,625,suporte(true),1.06)+brilho(810,521,.8),
+
+  () => {
+    const remedios = [
+      [355,580,'Anti-inflamatório','#edc7b8',false],
+      [725,580,'AAS','#e6c0c9',false],
+      [355,881,'Dipirona','#bddccb',true],
+      [725,881,'Paracetamol','#d8cce5',true]
+    ];
+    return sombra(540,1059,362)+ret(118,454,844,603,59,'#dab49a')
+      +ret(118,425,844,603,59,'#f2d9bd')
+      + remedios.map(([x,y,nome,cor,ok])=>g(x,y,
+        ret(-149,-62,298,141,21,'#9f79632c')+ret(-149,-71,298,137,21,'#fff7e8')
+        +ret(-149,-71,32,137,13,cor)+ret(-98,-42,64,8,4,cor)
+        +legenda(12,8,nome,23)+p('M-96 29h73m12 0h25','none',cor,5)
+        +(!ok?p('M-120 41L113 -49','none','#a7555d',5):'')
+        +el(129,-65,32,32,ok?'#d8eee0':'#f2d7dc')+g(129,-65,ok?tique():risco()),1,'entrada')).join('')
+      + brilho(904,466,.8);
+  },
+
+  () => {
+    const grupos = [
+      ['A','Via oral','#e6eee0',gota('#80ab98')],
+      ['B','Via oral + hemograma','#f3e3cc',p('M-22 -38h44M-15-37v54a15 15 0 0 0 30 0v-54','none','#a67b55',5)+p('M-13 -2q13 6 26 0v20a13 13 0 0 1-26 0Z','#c5877f')],
+      ['C','10 mL/kg em 1 h','#e9dfee',ret(-24,-36,48,69,10,'#aa94b8')+ret(-17,-12,34,35,5,'#dfd3e8')+p('M0 33v14','none','#8d7798',5)],
+      ['D','20 mL/kg em 20 min','#e6ebf3',p('M-44 6h20l12-24 15 43 16-34 8 15h19','none','#7a87a9',6)]
+    ];
+    return sombra(540,947,389)+grupos.map(([letra,resumo,cor,icone],i)=>g(213+i*218,706,
+      ret(-100,-208,200,434,30,'#527a6a20')+ret(-100,-217,200,434,30,'#fffaf1')
+      +ret(-85,-201,170,292,22,cor)+legenda(0,-112,letra,54)
+      +el(0,1,58,58,'#fffbf0')+g(0,0,icone,.78)
+      +legenda(0,157,resumo,15),1,'entrada')).join('')
+      + brilho(106,465,.68)+brilho(981,489,.75);
+  }
+];
+
+const paletas = [
+  ['#deedf0','#fbeddc','#c0d9cd','#dce9d9'],
+  ['#e6eaf2','#fcf0de','#c4d9cc','#dfecdc'],
+  ['#e6efea','#f5e7d3','#bbd4c3','#dce8d5'],
+  ['#e9ecf3','#f4eada','#c3d9cd','#e0ebdf'],
+  ['#e4edf0','#f5e6db','#c0d7cc','#dceadb'],
+  ['#dcecf0','#f7eddb','#bad5c9','#dceade'],
+  ['#e2e9f2','#eee9e5','#bacfd0','#dbe6e1'],
+  ['#f0e9eb','#f9ebd6','#c7d8ca','#e2ebdc'],
+  ['#dfedf0','#f9efda','#bdd8cb','#dceadb']
+];
+
+function fundo(i) {
+  const [ceu, luz, colina, campo] = paletas[i];
+  return `<defs><linearGradient id="ceu-${i}" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="${ceu}"/><stop offset="1" stop-color="${luz}"/></linearGradient></defs>`
+    + ret(0,0,1080,1920,0,`url(#ceu-${i})`)
+    + el(813,356,105,105,'#fff6dbb8')
+    + p('M95 350h142q-4-29-37-32q-10-32-39-27q-24 4-29 29q-31-2-37 30ZM760 390h200q-8-34-50-34q-12-35-48-32q-40 4-51 35q-34-1-51 31Z','#fffdf190')
+    + p('M0 865C212 742 353 981 579 892S880 768 1080 872V1920H0Z',colina)
+    + p('M0 1034C189 935 350 1084 536 1029S894 929 1080 1060V1920H0Z',campo)
+    + p('M0 1178Q192 1124 378 1158T730 1154T1080 1142M0 1795Q195 1801 316 1775T693 1774T1080 1786','none','#fffaf577',3)
+    + p('M82 1129q-11-22-23-27m26 27q8-20 21-24m863 47q-10-23-20-27m24 28q9-17 21-21','none','#84ab97',4);
+}
+
+function desenhar(cenas) {
+  return cenas.map(({rotulo, frase, destaque, cena}, i) => {
+    const secao = document.createElement('section');
+    secao.className = 'cena';
+    secao.innerHTML = `
+      <svg viewBox="0 0 1080 1920" role="img">
+        <title></title>
+        ${fundo(i)}${ilustracoes[i]()}
+      </svg>
+      <div class="marca"><span><i></i> FabíolaBook</span><span>Dengue</span></div>
+      <div class="cartao"><span class="traco"></span><p class="rotulo"></p><h1 class="frase"><span></span><em></em></h1></div>
+      <div class="capitulos" aria-hidden="true">${cenas.map((_, j) => `<span class="${i===j?'atual':''}"></span>`).join('')}</div>`;
+    secao.querySelector('title').textContent = cena;
+    secao.querySelector('.rotulo').textContent = rotulo;
+    secao.querySelector('.frase span').textContent = frase;
+    secao.querySelector('.frase em').textContent = destaque;
+    palco.append(secao);
+    return secao;
+  });
+}
+
+function montarTimeline(secoes) {
+  linha.clear();
+  const reduzir = movimentoReduzido.matches;
+  secoes.forEach((secao, i) => {
+    const inicio = inicios[i];
+    const fim = inicios[i+1] ?? window.DURACAO;
+    const cartao = secao.querySelector('.cartao');
+    const entradas = secao.querySelectorAll('.entrada');
+    const flutuantes = secao.querySelectorAll('.flutua');
+    linha.addLabel(`cena-${i}`, inicio);
+    gsap.set(cartao, reduzir ? { y:0, opacity:1 } : { y:24, opacity:.48 });
+    if (entradas.length) gsap.set(entradas, reduzir ? { y:0, opacity:1 } : { y:18, opacity:.57 });
+    if (flutuantes.length) gsap.set(flutuantes,{ y:0 });
+    if (!reduzir) {
+      linha.to(cartao,{ y:0, opacity:1, duration:.62, ease:'power2.out' },inicio);
+      if (entradas.length) {
+        linha.to(entradas,{ y:0, opacity:1, duration:.75, stagger:.055, ease:'power2.out' },inicio);
+      }
+      flutuantes.forEach((elemento, j) => {
+        const onda = 2 + j * .25;
+        const ciclos = Math.floor((fim - inicio) / (onda * 2));
+        if (ciclos) linha.to(elemento,{ y:-14, duration:onda, repeat:ciclos * 2 - 1, yoyo:true, ease:'sine.inOut' },inicio);
+      });
+    }
+  });
+  linha.set({}, {}, window.DURACAO);
+}
+
+let tempo = 0;
+function renderizar(valor) {
+  tempo = Number.isFinite(valor) ? Math.min(window.DURACAO,Math.max(0,valor)) : 0;
+  linha.totalTime(tempo, true);
+  const indice = Math.max(0,inicios.findLastIndex(inicio => inicio <= tempo));
+  // Define explicitamente a visibilidade nos cortes, inclusive ao voltar a 0.
+  palco.querySelectorAll('.cena').forEach((secao,i) => {
+    secao.style.visibility = i === indice ? 'visible' : 'hidden';
+  });
+  return indice;
+}
+window.seek = renderizar;
+
+function ajustar() {
+  if (video) return;
+  const escala = Math.min(visor.clientWidth/1080, visor.clientHeight/1920);
+  moldura.style.width = `${1080*escala}px`;
+  moldura.style.height = `${1920*escala}px`;
+  palco.style.transform = `scale(${escala})`;
+}
+
+function controles() {
+  const botao = document.querySelector('button');
+  const barra = document.querySelector('input');
+  const saida = document.querySelector('output');
+  const faixas = tempos.map((_,i) => {
+    const audio = new Audio();
+    audio.preload = i === 0 ? 'auto' : 'metadata';
+    audio.src = `voz/c${i}.mp3`;
+    return audio;
+  });
+  let tocando = false;
+  let faixa;
+  let indice;
+  let quadro;
+  let sessao = 0;
+  let inicioEspera;
+  let tempoEspera;
+
+  function mostrar(valor) {
+    const atual = renderizar(valor);
+    const segundos = Math.floor(tempo);
+    const texto = `${Math.floor(segundos/60)}:${String(segundos%60).padStart(2,'0')}`;
+    barra.value = tempo;
+    barra.setAttribute('aria-valuetext',texto);
+    saida.value = texto;
+    return atual;
+  }
+
+  function estado(ativo) {
+    tocando = ativo;
+    botao.dataset.ativo = ativo;
+    botao.setAttribute('aria-label',ativo ? 'Pausar' : 'Reproduzir');
+  }
+
+  function pausar() {
+    sessao++;
+    cancelAnimationFrame(quadro);
+    faixa?.pause();
+    faixa = undefined;
+    estado(false);
+  }
+
+  function atualizar(agora) {
+    if (!tocando) return;
+    if (indice === tempos.length || faixa.ended) {
+      inicioEspera ??= agora;
+      const limite = inicios[indice+1] ?? (indice < tempos.length ? soma : window.DURACAO);
+      mostrar(Math.min(limite,tempoEspera+(agora-inicioEspera)/1000));
+      if (tempo >= limite) {
+        if (indice === tempos.length) pausar();
+        else reproduzir(limite);
+        return;
+      }
+    } else {
+      const posicao = faixa.currentTime;
+      if (posicao >= tempos[indice]) {
+        reproduzir(inicios[indice+1] ?? soma);
+        return;
+      }
+      mostrar(inicios[indice]+posicao);
+      tempoEspera = tempo;
+    }
+    quadro = requestAnimationFrame(atualizar);
+  }
+
+  function reproduzir(valor) {
+    pausar();
+    const atual = sessao;
+    const cena = mostrar(valor);
+    aviso.textContent = '';
+    indice = valor >= soma ? tempos.length : cena;
+    inicioEspera = undefined;
+    tempoEspera = valor;
+    estado(true);
+    if (indice < tempos.length) {
+      faixa = faixas[indice];
+      const deslocamento = valor - inicios[indice];
+      faixa.currentTime = Number.isFinite(faixa.duration) ? Math.min(deslocamento,faixa.duration) : deslocamento;
+      faixa.play().catch(() => {
+        if (atual !== sessao) return;
+        pausar();
+        aviso.textContent = 'Não foi possível reproduzir a narração.';
+      });
+    }
+    quadro = requestAnimationFrame(atualizar);
+  }
+
+  botao.addEventListener('click',() => tocando ? pausar() : reproduzir(tempo >= window.DURACAO ? 0 : tempo));
+  barra.max = window.DURACAO;
+  barra.addEventListener('input',() => {
+    const valor = barra.valueAsNumber;
+    if (tocando) reproduzir(valor);
+    else mostrar(valor);
+  });
+  window.seek = valor => {
+    pausar();
+    return mostrar(valor);
+  };
+  document.querySelector('.controles').hidden = false;
+  mostrar(tempo);
+}
+
+async function carregarCenas() {
+  if (location.protocol === 'file:') {
+    return JSON.parse(document.querySelector('#roteiro-local').textContent);
+  }
+  const resposta = await fetch('roteiro.json');
+  if (!resposta.ok) throw new Error('O roteiro da aula não foi carregado.');
+  return (await resposta.json()).cenas;
+}
+
+window.pronto = (async () => {
+  const cenas = await carregarCenas();
+  if (cenas.length !== tempos.length || cenas.length !== ilustracoes.length) {
+    throw new Error('O roteiro e os tempos têm números diferentes de cenas.');
+  }
+  const secoes = desenhar(cenas);
+  await Promise.all([
+    document.fonts.load('600 91px "Cormorant Garamond"'),
+    document.fonts.load('italic 600 91px "Cormorant Garamond"'),
+    document.fonts.load('700 25px "Plus Jakarta Sans"')
+  ]);
+  await document.fonts.ready;
+  montarTimeline(secoes);
+  renderizar(0);
+  if (!video) {
+    controles();
+    ajustar();
+    new ResizeObserver(ajustar).observe(visor);
+    movimentoReduzido.addEventListener('change',() => {
+      const posicao = tempo;
+      linha.totalTime(0, true);
+      montarTimeline(secoes);
+      renderizar(posicao);
+    });
+  }
+})();
+window.pronto.catch(erro => { aviso.textContent = erro.message; });
+</script>
+</body>
+</html>
