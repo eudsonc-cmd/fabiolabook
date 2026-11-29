@@ -712,3 +712,5 @@ textarea[data-note=livre] { min-height: 184px; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   #cur { visibility: hidden; }
 }
+
+.resumo-frame { display: block; width: 100%; min-height: 70vh; border: 0; border-radius: 18px; background: #fff; margin: 4px 0 12px; }

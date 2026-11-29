@@ -45,6 +45,7 @@
     ...DB.drugs.map(d => ({ key: "d:" + d.i, href: "#/bula/" + d.i, n: d.n, sub: d.c.split(" · ")[1], tag: "Fármaco", hay: norm(d.n + " " + d.c) })),
     ...DB.conds.map(c => ({ key: "c:" + c.i, href: "#/conduta/" + c.i, n: c.n, sub: c.a, tag: "Conduta", hay: norm(c.n + " " + c.a + " " + c.s) })),
     ...CALCS.map(c => ({ key: "k:" + c.id, href: "#/c/" + c.id, n: c.n, sub: c.cat, tag: "Cálculo", hay: norm(c.n + " " + c.cat + " " + c.d) })),
+    ...DB.resumos.map(r => ({ key: "m:" + r.i, href: "#/resumo/" + r.i, n: r.t, sub: "Resumo · " + DB.areas[r.a], tag: "Resumo", hay: norm(r.t + " resumo apostila " + DB.areas[r.a]) })),
     ...DB.aulas.map(x => ({ key: "v:" + x.i, href: "#/aula/" + x.i, n: x.n, sub: x.tipo, tag: "Aula", hay: norm(x.n + " " + x.d + " aula video") })),
     ...DB.semio.flatMap(s => s.it.map(x => ({ key: "x:" + s.i, href: "#/semio/" + s.i, n: x.n, sub: "Exame físico · " + s.n, tag: "Semio", hay: norm(x.n + " " + s.n + " exame fisico semiologia " + x.v) }))),
     ...AUSC.list.map(x => ({ key: "s:" + x.i, href: "#/som/" + x.i, n: x.n, sub: "Ausculta · " + x.g, tag: "Som", hay: norm(x.n + " " + x.g + " ausculta som sopro") })),
@@ -75,7 +76,7 @@
           ${tile("#/emerg", "bolt", "Emergência", 1)}${tile("#/bulario", "pill", "Bulário")}${tile("#/condutas", "clip", "Condutas")}
           ${tile("#/calc", "calc", "Calculadoras")}${tile("#/atlas", "ecg", "Atlas de imagens")}${tile("#/lab", "flask", "Valores de referência")}
           ${tile("#/estudo", "cap", "Questões")}${tile("#/notas", "note", "Anotações")}${tile("#/fontes", "link", "Atualização")}
-          ${tile("#/semio", "steth", "Exame físico")}${tile("#/ausculta", "wave", "Ausculta")}${tile("#/aulas", "play", "Aulas")}
+          ${tile("#/semio", "steth", "Exame físico")}${tile("#/ausculta", "wave", "Ausculta")}${tile("#/aulas", "play", "Aulas")}${tile("#/resumos", "note", "Resumos")}${tile("#/flash", "cap", "Flashcards")}
         </div>
         ${sec("Favoritos", fv.length ? `<span>${fv.length}</span>` : "")}
         ${list(fv, "Toque na estrela de um fármaco, conduta ou cálculo para deixá-lo aqui.")}
@@ -216,6 +217,7 @@
       <p class="note">${DB.questions.length} questões autorais no estilo PSU e Enare${uq.length ? " e " + uq.length + " importadas de provas" : ""}.</p><div class="stat"><div><b>${ids.length}</b><small>respondidas</small></div><div><b>${ids.length ? Math.round(okN / ids.length * 100) + "%" : "–"}</b><small>de acerto</small></div><div><b>${wrong.length}</b><small>para rever</small></div></div>
       <button class="btn" data-go="all" data-n="10">Simulado rápido · 10 questões</button><div class="row2"><button class="btn ghost" data-go="all" data-n="30">30 questões</button><button class="btn ghost" data-go="all" data-n="50">50 questões</button></div>
       <a class="btn ghost" href="#/fontes">Provas oficiais anteriores do Enare e do PSU</a>
+      <a class="btn ghost" href="#/resumos">Resumos de uma página · ${DB.resumos.length}</a>
       <a class="btn ghost" href="#/aulas">Aulas em vídeo · ${DB.aulas.length}</a>
       <a class="btn ghost" href="#/flash">Flashcards · ${DB.flash.length} cartões</a>
       ${wrong.length ? `<button class="btn ghost" data-go="wrong">Rever as ${wrong.length} que errei</button>` : ""}
@@ -338,6 +340,27 @@
           } catch (err) { toast("Arquivo inválido"); }
           e.target.value = "";
         });
+      } };
+  }
+  // ───────── Resumos de uma página (apostilas no estilo caderno)
+  const PDFS = ["clinica-medica", "cirurgia", "pediatria", "ginecologia-obstetricia", "preventiva"];
+  function resumos() {
+    return { title: "Resumos", back: 1, html: `
+      <p class="note">Um assunto por página, nos temas que mais caem no Enare e no PSU, com questões para se testar. Abra no app ou baixe a apostila em PDF para imprimir.</p>
+      ${DB.areas.map((ar, k) => { const it = DB.resumos.filter(r => r.a === k); return it.length ? `${sec(ar, `<span>${it.length}</span>`)}
+        <a class="btn ghost" href="resumos/pdf/FabiolaBook-resumos-${PDFS[k]}.pdf" download>${ic("link")} Apostila de ${ar} em PDF</a>
+        ${list(it.map(r => ({ href: "#/resumo/" + r.i, n: r.t, sub: r.q.length + (r.q.length === 1 ? " questão" : " questões") })))}` : ""; }).join("")}` };
+  }
+  function resumo(id) {
+    const r = DB.resumos.find(x => x.i === id); if (!r) return resumos();
+    return { title: r.t, back: 1, fav: "m:" + r.i, html: `
+      <iframe class="resumo-frame" src="resumos/index.html?id=${encodeURIComponent(r.i)}" title="Resumo: ${esc(r.t)}" loading="lazy"></iframe>
+      <a class="btn ghost" href="resumos/index.html?id=${encodeURIComponent(r.i)}" target="_blank" rel="noopener">Abrir em tela cheia</a>
+      ${noteBox("m:" + r.i)}`,
+      after() {
+        const f = $(".resumo-frame"); if (!f) return;
+        const ajusta = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = Math.max(500, d.documentElement.scrollHeight) + "px"; } catch (e) {} };
+        f.addEventListener("load", () => { ajusta(); setTimeout(ajusta, 400); setTimeout(ajusta, 1200); });
       } };
   }
   // ───────── Aulas em vídeo
@@ -508,7 +531,8 @@
       <header class="dh"><span class="tag">Ausculta · ${x.g}</span><h1>${x.n}</h1><p>${x.foco}</p></header>
       <section class="card som"><div class="fonow">${AUSC.svg(x.i)}<i id="cur"></i></div>
         <button class="btn" id="play">${ic("play")} Ouvir</button>
-        <p class="note">O traçado mostra 4 segundos; o som toca em repetição. Use fone de ouvido e volume moderado.</p></section>
+        <label class="chk"><input type="checkbox" id="fone"${LS.g("fone", false) ? " checked" : ""}><span>Estou de fone de ouvido (som original, mais grave)</span></label>
+        <p class="note">Sem fone, o app realça os sons para o alto-falante do celular, que não reproduz bem os graves das bulhas e sopros. O traçado mostra 4 segundos; o som toca em repetição.</p></section>
       ${card("Como soa", `<p>${x.o}</p>`)}
       ${card("Para a prova", ul(x.p))}
       ${noteBox("s:" + x.i)}`,
@@ -519,10 +543,11 @@
         const stop = () => { on = false; AUSC.parar(); cancelAnimationFrame(raf); cur.style.opacity = 0; b.innerHTML = ic("play") + " Ouvir"; };
         b.addEventListener("click", () => {
           if (on) return stop();
-          try { t0 = AUSC.tocar(x.i); } catch (e) { toast("Este aparelho não conseguiu tocar o som"); return; }
+          try { t0 = AUSC.tocar(x.i, !$("#fone").checked); } catch (e) { toast("Este aparelho não conseguiu tocar o som"); return; }
           on = true; cur.style.opacity = 1; b.innerHTML = ic("stop") + " Parar";
           if (!matchMedia("(prefers-reduced-motion: reduce)").matches) anda(); else cur.style.opacity = 0;
         });
+        $("#fone").addEventListener("change", e => { LS.s("fone", e.target.checked); if (on) { stop(); b.click(); } });
         window.addEventListener("hashchange", stop, { once: true });
       } };
   }
@@ -583,8 +608,8 @@
   }
 
   // ───────── Navegação
-  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, importar, semio, ausculta, som, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
-  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", importar: "estudo", semio: "estudo", ausculta: "estudo", som: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
+  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, importar, resumos, resumo, semio, ausculta, som, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
+  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", importar: "estudo", resumos: "estudo", resumo: "estudo", semio: "estudo", ausculta: "estudo", som: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
   const TABS = [["", "home", "Início"], ["bulario", "pill", "Bulário"], ["condutas", "clip", "Condutas"], ["calc", "calc", "Cálculos"], ["estudo", "cap", "Estudo"]];
   let lastHash = null;
   function go() {

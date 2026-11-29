@@ -141,19 +141,40 @@
     const baixo = pts.map(p => { const [a, b] = p.split(","); return a + "," + (H - b).toFixed(1); }).reverse();
     return `<svg class="fono" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Traçado do som"><polygon points="${pts.join(" ")} ${baixo.join(" ")}" /></svg>`;
   }
-  let ctx = null, fonte = null;
-  function tocar(id, aoParar) {
-    parar();
-    ctx ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === "suspended") ctx.resume();
-    const b = ctx.createBuffer(1, N, SR); b.copyToChannel ? b.copyToChannel(sinal(id), 0) : b.getChannelData(0).set(sinal(id));
-    fonte = ctx.createBufferSource(); fonte.buffer = b; fonte.loop = true;
-    const filtro = ctx.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.value = 2500;
-    fonte.connect(filtro).connect(ctx.destination); fonte.start();
-    fonte.onended = () => aoParar && aoParar();
-    return ctx.currentTime;
+  // Realce para alto-falante de celular: bulhas e sopros graves (30 a 90 Hz) quase não saem no alto-falante pequeno.
+  // A saturação suave cria harmônicos (3x, 5x...) da mesma forma de onda, e o filtro passa-alta tira o grave inaudível.
+  function realce(x) {
+    const y = new Float32Array(x.length); let hp = 0, prev = 0, pico = 0;
+    const a = Math.exp(-2 * Math.PI * 120 / SR); // passa-alta de primeira ordem em ~120 Hz
+    for (let i = 0; i < x.length; i++) {
+      const s = Math.tanh(x[i] * 3.2) * .8 + x[i] * .35;
+      hp = a * (hp + s - prev); prev = s; y[i] = hp; const m = Math.abs(hp); if (m > pico) pico = m;
+    }
+    const k = pico ? .9 / pico : 1; for (let i = 0; i < y.length; i++) y[i] *= k;
+    return y;
   }
-  function parar() { if (fonte) { try { fonte.onended = null; fonte.stop(); } catch (e) {} fonte = null; } }
-  const tempo = () => ctx ? ctx.currentTime : 0;
+  // Monta um arquivo WAV (16 bits, mono) em memória.
+  function wav(x) {
+    const b = new ArrayBuffer(44 + x.length * 2), v = new DataView(b);
+    const s = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+    s(0, "RIFF"); v.setUint32(4, 36 + x.length * 2, true); s(8, "WAVE"); s(12, "fmt "); v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, x.length * 2, true);
+    for (let i = 0; i < x.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true);
+    return new Blob([b], { type: "audio/wav" });
+  }
+  // Toca como elemento de áudio comum (funciona com o iPhone no modo silencioso, ao contrário do Web Audio).
+  const urls = {};
+  let el = null;
+  function tocar(id, alto = true) {
+    parar();
+    const k = id + (alto ? "|a" : "|f");
+    urls[k] ||= URL.createObjectURL(wav(alto ? realce(sinal(id)) : sinal(id)));
+    el = new Audio(urls[k]); el.loop = true; el.preload = "auto";
+    const p = el.play(); if (p && p.catch) p.catch(() => {});
+    return 0;
+  }
+  function parar() { if (el) { try { el.pause(); } catch (e) {} el = null; } }
+  const tempo = () => el ? el.currentTime : 0;
   window.AUSC = { list: L, svg, tocar, parar, tempo, DUR };
 })();
