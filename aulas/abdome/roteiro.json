@@ -1,0 +1,22 @@
+{
+ "titulo": "Abdome agudo inflamatório",
+ "formato": "slides",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Abdome agudo inflamatório", "destaque": "inflamatório", "topicos": ["Apendicite", "Colecistite", "Colangite", "Diverticulite", "Pancreatite"],
+   "fala": "O abdome agudo inflamatório é o mais cobrado em cirurgia. Vamos às cinco causas principais: apendicite, colecistite, colangite, diverticulite e pancreatite."},
+  {"rotulo": "Apendicite", "titulo": "A dor que migra", "destaque": "que migra", "topicos": ["Dor periumbilical que migra para a fossa ilíaca direita", "Anorexia, náusea, febre baixa", "Alvarado de 7 ou mais: alta probabilidade", "Dúvida: ultrassom ou tomografia", "Tratamento: apendicectomia"],
+   "fala": "Na apendicite, a dor começa ao redor do umbigo e migra para a fossa ilíaca direita, com anorexia, náusea e febre baixa. Alvarado de sete ou mais indica alta probabilidade. Na dúvida, ultrassom ou tomografia. O tratamento é a apendicectomia."},
+  {"rotulo": "Apendicite complicada", "titulo": "Plastrão e abscesso", "destaque": "abscesso", "topicos": ["Massa palpável depois de vários dias", "Abscesso: drenagem percutânea e antibiótico", "Apendicectomia de intervalo opcional", "Colonoscopia depois dos 40 anos"],
+   "fala": "Quando o quadro tem vários dias e há massa palpável, pense em plastrão ou abscesso. Paciente estável com abscesso: drenagem percutânea e antibiótico. Depois dos quarenta anos, colonoscopia para afastar tumor."},
+  {"rotulo": "Colecistite", "titulo": "Dor que não passa", "destaque": "não passa", "topicos": ["Dor no hipocôndrio direito por mais de 6 horas", "Febre, Murphy positivo, leucocitose", "Ultrassom: parede espessa, líquido, cálculo", "Colecistectomia precoce, na mesma internação"],
+   "fala": "Na colecistite, a dor no hipocôndrio direito dura mais de seis horas, com febre, sinal de Murphy e leucocitose. O ultrassom mostra parede espessada, líquido ao redor e o cálculo. O tratamento é a colecistectomia precoce, na mesma internação."},
+  {"rotulo": "Colangite", "titulo": "Febre, icterícia e dor", "destaque": "e dor", "topicos": ["Tríade de Charcot", "Pêntade de Reynolds: mais confusão e choque", "Antibiótico de amplo espectro", "Drenagem biliar: CPRE", "Urgente se grave ou sem resposta"],
+   "fala": "A colangite é a tríade de Charcot: febre, icterícia e dor. Se houver também confusão e choque, é a pêntade de Reynolds, a forma grave. O tratamento é antibiótico e drenagem da via biliar, em geral por CPRE, com urgência nos casos graves."},
+  {"rotulo": "Diverticulite", "titulo": "A apendicite à esquerda", "destaque": "à esquerda", "topicos": ["Dor na fossa ilíaca esquerda, acima de 40 anos", "Tomografia confirma e classifica (Hinchey)", "Não complicada: tratamento ambulatorial", "Abscesso grande: drenagem", "Peritonite: cirurgia"],
+   "fala": "A diverticulite é a apendicite do lado esquerdo: dor na fossa ilíaca esquerda, em geral depois dos quarenta. A tomografia confirma e classifica pela escala de Hinchey. Não complicada, trata-se em casa. Abscesso grande, drenagem. Peritonite, cirurgia. E colonoscopia depois de seis a oito semanas."},
+  {"rotulo": "Pancreatite", "titulo": "Dor em faixa", "destaque": "em faixa", "topicos": ["Dois de três: dor típica, enzimas 3 vezes o normal, imagem", "Causas: cálculo e álcool", "Hidratação e analgesia", "Nutrição enteral precoce", "Antibiótico só se necrose infectada"],
+   "fala": "Na pancreatite, a dor é epigástrica, em faixa, para as costas. O diagnóstico exige dois de três: dor típica, amilase ou lipase acima de três vezes o normal, e imagem compatível. As causas principais são cálculo e álcool. Hidrate, alivie a dor e alimente cedo pela via enteral. Antibiótico, só se houver necrose infectada."},
+  {"rotulo": "Na prova", "titulo": "O que mais cai", "destaque": "mais cai", "topicos": ["Gestante: apêndice sobe; prefira ressonância", "Idoso: quadro pobre, perfura mais", "Pancreatite biliar: colecistectomia na mesma internação", "Colangite grave: drenagem em até 24 h"],
+   "fala": "Para fechar: na gestante o apêndice sobe, e a ressonância é o exame preferido. No idoso, o quadro é pobre e a perfuração é mais comum. Na pancreatite biliar leve, a colecistectomia é feita na mesma internação. E na colangite grave, drenagem em até vinte e quatro horas."}
+ ]
+}

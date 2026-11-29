@@ -23,5 +23,14 @@ DB.aulas = [
     v: "aulas/hpp/aula.mp4", p: "aulas/hpp/index.html" },
   { i: "tb", n: "Tuberculose", a: 0, tipo: "Slides narrados", dur: 147,
     d: "Busca ativa, teste rápido molecular, esquema básico, efeitos adversos, infecção latente e situações especiais.",
-    v: "aulas/tb/aula.mp4", p: "aulas/tb/index.html" }
+    v: "aulas/tb/aula.mp4", p: "aulas/tb/index.html" },
+  { i: "cad", n: "Cetoacidose diabética", a: 0, tipo: "Slides narrados", dur: 150,
+    d: "Diagnóstico, hidratação, potássio antes da insulina, insulina e glicose, critérios de resolução e estado hiperosmolar.",
+    v: "aulas/cad/aula.mp4", p: "aulas/cad/index.html" },
+  { i: "ic", n: "Insuficiência cardíaca", a: 0, tipo: "Slides narrados", dur: 121,
+    d: "Diagnóstico, classificação pela fração de ejeção, os quatro pilares, perfis da descompensação e tratamento na emergência.",
+    v: "aulas/ic/aula.mp4", p: "aulas/ic/index.html" },
+  { i: "abdome", n: "Abdome agudo inflamatório", a: 1, tipo: "Slides narrados", dur: 130,
+    d: "Apendicite, colecistite, colangite, diverticulite e pancreatite: diagnóstico e conduta.",
+    v: "aulas/abdome/aula.mp4", p: "aulas/abdome/index.html" }
 ];

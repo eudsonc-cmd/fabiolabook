@@ -1,0 +1,22 @@
+{
+ "titulo": "Insuficiência cardíaca",
+ "formato": "slides",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Insuficiência cardíaca", "destaque": "cardíaca", "topicos": ["Diagnóstico e classificação", "Os quatro pilares", "Descompensação: perfis clínicos", "Tratamento na emergência", "O que piora a IC"],
+   "fala": "Insuficiência cardíaca aparece em quase toda prova de clínica. Vamos ao diagnóstico, aos quatro remédios que reduzem mortalidade, aos perfis da descompensação e ao tratamento na emergência."},
+  {"rotulo": "Diagnóstico", "titulo": "Sintomas mais exame mais eco", "destaque": "mais eco", "topicos": ["Dispneia, ortopneia, dispneia paroxística noturna", "Jugular túrgida, B3, edema, estertores", "BNP ou NT-proBNP: normal torna IC improvável", "Ecocardiograma define a fração de ejeção"],
+   "fala": "O diagnóstico junta sintomas, como dispneia, ortopneia e dispneia paroxística noturna, com sinais, como turgência jugular, terceira bulha e edema. O BNP normal torna insuficiência cardíaca improvável. E o ecocardiograma define a fração de ejeção."},
+  {"rotulo": "Classificação", "titulo": "Pela fração de ejeção", "destaque": "fração de ejeção", "topicos": ["Reduzida: 40% ou menos", "Levemente reduzida: 41 a 49%", "Preservada: 50% ou mais", "Classe funcional NYHA de I a IV", "Estágios A a D (AHA)"],
+   "fala": "Pela fração de ejeção: reduzida, com quarenta por cento ou menos; levemente reduzida, entre quarenta e um e quarenta e nove; e preservada, com cinquenta ou mais. A classe funcional NYHA mede os sintomas, de um a quatro."},
+  {"rotulo": "Fração reduzida", "titulo": "Os quatro pilares", "destaque": "quatro pilares", "topicos": ["Betabloqueador: carvedilol, metoprolol ou bisoprolol", "Sacubitril-valsartana (ou IECA ou BRA)", "Espironolactona", "Inibidor de SGLT2: dapagliflozina ou empagliflozina", "Diurético só para congestão"],
+   "fala": "Na fração reduzida, quatro classes reduzem mortalidade: betabloqueador, sacubitril-valsartana ou IECA, espironolactona e inibidor de SGLT2. A recomendação é começar todos cedo e subir até a dose alvo. O diurético alivia a congestão, mas não reduz mortalidade."},
+  {"rotulo": "Descompensação", "titulo": "Quente ou frio, seco ou úmido", "destaque": "seco ou úmido", "topicos": ["Úmido: congestão (estertores, edema, jugular)", "Frio: má perfusão (extremidades frias, oligúria, confusão)", "Quente e úmido: o mais comum", "Frio e úmido: o mais grave"],
+   "fala": "Na descompensação, classifique o paciente em dois eixos. Úmido é congesto: estertores, edema, jugular cheia. Frio é mal perfundido: extremidades frias, oligúria, confusão. O perfil quente e úmido é o mais comum; o frio e úmido, o mais grave."},
+  {"rotulo": "Emergência", "titulo": "Tratar pelo perfil", "destaque": "pelo perfil", "topicos": ["Quente e úmido: furosemida EV e vasodilatador", "Edema agudo de pulmão: ventilação não invasiva", "Frio e úmido: inotrópico (dobutamina) e depois diurético", "Frio e seco: volume com cautela"],
+   "fala": "O tratamento segue o perfil. Quente e úmido: furosemida venosa e vasodilatador, e ventilação não invasiva no edema agudo de pulmão. Frio e úmido: inotrópico, como a dobutamina, e depois diurético. Frio e seco: volume, com cautela."},
+  {"rotulo": "Na alta", "titulo": "Não suspender os pilares", "destaque": "os pilares", "topicos": ["Manter o betabloqueador na descompensação leve", "Reduzir ou suspender só se choque ou bradicardia grave", "Reiniciar os pilares antes da alta", "Retorno precoce em 7 a 14 dias"],
+   "fala": "Um ponto que a prova adora: na descompensação leve, mantenha o betabloqueador. Reduza ou suspenda apenas em choque ou bradicardia importante. E reinicie os pilares antes da alta, com retorno em sete a catorze dias."},
+  {"rotulo": "Evitar", "titulo": "O que piora a IC", "destaque": "piora a IC", "topicos": ["Anti-inflamatórios", "Diltiazem e verapamil na fração reduzida", "Glitazonas", "Excesso de sal e de líquido", "Má adesão aos remédios"],
+   "fala": "Por fim, o que piora a insuficiência cardíaca: anti-inflamatórios, diltiazem e verapamil na fração reduzida, glitazonas, excesso de sal e de líquido, e a má adesão ao tratamento, que é a causa mais comum de descompensação."}
+ ]
+}
