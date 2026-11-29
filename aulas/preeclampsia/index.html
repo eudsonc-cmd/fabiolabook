@@ -107,6 +107,26 @@
     transform: translateY(-.19em);
   }
   .topicos.densa li { padding: 20px 0; font-size: 43px; }
+  .cartao.com-imagem {
+    display: flex;
+    flex-direction: column;
+    padding: 46px 60px;
+  }
+  .com-imagem .rotulo { margin-bottom: 16px; }
+  .com-imagem h1 { font-size: 84px; }
+  .ilustracao {
+    display: block;
+    width: 100%;
+    height: 360px;
+    min-height: 0;
+    margin-top: 28px;
+    border-radius: 28px;
+    object-fit: cover;
+  }
+  .ilustracao.capa { height: 480px; }
+  .com-imagem .topicos { flex-shrink: 0; margin-top: 24px; }
+  .com-imagem .topicos li { padding: 15px 0; font-size: 44px; }
+  .com-imagem .topicos.densa li { padding: 12px 0; font-size: 39px; }
   .rodape { position: absolute; inset: auto 96px 104px; }
   .capitulos { display: flex; gap: 12px; }
   .capitulos span {
@@ -337,8 +357,9 @@ function montarSlides(cenas) {
   slides.splice(0).forEach(cena => cena.remove());
   capitulos.replaceChildren();
   const animar = !movimentoReduzido?.matches;
+  const imagens = [];
 
-  cenas.forEach(({ rotulo, titulo, topicos }, indice) => {
+  cenas.forEach(({ rotulo, titulo, topicos, img }, indice) => {
     const cena = document.createElement('section');
     cena.className = 'cena';
     cena.innerHTML = '<div class="cartao"><p class="rotulo"></p><h1></h1><ul class="topicos" role="list"></ul></div>';
@@ -353,6 +374,16 @@ function montarSlides(cenas) {
       cabecalho.textContent = titulo;
     }
     const lista = cena.querySelector('.topicos');
+    const cartao = cena.firstElementChild;
+    if (img) {
+      const imagem = document.createElement('img');
+      imagem.className = indice === 0 ? 'ilustracao capa' : 'ilustracao';
+      imagem.alt = '';
+      imagem.src = img;
+      cartao.classList.add('com-imagem');
+      lista.before(imagem);
+      imagens.push(imagem);
+    }
     lista.classList.toggle('densa', topicos.length > 5);
     const itens = topicos.map(topico => {
       const item = document.createElement('li');
@@ -372,7 +403,6 @@ function montarSlides(cenas) {
 
     const inicio = limites[indice];
     const duracao = tempos[indice];
-    const cartao = cena.firstElementChild;
     if (animar && indice > 0) {
       linha.fromTo(cartao, { opacity: .7, y: 14 }, {
         opacity: 1, y: 0, duration: .3, ease: 'power2.out', immediateRender: false
@@ -391,6 +421,7 @@ function montarSlides(cenas) {
   });
   // Estende a timeline durante a permanência do último quadro.
   linha.to({}, { duration: 1.5 }, fimNarracao);
+  return imagens;
 }
 
 function configurarReprodutor(cenas) {
@@ -539,9 +570,9 @@ async function carregarRoteiro() {
 window.pronto = (async () => {
   const cenas = await carregarRoteiro();
   if (cenas.length !== tempos.length) throw new Error('O roteiro e os tempos têm quantidades diferentes de slides.');
-  montarSlides(cenas);
+  const imagens = montarSlides(cenas);
   renderizar(0);
-  await document.fonts.ready;
+  await Promise.all([document.fonts.ready, ...imagens.map(imagem => imagem.decode())]);
   if (!video) configurarReprodutor(cenas);
 })();
 window.pronto.catch(() => { aviso.textContent = 'Não foi possível carregar a aula.'; });
