@@ -41,5 +41,14 @@ DB.aulas = [
     v: "aulas/has/aula.mp4", p: "aulas/has/index.html" },
   { i: "itu", n: "Infecção urinária", a: 0, tipo: "Slides narrados", dur: 129,
     d: "Cistite, pielonefrite, gestante, criança, bacteriúria assintomática e ITU de repetição.",
-    v: "aulas/itu/aula.mp4", p: "aulas/itu/index.html" }
+    v: "aulas/itu/aula.mp4", p: "aulas/itu/index.html" },
+  { i: "sibilancia", n: "Bronquiolite e asma na criança", a: 2, tipo: "Slides narrados", dur: 125,
+    d: "Bronquiolite (o que fazer e o que não fazer), crise de asma, manutenção e sibilância de repetição.",
+    v: "aulas/sibilancia/aula.mp4", p: "aulas/sibilancia/index.html" },
+  { i: "dmg", n: "Diabetes na gestação", a: 3, tipo: "Slides narrados", dur: 113,
+    d: "Rastreio universal, valores diagnósticos, metas, insulina, complicações, parto e reclassificação no puerpério.",
+    v: "aulas/dmg/aula.mp4", p: "aulas/dmg/index.html" },
+  { i: "epidemio", n: "Epidemiologia para a prova", a: 4, tipo: "Slides narrados", dur: 134,
+    d: "Testes diagnósticos, valores preditivos, desenhos de estudo, contas de associação, vieses e indicadores.",
+    v: "aulas/epidemio/aula.mp4", p: "aulas/epidemio/index.html" }
 ];

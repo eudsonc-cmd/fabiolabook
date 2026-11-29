@@ -1,0 +1,24 @@
+{
+ "titulo": "Sangramentos da primeira metade da gestação",
+ "formato": "slides",
+ "area": 3,
+ "resumo": "Abortamento e suas formas, gravidez ectópica, metotrexato, mola hidatiforme e imunoglobulina anti-D.",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Sangramentos da primeira metade", "destaque": "primeira metade", "topicos": ["Abortamento", "Gravidez ectópica", "Doença trofoblástica", "Imunoglobulina anti-D"],
+   "fala": "Sangramento no início da gestação tem três grandes causas que a prova cobra: abortamento, gravidez ectópica e doença trofoblástica. Vamos a cada uma."},
+  {"rotulo": "Abortamento", "titulo": "Colo fechado ou aberto", "destaque": "ou aberto", "topicos": ["Ameaça: colo fechado, embrião vivo", "Inevitável: colo aberto", "Incompleto: restos no útero", "Completo: útero vazio, colo fechado", "Retido: embrião sem batimento"],
+   "fala": "No abortamento, o colo uterino separa as formas. Ameaça de aborto tem colo fechado e embrião vivo. Inevitável tem colo aberto. Incompleto, restos no útero. Completo, útero vazio e colo fechado. E retido, embrião sem batimentos, às vezes sem sangramento."},
+  {"rotulo": "Conduta", "titulo": "Esvaziar quando preciso", "destaque": "quando preciso", "topicos": ["Ameaça: expectante", "Até 12 semanas: aspiração manual intrauterina ou misoprostol", "Infectado: antibiótico e esvaziamento", "Aborto legal: estupro, risco materno, anencefalia"],
+   "fala": "A ameaça tem conduta expectante. Até doze semanas, o esvaziamento pode ser por aspiração manual intrauterina ou misoprostol. No abortamento infectado, antibiótico e esvaziamento. E lembre: o aborto é previsto em lei em caso de estupro, risco de vida materna e anencefalia, sem exigência de boletim de ocorrência."},
+  {"rotulo": "Ectópica", "titulo": "Útero vazio com beta positivo", "destaque": "beta positivo", "topicos": ["Atraso, dor e sangramento", "Ultrassom transvaginal sem saco intrauterino", "Beta acima da zona discriminatória", "Fatores de risco: DIP, cirurgia tubária, ectópica prévia"],
+   "fala": "Pense em gravidez ectópica diante de atraso menstrual, dor e sangramento, com beta-hCG positivo e útero vazio no ultrassom transvaginal, principalmente se o beta já estiver acima da zona discriminatória. Os fatores de risco são doença inflamatória pélvica, cirurgia nas trompas e ectópica prévia."},
+  {"rotulo": "Ectópica", "titulo": "Três caminhos", "destaque": "Três caminhos", "topicos": ["Instável ou rota: cirurgia imediata", "Metotrexato: estável, beta até 5.000, massa abaixo de 3,5 cm, sem batimento", "Expectante: beta baixo e caindo", "Rh negativo: imunoglobulina anti-D"],
+   "fala": "Há três caminhos. Instável ou rota: cirurgia imediata. Estável, com beta até cinco mil, massa menor que três vírgula cinco centímetros e sem batimento cardíaco: metotrexato, com beta nos dias quatro e sete. Beta baixo e caindo: conduta expectante."},
+  {"rotulo": "Mola", "titulo": "Doença trofoblástica", "destaque": "trofoblástica", "topicos": ["Útero maior que a idade gestacional", "Beta-hCG muito alto, hiperêmese", "Ultrassom em flocos de neve", "Esvaziamento por aspiração", "Seguimento com beta até negativar, com contracepção"],
+   "fala": "Na mola hidatiforme, o útero está maior do que o esperado, o beta é muito alto e pode haver hiperêmese e pré-eclâmpsia precoce. O ultrassom mostra imagem em flocos de neve. O tratamento é o esvaziamento por aspiração, com seguimento do beta até negativar, usando contracepção."},
+  {"rotulo": "Rh negativo", "titulo": "Não esquecer o anti-D", "destaque": "o anti-D", "topicos": ["Abortamento", "Gravidez ectópica", "Mola", "Procedimentos e sangramentos", "Desde que Coombs indireto negativo"],
+   "fala": "Em toda gestante Rh negativo com Coombs indireto negativo, faça imunoglobulina anti-D depois de abortamento, gravidez ectópica, mola, procedimentos invasivos e sangramentos."},
+  {"rotulo": "Na prova", "titulo": "Pegadinhas", "destaque": "Pegadinhas", "topicos": ["Beta não dobra em 48 h: gestação não evolutiva ou ectópica", "Pré-eclâmpsia antes de 20 semanas: pensar em mola", "Metotrexato: sem álcool, sem anti-inflamatório, sem ácido fólico", "Dor que piora depois do metotrexato: rotura"],
+   "fala": "Algumas pegadinhas: beta que não sobe o esperado em quarenta e oito horas sugere gestação não evolutiva ou ectópica; pré-eclâmpsia antes de vinte semanas, pense em mola; durante o metotrexato, nada de álcool, anti-inflamatório nem ácido fólico; e dor que piora depois do metotrexato pode ser rotura."}
+ ]
+}

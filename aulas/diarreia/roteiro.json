@@ -1,0 +1,24 @@
+{
+ "titulo": "Diarreia aguda e desidratação na criança",
+ "formato": "slides",
+ "area": 2,
+ "resumo": "Avaliação do estado de hidratação, planos A, B e C, zinco, antibiótico só quando indicado e sinais de alerta.",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Diarreia e desidratação", "destaque": "desidratação", "topicos": ["Avaliar a hidratação", "Plano A", "Plano B", "Plano C", "Quando dar antibiótico"],
+   "fala": "Diarreia aguda é das causas mais frequentes de atendimento pediátrico, e a prova cobra os planos de hidratação do Ministério da Saúde. Vamos a eles."},
+  {"rotulo": "Avaliação", "titulo": "Olhar, perguntar e palpar", "destaque": "e palpar", "topicos": ["Estado geral: alerta, irritado ou letárgico", "Olhos fundos, lágrimas, boca", "Sede: bebe normal, com avidez ou não consegue", "Prega cutânea e pulso", "Enchimento capilar"],
+   "fala": "Avalie o estado geral, se a criança está alerta, irritada ou letárgica; os olhos, as lágrimas e a boca; a sede, se bebe normalmente, com avidez ou não consegue beber; a prega cutânea, o pulso e o enchimento capilar."},
+  {"rotulo": "Classificação", "titulo": "Três cenários", "destaque": "Três cenários", "topicos": ["Sem desidratação: plano A", "Desidratação: irritada, sedenta, olhos fundos, prega lenta: plano B", "Desidratação grave: letárgica, não bebe, prega muito lenta, pulso fraco: plano C"],
+   "fala": "Sem sinais de desidratação, plano A. Com dois ou mais sinais, como irritabilidade, sede intensa, olhos fundos e prega que volta lentamente, plano B. Com sinais de gravidade, como letargia, incapacidade de beber, prega muito lenta e pulso fraco, plano C."},
+  {"rotulo": "Plano A", "titulo": "Em casa", "destaque": "Em casa", "topicos": ["Mais líquidos que o habitual", "Soro de reidratação oral depois de cada evacuação", "Manter a alimentação e o aleitamento", "Zinco por 10 a 14 dias", "Sinais de alerta para voltar"],
+   "fala": "No plano A, a criança vai para casa: mais líquidos que o habitual, soro de reidratação oral depois de cada evacuação, alimentação e aleitamento mantidos, zinco por dez a catorze dias, e orientação sobre os sinais de alerta para voltar."},
+  {"rotulo": "Plano B", "titulo": "Na unidade", "destaque": "Na unidade", "topicos": ["Soro oral 50 a 100 mL/kg em 4 a 6 horas", "Pequenos volumes, frequentes", "Reavaliar de hora em hora", "Hidratada: plano A", "Piorou ou não aceita: plano C ou sonda"],
+   "fala": "No plano B, a reidratação é oral, na unidade: cinquenta a cem mililitros por quilo em quatro a seis horas, em pequenos volumes frequentes, com reavaliação de hora em hora. Hidratada, passa para o plano A. Se piorar ou não aceitar, sonda nasogástrica ou plano C."},
+  {"rotulo": "Plano C", "titulo": "Na veia", "destaque": "Na veia", "topicos": ["Expansão com soro fisiológico ou Ringer", "Menores de 5 anos: 20 mL/kg em 30 min, repetir até melhorar", "Depois: manutenção e reposição", "Soro oral assim que puder beber"],
+   "fala": "No plano C, hidratação venosa: expansão com soro fisiológico ou Ringer, vinte mililitros por quilo em trinta minutos nos menores de cinco anos, repetida até a melhora. Depois, manutenção e reposição, e soro oral assim que a criança conseguir beber."},
+  {"rotulo": "Antibiótico", "titulo": "Quase nunca", "destaque": "nunca", "topicos": ["Disenteria com comprometimento do estado geral", "Suspeita de cólera grave", "Imunossuprimidos", "Antidiarreicos: contraindicados em criança"],
+   "fala": "Antibiótico raramente é necessário: disenteria com comprometimento do estado geral, suspeita de cólera grave e imunossuprimidos. Antidiarreicos, como loperamida, são contraindicados em crianças."},
+  {"rotulo": "Na prova", "titulo": "Sinais de alerta", "destaque": "alerta", "topicos": ["Sangue nas fezes com oligúria e palidez: síndrome hemolítico-urêmica", "Vômitos biliosos: causa cirúrgica", "Diarreia por mais de 14 dias: persistente", "Desnutrição grave: reidratação cautelosa"],
+   "fala": "Fique atenta aos sinais de alerta: diarreia com sangue seguida de palidez e pouca urina sugere síndrome hemolítico-urêmica; vômitos biliosos, causa cirúrgica; diarreia por mais de catorze dias é persistente; e na desnutrição grave a reidratação deve ser mais cautelosa."}
+ ]
+}

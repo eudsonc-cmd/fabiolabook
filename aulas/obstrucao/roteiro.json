@@ -1,0 +1,24 @@
+{
+ "titulo": "Obstrução intestinal e hérnias",
+ "formato": "slides",
+ "area": 1,
+ "resumo": "Quadro clínico, delgado x cólon, sinais de sofrimento, bridas, volvo, hérnias inguinal e femoral e encarceramento.",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Obstrução intestinal e hérnias", "destaque": "e hérnias", "topicos": ["Quadro clínico", "Delgado ou cólon", "Sinais de sofrimento", "Bridas e volvo", "Hérnias"],
+   "fala": "Abdome agudo obstrutivo e hérnias aparecem em quase toda prova de cirurgia. Vamos reconhecer a obstrução, diferenciar delgado de cólon, identificar sofrimento de alça e decidir quando operar."},
+  {"rotulo": "Quadro", "titulo": "Os quatro sinais", "destaque": "quatro sinais", "topicos": ["Dor em cólica", "Vômitos (precoces no delgado alto)", "Distensão abdominal", "Parada de eliminação de gases e fezes", "Ruídos aumentados e metálicos no início"],
+   "fala": "A obstrução intestinal tem quatro sinais: dor em cólica, vômitos, distensão e parada de eliminação de gases e fezes. Os vômitos são precoces nas obstruções altas e tardios, até fecaloides, nas baixas. No início, os ruídos são aumentados e metálicos."},
+  {"rotulo": "Imagem", "titulo": "Delgado ou cólon", "destaque": "ou cólon", "topicos": ["Delgado: alças centrais, pregas que cruzam toda a alça", "Cólon: alças periféricas, haustrações", "Níveis hidroaéreos em degrau", "Tomografia: ponto de transição e sofrimento"],
+   "fala": "Na radiografia, o delgado é central, com pregas que atravessam toda a alça, como pilha de moedas. O cólon é periférico, com haustrações. Os níveis hidroaéreos aparecem em degrau. A tomografia mostra o ponto de transição e sinais de sofrimento."},
+  {"rotulo": "Gravidade", "titulo": "Sinais de sofrimento", "destaque": "sofrimento", "topicos": ["Dor contínua, não mais em cólica", "Febre, taquicardia", "Peritonite", "Leucocitose e lactato alto", "Qualquer um: cirurgia"],
+   "fala": "A pergunta mais importante é se há sofrimento de alça. Dor que deixa de ser em cólica e fica contínua, febre, taquicardia, peritonite, leucocitose e lactato alto indicam estrangulamento. Qualquer um desses sinais leva à cirurgia."},
+  {"rotulo": "Bridas", "titulo": "Quem já operou", "destaque": "já operou", "topicos": ["Causa mais comum de obstrução do delgado", "Sem sofrimento: jejum, sonda nasogástrica, hidratação", "Contraste hidrossolúvel ajuda a prever resolução", "Falha em 48 a 72 h: cirurgia"],
+   "fala": "Em quem já fez cirurgia abdominal, bridas são a causa mais comum de obstrução do delgado. Sem sofrimento, tente o tratamento conservador: jejum, sonda nasogástrica aberta e hidratação. O contraste hidrossolúvel ajuda a prever quem vai resolver. Sem melhora em quarenta e oito a setenta e duas horas, opere."},
+  {"rotulo": "Cólon", "titulo": "Tumor e volvo", "destaque": "volvo", "topicos": ["Idoso sem cirurgia prévia: câncer colorretal", "Volvo de sigmoide: grão de café", "Sem isquemia: destorção endoscópica", "Depois: sigmoidectomia eletiva", "Válvula ileocecal competente: risco de perfuração do ceco"],
+   "fala": "No cólon, a causa mais comum no idoso é o câncer colorretal. O volvo de sigmoide aparece na radiografia como um grão de café; sem isquemia, faz-se a destorção endoscópica e depois a sigmoidectomia eletiva. Com válvula ileocecal competente, o ceco pode distender demais e perfurar."},
+  {"rotulo": "Hérnias", "titulo": "Inguinal e femoral", "destaque": "femoral", "topicos": ["Indireta: lateral aos vasos epigástricos, anel profundo", "Direta: medial, triângulo de Hesselbach", "Femoral: abaixo do ligamento inguinal, mulher idosa", "Femoral: sempre operar", "Inguinal sintomática: cirurgia eletiva"],
+   "fala": "A hérnia inguinal indireta passa lateral aos vasos epigástricos inferiores, pelo anel profundo; a direta, medial, pelo triângulo de Hesselbach. A femoral fica abaixo do ligamento inguinal, é mais comum em mulheres idosas e tem alto risco de estrangular: sempre operar."},
+  {"rotulo": "Encarceramento", "titulo": "Reduzir ou operar", "destaque": "ou operar", "topicos": ["Encarcerada recente, sem sofrimento: tentar redução", "Sinais de estrangulamento: não reduzir, cirurgia", "Hérnia de Richter: só parte da parede da alça", "Umbilical na criança: costuma fechar até 4 a 5 anos"],
+   "fala": "Hérnia encarcerada recente, sem sinais de sofrimento, pode ter tentativa de redução com analgesia. Com sinais de estrangulamento, não reduza: vá para a cirurgia. Lembre da hérnia de Richter, que prende só parte da parede da alça. E a hérnia umbilical da criança costuma fechar sozinha até os quatro ou cinco anos."}
+ ]
+}

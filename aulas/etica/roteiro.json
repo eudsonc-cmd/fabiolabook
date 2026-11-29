@@ -1,0 +1,24 @@
+{
+ "titulo": "Ética médica e saúde do trabalhador",
+ "formato": "slides",
+ "area": 4,
+ "resumo": "Sigilo, autonomia, declaração de óbito, atestados, acidente de trabalho, CAT e notificações relacionadas ao trabalho.",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Ética e saúde do trabalhador", "destaque": "saúde do trabalhador", "topicos": ["Sigilo", "Autonomia e recusa", "Declaração de óbito", "Acidente de trabalho e CAT", "Doenças relacionadas ao trabalho"],
+   "fala": "Ética médica e saúde do trabalhador caem com frequência em preventiva e costumam ser pontos fáceis para quem conhece as regras. Vamos a elas."},
+  {"rotulo": "Sigilo", "titulo": "Quando pode quebrar", "destaque": "pode quebrar", "topicos": ["Justa causa", "Dever legal (por exemplo, notificação compulsória)", "Consentimento por escrito do paciente", "Persiste depois da morte", "Vale para o adolescente capaz"],
+   "fala": "O sigilo médico só pode ser quebrado por justa causa, dever legal, como a notificação compulsória, ou consentimento por escrito do paciente. Ele persiste mesmo depois da morte e vale também para o adolescente com capacidade de discernimento."},
+  {"rotulo": "Autonomia", "titulo": "O paciente decide", "destaque": "decide", "topicos": ["Adulto capaz e informado pode recusar tratamento", "Registrar no prontuário", "Risco iminente de morte em menor: o médico deve agir", "Direito à informação sobre o diagnóstico"],
+   "fala": "Adulto capaz e informado pode recusar um tratamento, e a recusa deve ser registrada. Em menor de idade com risco iminente de morte, o médico deve agir. O paciente também tem direito à informação sobre seu diagnóstico, mesmo que a família peça o contrário."},
+  {"rotulo": "Declaração de óbito", "titulo": "Quem preenche", "destaque": "preenche", "topicos": ["Morte natural com assistência: o médico que assistia", "Morte natural sem assistência: SVO ou médico da localidade", "Morte violenta ou suspeita: IML", "Causa básica na última linha da parte I"],
+   "fala": "Na morte natural com assistência, preenche o médico que assistia. Sem assistência, o serviço de verificação de óbito ou, onde não houver, um médico da localidade. Morte violenta ou suspeita vai para o IML. E a causa básica fica na última linha preenchida da parte um."},
+  {"rotulo": "Atestado", "titulo": "Regras do atestado", "destaque": "do atestado", "topicos": ["Atestar só o que foi verificado", "CID apenas com autorização do paciente", "Atestado falso é infração ética e crime", "Afastamento acima de 15 dias: perícia do INSS"],
+   "fala": "O atestado deve conter apenas o que foi verificado. O CID só entra com autorização do paciente. Atestado falso é infração ética e crime. E afastamentos acima de quinze dias, no trabalhador com carteira assinada, passam pela perícia do INSS."},
+  {"rotulo": "Acidente de trabalho", "titulo": "A CAT", "destaque": "A CAT", "topicos": ["Inclui acidente de trajeto e doença ocupacional", "Empresa emite até o 1º dia útil seguinte", "Na omissão: trabalhador, sindicato, médico ou autoridade", "Também notificar no SINAN quando for agravo de notificação"],
+   "fala": "Acidente de trabalho inclui o acidente de trajeto e a doença ocupacional. A empresa emite a Comunicação de Acidente de Trabalho até o primeiro dia útil seguinte; se não emitir, o próprio trabalhador, o sindicato, o médico ou uma autoridade pública podem fazê-lo. Quando for agravo de notificação, registre também no SINAN."},
+  {"rotulo": "Agravos", "titulo": "Os que mais caem", "destaque": "mais caem", "topicos": ["PAIR: entalhe em 4.000 Hz", "LER/DORT", "Silicose: risco de tuberculose", "Intoxicação por agrotóxico", "Acidente com material biológico"],
+   "fala": "Os agravos relacionados ao trabalho que mais caem: perda auditiva induzida por ruído, com entalhe em quatro mil hertz; lesões por esforço repetitivo; silicose, que aumenta o risco de tuberculose; intoxicação por agrotóxicos; e acidente com material biológico."},
+  {"rotulo": "Material biológico", "titulo": "Acidente perfurocortante", "destaque": "perfurocortante", "topicos": ["Lavar com água e sabão, sem espremer", "Avaliar a fonte e testar o profissional", "PEP o quanto antes, até 72 h", "Hepatite B: conferir anti-HBs", "Notificar e emitir CAT"],
+   "fala": "No acidente com material biológico, lave com água e sabão sem espremer, avalie a fonte, teste o profissional, inicie a profilaxia do HIV o quanto antes, até setenta e duas horas, confira a imunidade para hepatite B, notifique e emita a CAT."}
+ ]
+}
