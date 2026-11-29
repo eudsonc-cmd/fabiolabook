@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FabíolaBook — Identidade visual</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f3e4ea;
+    color: #2c2427;
+    font: 1rem/1.5 system-ui, sans-serif;
+  }
+  main { width: min(100% - 2rem, 66rem); margin: clamp(2rem, 7vw, 5rem) auto; }
+  h1, h2, p, figure { margin: 0; }
+  h1, h2 { font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif; }
+  h1 { margin-bottom: 1.5rem; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; }
+  .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; }
+  section {
+    --line: #ebd8df;
+    --muted: #62535a;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: #fff5f7;
+    border-radius: 18px;
+  }
+  .dark { --line: #44353e; --muted: #c8b8c0; background: #20191e; color: #f6edf0; }
+  .dark .mark { filter: brightness(0) saturate(100%) invert(83%) sepia(25%) saturate(600%) hue-rotate(298deg); }
+  .wordmark {
+    display: grid;
+    align-items: center;
+    min-height: 9rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .wordmark img { display: block; width: min(100%, 24rem); height: auto; }
+  .samples { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+  figure { display: grid; justify-items: center; gap: .5rem; min-width: 2.5rem; }
+  figure img { display: block; }
+  figcaption { color: var(--muted); font-size: .75rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Identidade visual</h1>
+  <div class="panels">
+    <section aria-labelledby="claro">
+      <h2 id="claro">Fundo claro</h2>
+      <p class="wordmark"><img class="mark" src="logo.svg" width="454" height="100" alt="FabíolaBook"></p>
+      <div class="samples" role="group" aria-label="Símbolo em quatro tamanhos">
+        <figure><img class="mark" src="logo-simbolo.svg" width="16" height="16" alt=""><figcaption>16 px</figcaption></figure>
+        <figure><img class="mark" src="logo-simbolo.svg" width="32" height="32" alt=""><figcaption>32 px</figcaption></figure>
+        <figure><img class="mark" src="logo-simbolo.svg" width="64" height="64" alt=""><figcaption>64 px</figcaption></figure>
+        <figure><img class="mark" src="logo-simbolo.svg" width="192" height="192" alt=""><figcaption>192 px</figcaption></figure>
+      </div>
+    </section>
+    <section class="dark" aria-labelledby="escuro">
+      <h2 id="escuro">Fundo escuro</h2>
+      <p class="wordmark"><img class="mark" src="logo.svg" width="454" height="100" alt="FabíolaBook"></p>
+      <div class="samples" role="group" aria-label="Símbolo em quatro tamanhos">
+        <figure><img class="mark" src="logo-simbolo.svg" width="16" height="16" alt=""><figcaption>16 px</figcaption></figure>
+        <figure><img class="mark" src="logo-simbolo.svg" width="32" height="32" alt=""><figcaption>32 px</figcaption></figure>
+        <figure><img class="mark" src="logo-simbolo.svg" width="64" height="64" alt=""><figcaption>64 px</figcaption></figure>
+        <figure><img class="mark" src="logo-simbolo.svg" width="192" height="192" alt=""><figcaption>192 px</figcaption></figure>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
