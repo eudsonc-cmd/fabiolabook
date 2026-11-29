@@ -345,7 +345,9 @@
   function aulas() {
     return { title: "Aulas", back: 1, html: `
       <p class="note" style="margin-top:0">Aulas curtas, narradas, nos temas que mais caem no Enare e no PSU. Novas aulas entram aos poucos.</p>
-      ${list(DB.aulas.map(x => ({ href: "#/aula/" + x.i, n: x.n, sub: x.tipo + " · " + mmss(x.dur) })))}` };
+      <div class="chips" style="flex-wrap:wrap">${DB.areas.map((ar, k) => { const n = DB.aulas.filter(x => x.a === k).length; return n ? `<button class="chip" data-ar="${k}">${ar} · ${n}</button>` : ""; }).join("")}</div>
+      ${DB.areas.map((ar, k) => { const it = DB.aulas.filter(x => x.a === k); return it.length ? `<div id="ar${k}">${sec(ar, `<span>${it.length}</span>`)}${list(it.map(x => ({ href: "#/aula/" + x.i, n: x.n, sub: x.tipo + " · " + mmss(x.dur) })))}</div>` : ""; }).join("")}`,
+      after() { $$("[data-ar]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("ar" + b.dataset.ar); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); })); } };
   }
   function aula(id) {
     const x = byId(DB.aulas, id); if (!x) return aulas();
