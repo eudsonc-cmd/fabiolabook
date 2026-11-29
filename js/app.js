@@ -25,6 +25,8 @@
     note: '<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8.5 12h7M8.5 16h7"/>',
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+    stop: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'
   };
@@ -42,6 +44,7 @@
     ...DB.conds.map(c => ({ key: "c:" + c.i, href: "#/conduta/" + c.i, n: c.n, sub: c.a, tag: "Conduta", hay: norm(c.n + " " + c.a + " " + c.s) })),
     ...CALCS.map(c => ({ key: "k:" + c.id, href: "#/c/" + c.id, n: c.n, sub: c.cat, tag: "Cálculo", hay: norm(c.n + " " + c.cat + " " + c.d) })),
     ...DB.aulas.map(x => ({ key: "v:" + x.i, href: "#/aula/" + x.i, n: x.n, sub: x.tipo, tag: "Aula", hay: norm(x.n + " " + x.d + " aula video") })),
+    ...AUSC.list.map(x => ({ key: "s:" + x.i, href: "#/som/" + x.i, n: x.n, sub: "Ausculta · " + x.g, tag: "Som", hay: norm(x.n + " " + x.g + " ausculta som sopro") })),
     ...DB.atlas.map(x => ({ key: "r:" + x.i, href: "#/rx/" + x.i, n: x.n, sub: x.m + " · " + x.s, tag: "Imagem", hay: norm(x.n + " " + x.m + " " + x.s + " raio x radiografia tomografia ressonancia imagem") })),
     ...ECG.list.map(e => ({ key: "e:" + e.i, href: "#/ecg/" + e.i, n: e.n, sub: "Atlas de ECG", tag: "ECG", hay: norm(e.n + " ecg eletrocardiograma") }))
   ];
@@ -219,7 +222,7 @@
         <button class="btn ghost" data-go="prov" data-n="30">Simulado só com questões de provas · 30</button>` : `<p class="note" style="margin-top:0">Cole aqui questões das provas do Enare, do PSU ou de outras bancas. Elas entram nos simulados mostrando a banca e o ano.</p>`}
       <a class="btn ghost" href="#/importar">${uq.length ? "Importar mais ou gerenciar" : "Importar questões de provas"}</a>
       ${sec("Desempenho")}<section class="card">${bars}</section>
-      ${sec("Imagens")}${list([{ href: "#/atlas", n: "Atlas de imagens", sub: DB.atlas.length + " casos de radiologia e " + ECG.list.length + " traçados de ECG" }])}
+      ${sec("Imagens e sons")}${list([{ href: "#/atlas", n: "Atlas de imagens", sub: DB.atlas.length + " casos de radiologia e " + ECG.list.length + " traçados de ECG" }, { href: "#/ausculta", n: "Atlas de ausculta", sub: AUSC.list.length + " sons de coração, pulmão, vasos e abdome" }])}
       ${ids.length ? `<button class="btn ghost" id="rst">Zerar meu desempenho</button>` : ""}`,
       after() {
         $$("[data-go]").forEach(b => b.addEventListener("click", e => {
@@ -466,6 +469,37 @@
       ${noteBox("r:" + x.i)}`,
       after() { $("#tg").addEventListener("click", e => { const on = $("#fig").classList.toggle("on"); e.currentTarget.textContent = on ? "Esconder marcações" : "Mostrar marcações"; }); } };
   }
+  // ───────── Atlas de ausculta (sons sintetizados no aparelho)
+  function ausculta() {
+    const grupos = ["Coração", "Pulmão", "Circulação", "Abdome"];
+    return { title: "Atlas de ausculta", back: 1, html: `
+      <p class="note" style="margin-top:0">Sons gerados por código para treinar o reconhecimento do padrão: momento no ciclo, timbre e forma. Não são gravações de pacientes. Use fone de ouvido.</p>
+      ${grupos.map(g => sec(g, `<span>${AUSC.list.filter(x => x.g === g).length}</span>`) + list(AUSC.list.filter(x => x.g === g).map(x => ({ href: "#/som/" + x.i, n: x.n, sub: x.foco })))).join("")}` };
+  }
+  function som(id) {
+    const x = AUSC.list.find(s => s.i === id); if (!x) return ausculta();
+    return { title: x.n, back: 1, fav: "s:" + x.i, html: `
+      <header class="dh"><span class="tag">Ausculta · ${x.g}</span><h1>${x.n}</h1><p>${x.foco}</p></header>
+      <section class="card som"><div class="fonow">${AUSC.svg(x.i)}<i id="cur"></i></div>
+        <button class="btn" id="play">${ic("play")} Ouvir</button>
+        <p class="note">O traçado mostra 4 segundos; o som toca em repetição. Use fone de ouvido e volume moderado.</p></section>
+      ${card("Como soa", `<p>${x.o}</p>`)}
+      ${card("Para a prova", ul(x.p))}
+      ${noteBox("s:" + x.i)}`,
+      after() {
+        let raf = 0, t0 = 0, on = false;
+        const b = $("#play"), cur = $("#cur");
+        const anda = () => { const t = (AUSC.tempo() - t0) % 4; cur.style.left = (t / 4 * 100) + "%"; raf = requestAnimationFrame(anda); };
+        const stop = () => { on = false; AUSC.parar(); cancelAnimationFrame(raf); cur.style.opacity = 0; b.innerHTML = ic("play") + " Ouvir"; };
+        b.addEventListener("click", () => {
+          if (on) return stop();
+          try { t0 = AUSC.tocar(x.i); } catch (e) { toast("Este aparelho não conseguiu tocar o som"); return; }
+          on = true; cur.style.opacity = 1; b.innerHTML = ic("stop") + " Parar";
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) anda(); else cur.style.opacity = 0;
+        });
+        window.addEventListener("hashchange", stop, { once: true });
+      } };
+  }
   function ecg(id) {
     const e = byId(ECG.list, id); if (!e) return atlas();
     return { title: e.n, back: 1, fav: "e:" + e.i, html: `
@@ -523,8 +557,8 @@
   }
 
   // ───────── Navegação
-  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, importar, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
-  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", importar: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
+  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, importar, ausculta, som, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
+  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", importar: "estudo", ausculta: "estudo", som: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
   const TABS = [["", "home", "Início"], ["bulario", "pill", "Bulário"], ["condutas", "clip", "Condutas"], ["calc", "calc", "Cálculos"], ["estudo", "cap", "Estudo"]];
   let lastHash = null;
   function go() {

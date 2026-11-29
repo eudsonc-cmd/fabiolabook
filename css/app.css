@@ -470,3 +470,8 @@ textarea.in { display: block; min-height: 106px; resize: vertical; }
 
 .fcard .fimg { display: block; width: calc(100% + 44px); margin: -28px -22px 4px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 22px 22px 0 0; background: #fbf5ec; }
 .fcard { overflow: hidden; justify-content: flex-start; }
+
+.som .fonow { position: relative; margin: 0 0 14px; border-radius: 14px; overflow: hidden; background: var(--ecg-bg, #fbf3f3); }
+.fono { display: block; width: 100%; height: 110px; }
+.fono polygon { fill: var(--ecg-ln, #6b3a4a); opacity: .85; }
+.som #cur { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--accent, #b0577a); opacity: 0; transition: opacity .2s; }
