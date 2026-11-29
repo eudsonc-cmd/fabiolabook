@@ -1,0 +1,22 @@
+{
+ "titulo": "Infecção urinária",
+ "formato": "slides",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Infecção urinária", "destaque": "urinária", "topicos": ["Cistite", "Pielonefrite", "Gestante", "Criança", "Bacteriúria assintomática"],
+   "fala": "Infecção urinária aparece em clínica, em pediatria e em obstetrícia. Vamos à cistite, à pielonefrite, às particularidades da gestante e da criança, e à bacteriúria assintomática."},
+  {"rotulo": "Cistite", "titulo": "Na mulher não gestante", "destaque": "não gestante", "topicos": ["Disúria, polaciúria, urgência, sem febre", "Diagnóstico clínico; urocultura nem sempre", "Nitrofurantoína 100 mg a cada 12 h por 5 dias", "Ou fosfomicina 3 g dose única", "Evitar quinolona como primeira escolha"],
+   "fala": "A cistite na mulher não gestante é diagnóstico clínico: disúria, polaciúria e urgência, sem febre. O tratamento é curto: nitrofurantoína por cinco dias, ou fosfomicina em dose única. Quinolona fica guardada para infecções mais graves."},
+  {"rotulo": "Pielonefrite", "titulo": "Febre e dor lombar", "destaque": "dor lombar", "topicos": ["Febre, calafrios, dor lombar, Giordano positivo", "Urocultura sempre", "Ambulatorial: ciprofloxacino por 7 dias", "Grave ou vomitando: ceftriaxona EV e internar", "Sem melhora em 48 a 72 h: imagem"],
+   "fala": "Na pielonefrite há febre, calafrios e dor lombar, com punho-percussão positiva. Colha urocultura sempre. Casos leves tratam-se em casa com ciprofloxacino por sete dias. Graves, com vômitos ou sinais de sepse, internam com ceftriaxona. Sem melhora em quarenta e oito a setenta e duas horas, faça exame de imagem para procurar obstrução ou abscesso."},
+  {"rotulo": "Gestação", "titulo": "Sempre tratar", "destaque": "tratar", "topicos": ["Urocultura no pré-natal", "Bacteriúria assintomática: tratar", "Cefalexina, amoxicilina ou nitrofurantoína (evitar perto do termo)", "Evitar quinolonas", "Urocultura de controle"],
+   "fala": "Na gestante, a bacteriúria assintomática deve ser tratada, porque aumenta o risco de pielonefrite e parto prematuro. Use cefalexina, amoxicilina ou nitrofurantoína, esta última evitada perto do termo, e não use quinolonas. Repita a urocultura depois."},
+  {"rotulo": "Criança", "titulo": "Coleta e imagem", "destaque": "e imagem", "topicos": ["Febre sem foco: pensar em ITU", "Coletar por sondagem ou punção suprapúbica", "Saco coletor só serve se negativo", "Tratar com cefalosporina; EV se menor de 2 meses ou toxemiado", "Ultrassom depois da primeira ITU febril"],
+   "fala": "Na criança, pense em infecção urinária na febre sem foco. Colete por sondagem ou punção suprapúbica; o saco coletor só tem valor se der negativo. Trate com cefalosporina, por via venosa nos menores de dois meses ou toxemiados. Depois da primeira infecção febril, faça ultrassom de rins e vias urinárias."},
+  {"rotulo": "Bacteriúria", "titulo": "Quando não tratar", "destaque": "não tratar", "topicos": ["Idosos assintomáticos", "Diabéticos assintomáticos", "Sonda vesical sem sintomas", "Tratar só: gestante e antes de procedimento urológico"],
+   "fala": "Bacteriúria assintomática não se trata em idosos, diabéticos ou pacientes com sonda sem sintomas. Trate apenas na gestante e antes de procedimentos urológicos com sangramento de mucosa. Tratar sem indicação só aumenta resistência."},
+  {"rotulo": "Recorrência", "titulo": "ITU de repetição", "destaque": "de repetição", "topicos": ["2 em 6 meses ou 3 em 1 ano", "Hidratação e micção pós-coito", "Estrogênio vaginal na pós-menopausa", "Profilaxia antibiótica contínua ou pós-coito em casos selecionados"],
+   "fala": "Infecção de repetição é duas em seis meses ou três em um ano. Oriente hidratação e micção depois da relação, use estrogênio vaginal na pós-menopausa, e reserve a profilaxia antibiótica para casos selecionados."},
+  {"rotulo": "Na prova", "titulo": "O que mais cai", "destaque": "mais cai", "topicos": ["Agente mais comum: E. coli", "Nitrito positivo: enterobactéria", "Homem com ITU: considerar prostatite, tratar mais tempo", "Sonda com febre: trocar a sonda e colher cultura"],
+   "fala": "Para fechar: o agente mais comum é a Escherichia coli; nitrito positivo sugere enterobactéria; no homem, considere prostatite e trate por mais tempo; e no paciente com sonda e febre, troque a sonda antes de colher a cultura."}
+ ]
+}

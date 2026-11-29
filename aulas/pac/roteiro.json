@@ -1,0 +1,22 @@
+{
+ "titulo": "Pneumonia adquirida na comunidade",
+ "formato": "slides",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Pneumonia adquirida na comunidade", "destaque": "na comunidade", "topicos": ["Diagnóstico", "Onde tratar: CURB-65", "Antibiótico ambulatorial", "Antibiótico no internado", "Falha de tratamento"],
+   "fala": "Pneumonia adquirida na comunidade é das infecções mais cobradas. Vamos ao diagnóstico, a onde tratar pelo CURB-65, à escolha do antibiótico e ao que fazer quando o paciente não melhora."},
+  {"rotulo": "Diagnóstico", "titulo": "Clínica mais imagem", "destaque": "mais imagem", "topicos": ["Tosse, febre, dispneia, dor pleurítica", "Taquipneia, estertores, sopro tubário", "Radiografia com infiltrado novo confirma", "Sinais vitais normais tornam pneumonia improvável"],
+   "fala": "O diagnóstico junta sintomas respiratórios, como tosse, febre, dispneia e dor pleurítica, a um exame com taquipneia, estertores ou sopro tubário, e uma radiografia com infiltrado novo. Sinais vitais todos normais tornam pneumonia bem menos provável."},
+  {"rotulo": "Gravidade", "titulo": "CURB-65", "destaque": "", "topicos": ["Confusão mental", "Ureia acima de 50 mg/dL", "Frequência respiratória de 30 ou mais", "PAS abaixo de 90 ou PAD de 60 ou menos", "Idade de 65 anos ou mais"],
+   "fala": "O CURB-65 dá um ponto para cada item: confusão, ureia acima de cinquenta, frequência respiratória de trinta ou mais, pressão baixa e idade de sessenta e cinco ou mais. Zero ou um: tratamento em casa. Dois: considerar internação. Três ou mais: internar e avaliar terapia intensiva. Na atenção primária, sem ureia, usa-se o CRB-65."},
+  {"rotulo": "Ambulatorial", "titulo": "Tratamento em casa", "destaque": "em casa", "topicos": ["Sem comorbidades: amoxicilina ou macrolídeo", "Com comorbidades ou antibiótico recente: amoxicilina-clavulanato com macrolídeo", "Ou quinolona respiratória isolada", "Duração: 5 dias, se estável"],
+   "fala": "Em casa, sem comorbidades, amoxicilina ou um macrolídeo. Com comorbidades ou antibiótico nos últimos três meses, amoxicilina com clavulanato associada a macrolídeo, ou uma quinolona respiratória sozinha. Cinco dias bastam se o paciente estiver estável."},
+  {"rotulo": "Internado", "titulo": "Na enfermaria e na UTI", "destaque": "e na UTI", "topicos": ["Enfermaria: ceftriaxona com azitromicina", "Ou quinolona respiratória", "UTI: betalactâmico com macrolídeo ou quinolona", "Risco de Pseudomonas ou MRSA: ampliar cobertura"],
+   "fala": "Na enfermaria, ceftriaxona com azitromicina, ou quinolona respiratória. Na UTI, betalactâmico com macrolídeo ou quinolona. Só amplie para Pseudomonas ou estafilococo resistente se houver fator de risco, como uso recente de antibiótico venoso ou colonização prévia."},
+  {"rotulo": "Agentes", "titulo": "Pistas do agente", "destaque": "do agente", "topicos": ["Pneumococo: o mais comum", "Etilista, lobo superior, geleia de groselha: Klebsiella", "Depois de gripe: Staphylococcus aureus", "Diarreia, hiponatremia, confusão: Legionella", "Jovem, quadro arrastado: Mycoplasma"],
+   "fala": "O pneumococo é o agente mais comum. Mas a prova gosta das pistas: etilista com lobo superior e escarro em geleia de groselha sugere Klebsiella; pneumonia grave depois de gripe, estafilococo; diarreia, hiponatremia e confusão, Legionella; jovem com quadro arrastado, Mycoplasma."},
+  {"rotulo": "Falha", "titulo": "Sem melhora em 72 h", "destaque": "72 h", "topicos": ["Rever diagnóstico: embolia, tumor, tuberculose", "Complicação: derrame complicado ou empiema", "Agente resistente ou não coberto", "Ultrassom ou tomografia, culturas"],
+   "fala": "Se não houver melhora em setenta e duas horas, revise o diagnóstico, pensando em embolia, tumor e tuberculose; procure complicações, como derrame complicado e empiema; e considere agente resistente ou não coberto. Peça imagem e culturas."},
+  {"rotulo": "Prevenção", "titulo": "Vacinas", "destaque": "Vacinas", "topicos": ["Influenza anual", "Pneumocócica para idosos e grupos de risco", "Parar de fumar", "Covid-19 conforme calendário vigente"],
+   "fala": "Para prevenir: vacina de influenza todo ano, vacina pneumocócica para idosos e grupos de risco, vacinação contra covid conforme o calendário vigente, e parar de fumar."}
+ ]
+}
