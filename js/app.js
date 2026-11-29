@@ -81,6 +81,7 @@
         ${sec("Favoritos", fv.length ? `<span>${fv.length}</span>` : "")}
         ${list(fv, "Toque na estrela de um fármaco, conduta ou cálculo para deixá-lo aqui.")}
         ${sec("Estudo")}
+        <a class="card" href="#/semestre"><h3>${DB.semestre.nome}</h3><p>${DB.semestre.temas.length ? DB.semestre.temas.length + (DB.semestre.temas.length === 1 ? " tema" : " temas") + " do semestre, com aulas, resumos e questões." : "Envie ao Claude o material do semestre e ele monta aulas, resumos e questões por tema."}</p></a>
         <a class="card" href="#/estudo"><h3>Banco de questões</h3><p>${done ? `${done} de ${DB.questions.length} questões respondidas.` : `${DB.questions.length} questões comentadas nas cinco grandes áreas.`}</p>
         <div class="prog"><i style="width:${done / DB.questions.length * 100}%"></i></div></a>
         <p class="note">Material de apoio ao estudo e à consulta rápida. Não substitui o julgamento clínico, a bula oficial nem os protocolos da instituição. Confira sempre a dose antes de prescrever.</p>
@@ -203,9 +204,11 @@
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // Questões importadas pela usuária ficam só neste aparelho (localStorage "uq"), com chave "u" + id no desempenho.
   const UQ = () => LS.g("uq", []);
-  const getQ = k => typeof k === "string" && k[0] === "u" ? UQ().find(x => "u" + x.id === k) : DB.questions[k];
+  // Questões do semestre: chave "s" + posição, para não se misturarem com as importadas.
+  const SQ = (DB.semestre.temas || []).flatMap(t => (t.q || []).map(q => ({ ...q, a: t.a ?? 0, b: "Semestre", tema: t.t })));
+  const getQ = k => typeof k === "string" ? (k[0] === "u" ? UQ().find(x => "u" + x.id === k) : SQ[+k.slice(1)]) : DB.questions[k];
   const allKeys = () => [...DB.questions.map((q, n) => n), ...UQ().map(x => "u" + x.id)];
-  const keyOf = k => k[0] === "u" ? k : Number(k);
+  const keyOf = k => /^[us]/.test(k) ? k : Number(k);
   const fonte = q => q.b ? q.b + (q.y ? " " + q.y : "") : "";
   function estudo() {
     const uq = UQ(), keys = allKeys(), valid = new Set(keys.map(String));
@@ -217,6 +220,7 @@
       <p class="note">${DB.questions.length} questões autorais no estilo PSU e Enare${uq.length ? " e " + uq.length + " importadas de provas" : ""}.</p><div class="stat"><div><b>${ids.length}</b><small>respondidas</small></div><div><b>${ids.length ? Math.round(okN / ids.length * 100) + "%" : "–"}</b><small>de acerto</small></div><div><b>${wrong.length}</b><small>para rever</small></div></div>
       <button class="btn" data-go="all" data-n="10">Simulado rápido · 10 questões</button><div class="row2"><button class="btn ghost" data-go="all" data-n="30">30 questões</button><button class="btn ghost" data-go="all" data-n="50">50 questões</button></div>
       <a class="btn ghost" href="#/fontes">Provas oficiais anteriores do Enare e do PSU</a>
+      <a class="btn ghost" href="#/semestre">${DB.semestre.nome}</a>
       <a class="btn ghost" href="#/resumos">Resumos de uma página · ${DB.resumos.length}</a>
       <a class="btn ghost" href="#/aulas">Aulas em vídeo · ${DB.aulas.length}</a>
       <a class="btn ghost" href="#/flash">Flashcards · ${DB.flash.length} cartões</a>
@@ -340,6 +344,32 @@
           } catch (err) { toast("Arquivo inválido"); }
           e.target.value = "";
         });
+      } };
+  }
+  // ───────── Esse semestre (material do curso atual, organizado por tema)
+  function semestre() {
+    const S = DB.semestre, temas = S.temas || [];
+    if (!temas.length) return { title: S.nome, back: 1, html: `
+      <header class="dh"><span class="tag">Semestre</span><h1>${S.nome}</h1><p>O material do seu semestre, organizado por tema, com aulas, resumos e questões no estilo do FabíolaBook.</p></header>
+      ${card("Como funciona", `<ol class="ach">
+        <li>No começo do semestre, envie ao Claude os arquivos do curso: apostilas, slides, PDFs, roteiros de aula e provas antigas.</li>
+        <li>Ele separa o conteúdo por tema, na ordem do semestre.</li>
+        <li>Para cada tema, faz aulas narradas (slides ou motion), resumos de uma página e questões comentadas.</li>
+        <li>Tudo aparece aqui, já ordenado, e entra também nas abas de aulas, resumos e simulados.</li></ol>`)}
+      <p class="note">Enquanto o material não chega, use as aulas e os resumos gerais, organizados pelos temas que mais caem nas provas.</p>
+      <div class="row2"><a class="btn ghost" href="#/aulas">Aulas</a><a class="btn ghost" href="#/resumos">Resumos</a></div>` };
+    const aula = i => byId(DB.aulas, i), res = i => DB.resumos.find(r => r.i === i);
+    const totalQ = temas.reduce((n, t) => n + (t.q || []).length, 0);
+    return { title: S.nome, back: 1, html: `
+      <header class="dh"><span class="tag">Semestre${S.inicio ? " · " + esc(S.inicio) : ""}</span><h1>${S.nome}</h1><p>${temas.length} ${temas.length === 1 ? "tema" : "temas"} na ordem de estudo.</p></header>
+      ${totalQ ? `<button class="btn" id="sim-sem">Simulado do semestre · ${totalQ} ${totalQ === 1 ? "questão" : "questões"}</button>` : ""}
+      ${temas.map((t, k) => `${sec((k + 1) + ". " + t.t, t.a !== undefined ? `<span>${DB.areas[t.a]}</span>` : "")}
+        ${t.d ? `<p class="note">${t.d}</p>` : ""}
+        ${list([...(t.aulas || []).map(aula).filter(Boolean).map(x => ({ href: "#/aula/" + x.i, n: x.n, sub: x.tipo + " · " + mmss(x.dur), tag: "Aula" })),
+                ...(t.resumos || []).map(res).filter(Boolean).map(r => ({ href: "#/resumo/" + r.i, n: r.t, sub: "Resumo de uma página", tag: "Resumo" }))], "Material deste tema em preparação.")}`).join("")}`,
+      after() {
+        const b = $("#sim-sem"); if (!b) return;
+        b.addEventListener("click", () => { Q = { pool: shuffle(SQ.map((q, j) => "s" + j)), i: 0, ok: 0, name: S.nome }; location.hash = "#/quiz"; });
       } };
   }
   // ───────── Resumos de uma página (apostilas no estilo caderno)
@@ -608,8 +638,8 @@
   }
 
   // ───────── Navegação
-  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, importar, resumos, resumo, semio, ausculta, som, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
-  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", importar: "estudo", resumos: "estudo", resumo: "estudo", semio: "estudo", ausculta: "estudo", som: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
+  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, importar, semestre, resumos, resumo, semio, ausculta, som, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
+  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", importar: "estudo", semestre: "estudo", resumos: "estudo", resumo: "estudo", semio: "estudo", ausculta: "estudo", som: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
   const TABS = [["", "home", "Início"], ["bulario", "pill", "Bulário"], ["condutas", "clip", "Condutas"], ["calc", "calc", "Cálculos"], ["estudo", "cap", "Estudo"]];
   let lastHash = null;
   function go() {
