@@ -204,5 +204,5 @@
 
   DB.flash = F;
   // Temas que já têm ilustração em img/flash/<tema>.webp (preenchido quando as imagens entram no projeto).
-  DB.flashImg = [];
+  DB.flashImg = ["abdome-agudo", "arritmias", "cirurgia-vascular-e-urologia", "crescimento-e-desenvolvimento", "diabetes", "endocrinologia", "epidemiologia", "gastro-e-nefro", "ginecologia", "hematologia-e-reumatologia", "hernias-e-proctologia", "hipertensao", "hipertensao-na-gestacao", "imunizacao", "infeccoes", "infectologia", "insuficiencia-cardiaca", "nefrologia-e-eletrolitos", "neonatologia", "neurologia", "parto", "pneumologia", "pre-e-pos-operatorio", "pre-natal", "sangramentos", "sindrome-coronariana", "sus", "trauma"];
 })();
