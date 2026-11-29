@@ -41,6 +41,7 @@
     ...DB.drugs.map(d => ({ key: "d:" + d.i, href: "#/bula/" + d.i, n: d.n, sub: d.c.split(" · ")[1], tag: "Fármaco", hay: norm(d.n + " " + d.c) })),
     ...DB.conds.map(c => ({ key: "c:" + c.i, href: "#/conduta/" + c.i, n: c.n, sub: c.a, tag: "Conduta", hay: norm(c.n + " " + c.a + " " + c.s) })),
     ...CALCS.map(c => ({ key: "k:" + c.id, href: "#/c/" + c.id, n: c.n, sub: c.cat, tag: "Cálculo", hay: norm(c.n + " " + c.cat + " " + c.d) })),
+    ...DB.aulas.map(x => ({ key: "v:" + x.i, href: "#/aula/" + x.i, n: x.n, sub: x.tipo, tag: "Aula", hay: norm(x.n + " " + x.d + " aula video") })),
     ...DB.atlas.map(x => ({ key: "r:" + x.i, href: "#/rx/" + x.i, n: x.n, sub: x.m + " · " + x.s, tag: "Imagem", hay: norm(x.n + " " + x.m + " " + x.s + " raio x radiografia tomografia ressonancia imagem") })),
     ...ECG.list.map(e => ({ key: "e:" + e.i, href: "#/ecg/" + e.i, n: e.n, sub: "Atlas de ECG", tag: "ECG", hay: norm(e.n + " ecg eletrocardiograma") }))
   ];
@@ -200,6 +201,7 @@
       <p class="note">${DB.questions.length} questões autorais no estilo PSU e Enare.</p><div class="stat"><div><b>${ids.length}</b><small>respondidas</small></div><div><b>${ids.length ? Math.round(okN / ids.length * 100) + "%" : "–"}</b><small>de acerto</small></div><div><b>${wrong.length}</b><small>para rever</small></div></div>
       <button class="btn" data-go="all" data-n="10">Simulado rápido · 10 questões</button><div class="row2"><button class="btn ghost" data-go="all" data-n="30">30 questões</button><button class="btn ghost" data-go="all" data-n="50">50 questões</button></div>
       <a class="btn ghost" href="#/fontes">Provas oficiais anteriores do Enare e do PSU</a>
+      <a class="btn ghost" href="#/aulas">Aulas em vídeo · ${DB.aulas.length}</a>
       <a class="btn ghost" href="#/flash">Flashcards · ${DB.flash.length} cartões</a>
       ${wrong.length ? `<button class="btn ghost" data-go="wrong">Rever as ${wrong.length} que errei</button>` : ""}
       ${sec("Por área")}
@@ -215,6 +217,22 @@
         }));
         const r = $("#rst"); if (r) r.addEventListener("click", () => { if (confirm("Apagar todo o histórico de respostas?")) { LS.s("quiz", {}); go(); } });
       } };
+  }
+  // ───────── Aulas em vídeo
+  const mmss = s => Math.floor(s / 60) + " min" + (s % 60 ? " " + (s % 60) + " s" : "");
+  function aulas() {
+    return { title: "Aulas", back: 1, html: `
+      <p class="note" style="margin-top:0">Aulas curtas, narradas, nos temas que mais caem no Enare e no PSU. Novas aulas entram aos poucos.</p>
+      ${list(DB.aulas.map(x => ({ href: "#/aula/" + x.i, n: x.n, sub: x.tipo + " · " + mmss(x.dur) })))}` };
+  }
+  function aula(id) {
+    const x = byId(DB.aulas, id); if (!x) return aulas();
+    return { title: x.n, back: 1, fav: "v:" + x.i, html: `
+      <header class="dh"><span class="tag">${x.tipo} · ${DB.areas[x.a]}</span><h1>${x.n}</h1><p>${x.d}</p></header>
+      <video class="aulav" src="${x.v}" controls playsinline preload="metadata"></video>
+      <p class="note">Precisa de internet para assistir. Duração: ${mmss(x.dur)}.</p>
+      ${x.p ? `<a class="btn ghost" href="${x.p}" target="_blank" rel="noopener">Abrir a versão animada em tela cheia</a>` : ""}
+      ${noteBox("v:" + x.i)}` };
   }
   // ───────── Flashcards com repetição espaçada simples (caixas de Leitner)
   let FC = null;
@@ -391,8 +409,8 @@
   }
 
   // ───────── Navegação
-  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, flash, fc, atlas, rx, ecg, emerg, lab, notas, fontes };
-  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", flash: "estudo", fc: "estudo" };
+  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
+  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
   const TABS = [["", "home", "Início"], ["bulario", "pill", "Bulário"], ["condutas", "clip", "Condutas"], ["calc", "calc", "Cálculos"], ["estudo", "cap", "Estudo"]];
   let lastHash = null;
   function go() {

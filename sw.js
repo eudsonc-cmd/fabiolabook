@@ -1,6 +1,6 @@
-const V = "fabiolabook-v11";
+const V = "fabiolabook-v12";
 const FILES = ["./", "index.html", "css/app.css", "js/app.js", "js/calc.js", "js/calc2.js", "js/ecg.js",
-  "data/drugs.js", "data/conditions.js", "data/questions.js", "data/refs.js", "data/drugs2.js", "data/conditions2.js", "data/questions2.js", "data/m_orto.js", "data/m_psiq.js", "data/m_orl.js", "data/m_oftalmo.js", "data/m_mfc.js", "data/m_ped.js", "data/m_gineco.js", "data/m_obst.js", "data/m_cirgeral.js", "data/m_cirespec.js", "data/m_trauma.js", "data/m_clinica.js", "data/m_cardio.js", "data/m_pneumo.js", "data/m_gastro.js", "data/m_nefro.js", "data/m_endocrino.js", "data/m_infecto.js", "data/m_neuro.js", "data/m_reumato.js", "data/m_hemato.js", "data/m_dermato.js", "data/m_geriatria.js", "data/m_onco.js", "data/mods.js", "data/atlas.js", "data/flash.js", "img/atlas/calculo.webp", "img/atlas/cavitacao.webp", "img/atlas/colles.webp", "img/atlas/disseccao.webp", "img/atlas/em.webp", "img/atlas/epidural.webp", "img/atlas/hsa.webp", "img/atlas/obstrucao.webp", "img/atlas/ombro.webp", "img/atlas/pneumonia.webp", "img/atlas/pneumoperitonio.webp", "img/atlas/pneumotorax.webp", "img/atlas/sdra.webp", "img/atlas/subdural.webp", "data/q_cm.js", "data/q_cir.js", "data/q_ped.js", "data/q_go.js", "data/q_prev.js",
+  "data/drugs.js", "data/conditions.js", "data/questions.js", "data/refs.js", "data/drugs2.js", "data/conditions2.js", "data/questions2.js", "data/m_orto.js", "data/m_psiq.js", "data/m_orl.js", "data/m_oftalmo.js", "data/m_mfc.js", "data/m_ped.js", "data/m_gineco.js", "data/m_obst.js", "data/m_cirgeral.js", "data/m_cirespec.js", "data/m_trauma.js", "data/m_clinica.js", "data/m_cardio.js", "data/m_pneumo.js", "data/m_gastro.js", "data/m_nefro.js", "data/m_endocrino.js", "data/m_infecto.js", "data/m_neuro.js", "data/m_reumato.js", "data/m_hemato.js", "data/m_dermato.js", "data/m_geriatria.js", "data/m_onco.js", "data/mods.js", "data/atlas.js", "data/flash.js", "data/aulas.js", "img/atlas/calculo.webp", "img/atlas/cavitacao.webp", "img/atlas/colles.webp", "img/atlas/disseccao.webp", "img/atlas/em.webp", "img/atlas/epidural.webp", "img/atlas/hsa.webp", "img/atlas/obstrucao.webp", "img/atlas/ombro.webp", "img/atlas/pneumonia.webp", "img/atlas/pneumoperitonio.webp", "img/atlas/pneumotorax.webp", "img/atlas/sdra.webp", "img/atlas/subdural.webp", "data/q_cm.js", "data/q_cir.js", "data/q_ped.js", "data/q_go.js", "data/q_prev.js",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -13,6 +13,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  // Vídeo e áudio das aulas vão direto à rede (pedidos parciais não cabem no cache).
+  if (e.request.headers.has("range") || /\.(mp4|mp3|webm)$/i.test(u.pathname) || u.pathname.includes("/aulas/")) return;
   e.respondWith(caches.open(V).then(c =>
     fetch(e.request, { cache: "no-cache" }).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; })
       .catch(() => c.match(e.request, { ignoreSearch: true }).then(hit => hit || c.match("index.html")))

@@ -1,0 +1,108 @@
+{
+ "titulo": "Pré-eclâmpsia: do diagnóstico ao parto",
+ "formato": "slides",
+ "cenas": [
+  {
+   "rotulo": "Aula",
+   "titulo": "Pré-eclâmpsia",
+   "topicos": [
+    "Diagnóstico",
+    "Sinais de gravidade",
+    "Sulfato de magnésio",
+    "Anti-hipertensivos",
+    "Quando resolver a gestação"
+   ],
+   "fala": "Nesta aula, pré-eclâmpsia do jeito que cai na prova: como diagnosticar, quais são os sinais de gravidade, como usar o sulfato de magnésio, que anti-hipertensivo escolher e quando resolver a gestação."
+  },
+  {
+   "rotulo": "Diagnóstico",
+   "titulo": "Hipertensão depois de 20 semanas",
+   "topicos": [
+    "PA de 140/90 ou mais, em duas medidas",
+    "Mais proteinúria: relação proteína/creatinina de 0,3 ou mais",
+    "Ou, sem proteinúria, lesão de órgão-alvo",
+    "Antes de 20 semanas: hipertensão crônica"
+   ],
+   "fala": "O diagnóstico é hipertensão que aparece depois de vinte semanas, com pressão de cento e quarenta por noventa ou mais, junto com proteinúria. A proteinúria não é mais obrigatória: se houver lesão de órgão-alvo, como plaquetas baixas, creatinina alta ou transaminases elevadas, o diagnóstico já está feito."
+  },
+  {
+   "rotulo": "Gravidade",
+   "titulo": "Sinais de gravidade",
+   "topicos": [
+    "PA de 160/110 ou mais",
+    "Cefaleia, escotomas, alteração visual",
+    "Dor epigástrica ou no hipocôndrio direito",
+    "Plaquetas abaixo de 100 mil",
+    "Creatinina acima de 1,1 ou o dobro",
+    "Transaminases no dobro do normal",
+    "Edema agudo de pulmão"
+   ],
+   "fala": "Os sinais de gravidade: pressão de cento e sessenta por cento e dez ou mais, sintomas neurológicos ou visuais, dor epigástrica, plaquetas abaixo de cem mil, piora da função renal, transaminases no dobro do normal e edema agudo de pulmão. Qualquer um deles muda a conduta."
+  },
+  {
+   "rotulo": "HELLP",
+   "titulo": "Hemólise, fígado e plaquetas",
+   "topicos": [
+    "H: hemólise (LDH alta, esquizócitos, bilirrubina)",
+    "EL: enzimas hepáticas elevadas",
+    "LP: plaquetas baixas",
+    "Conduta: estabilizar e resolver a gestação"
+   ],
+   "fala": "A síndrome HELLP é uma forma grave de pré-eclâmpsia. O nome vem do inglês: hemólise, com LDH alta e esquizócitos no sangue; enzimas do fígado elevadas; e plaquetas baixas. A conduta é estabilizar a mãe e resolver a gestação."
+  },
+  {
+   "rotulo": "Sulfato de magnésio",
+   "titulo": "Previne e trata a eclâmpsia",
+   "topicos": [
+    "Pritchard: 4 g EV + 10 g IM; depois 5 g IM a cada 4 h",
+    "Zuspan: 4 g EV em 20 min; depois 1 a 2 g/h EV",
+    "Manter por 24 h depois do parto",
+    "Vigiar reflexo patelar, FR acima de 12 e diurese"
+   ],
+   "fala": "O sulfato de magnésio previne e trata a convulsão. No esquema de Zuspan, quatro gramas na veia em vinte minutos e depois um a dois gramas por hora. No de Pritchard, a dose de ataque tem também dez gramas intramuscular. Mantém-se por vinte e quatro horas depois do parto, vigiando reflexo patelar, frequência respiratória e diurese."
+  },
+  {
+   "rotulo": "Intoxicação",
+   "titulo": "Quando parar o magnésio",
+   "topicos": [
+    "Reflexo patelar abolido",
+    "Frequência respiratória abaixo de 12",
+    "Diurese abaixo de 25 mL/h",
+    "Antídoto: gluconato de cálcio 10%, 10 mL EV"
+   ],
+   "fala": "Se o reflexo patelar sumir, a respiração ficar abaixo de doze por minuto ou a diurese cair, suspenda o magnésio. O antídoto é o gluconato de cálcio a dez por cento, dez mililitros na veia."
+  },
+  {
+   "rotulo": "Anti-hipertensivos",
+   "titulo": "Na crise e na manutenção",
+   "topicos": [
+    "Crise (160/110): hidralazina 5 mg EV a cada 20 min",
+    "Ou nifedipino 10 mg VO a cada 20 a 30 min",
+    "Manutenção: metildopa, nifedipino, anlodipino",
+    "Proibidos: IECA, BRA e atenolol"
+   ],
+   "fala": "Na crise hipertensiva, hidralazina na veia ou nifedipino oral, repetidos até controlar. Para manutenção, metildopa ou bloqueadores de cálcio. Inibidores da ECA, bloqueadores do receptor de angiotensina e atenolol são proibidos na gestação."
+  },
+  {
+   "rotulo": "Resolução",
+   "titulo": "Quando interromper",
+   "topicos": [
+    "Sem gravidade: parto com 37 semanas",
+    "Com gravidade: a partir de 34 semanas, ou antes se a mãe ou o feto pioram",
+    "Antes de 34 semanas: corticoide se houver tempo",
+    "Eclâmpsia e HELLP: estabilizar e resolver"
+   ],
+   "fala": "Sem sinais de gravidade, o parto é com trinta e sete semanas. Com gravidade, a partir de trinta e quatro semanas, ou antes se a mãe ou o feto piorarem. Abaixo de trinta e quatro semanas, faça corticoide se der tempo. A via de parto é obstétrica."
+  },
+  {
+   "rotulo": "Prevenção",
+   "titulo": "AAS e cálcio",
+   "topicos": [
+    "AAS 100 a 150 mg à noite, de 12 a 36 semanas",
+    "Para gestantes de alto risco",
+    "Cálcio se a ingestão for baixa"
+   ],
+   "fala": "Para prevenir, gestantes de alto risco usam AAS de cem a cento e cinquenta miligramas à noite, começando antes de dezesseis semanas e indo até trinta e seis. E cálcio quando a ingestão é baixa. Com isso, você fecha os pontos que mais caem."
+  }
+ ]
+}
