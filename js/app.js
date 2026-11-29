@@ -398,8 +398,10 @@
         const f = $(".resumo-frame"); if (!f) return;
         // Troca sem empilhar histórico: o botão de voltar leva direto à lista de resumos.
         const vai = x => { if (x) location.replace("#/resumo/" + x.i); };
-        $$("[data-troca]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); vai(b.dataset.troca === "prox" ? prox : ant); }));
-        const gesto = alvo => { let x0 = null, y0 = 0;
+        $$("[data-troca]").forEach(b => b.addEventListener("click", e => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); vai(b.dataset.troca === "prox" ? prox : ant); }));
+        // pan-y: o navegador cuida só da rolagem vertical e o arraste lateral fica com o app.
+        const gesto = alvo => { let x0 = null, y0 = 0; const raiz = alvo.documentElement || alvo; raiz.style.touchAction = "pan-y pinch-zoom";
+          alvo.addEventListener("touchcancel", () => { x0 = null; }, { passive: true });
           alvo.addEventListener("touchstart", e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
           alvo.addEventListener("touchend", e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
             if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) vai(dx < 0 ? prox : ant); }, { passive: true }); };
