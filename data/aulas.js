@@ -50,5 +50,11 @@ DB.aulas = [
     v: "aulas/dmg/aula.mp4", p: "aulas/dmg/index.html" },
   { i: "epidemio", n: "Epidemiologia para a prova", a: 4, tipo: "Slides narrados", dur: 134,
     d: "Testes diagnósticos, valores preditivos, desenhos de estudo, contas de associação, vieses e indicadores.",
-    v: "aulas/epidemio/aula.mp4", p: "aulas/epidemio/index.html" }
+    v: "aulas/epidemio/aula.mp4", p: "aulas/epidemio/index.html" },
+  { i: "obstrucao", n: "Obstrução intestinal e hérnias", a: 1, tipo: "Slides narrados", dur: 133,
+    d: "Quadro clínico, delgado x cólon, sinais de sofrimento, bridas, volvo, hérnias inguinal e femoral e encarceramento.",
+    v: "aulas/obstrucao/aula.mp4", p: "aulas/obstrucao/index.html" },
+  { i: "diarreia", n: "Diarreia aguda e desidratação na criança", a: 2, tipo: "Slides narrados", dur: 117,
+    d: "Avaliação do estado de hidratação, planos A, B e C, zinco, antibiótico só quando indicado e sinais de alerta.",
+    v: "aulas/diarreia/aula.mp4", p: "aulas/diarreia/index.html" }
 ];
