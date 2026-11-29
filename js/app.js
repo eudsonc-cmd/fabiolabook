@@ -196,8 +196,8 @@
     const bars = DB.areas.map((a, i) => { const qs = DB.questions.map((q, n) => ({ q, n })).filter(x => x.q.a === i), done = qs.filter(x => x.n in st), ok = done.filter(x => st[x.n]).length;
       return `<div class="bar"><span>${a}</span><div class="prog"><i style="width:${done.length ? ok / done.length * 100 : 0}%"></i></div><span>${done.length ? Math.round(ok / done.length * 100) + "%" : "–"}</span></div>`; }).join("");
     return { title: "Estudo", html: `
-      <div class="stat"><div><b>${ids.length}</b><small>respondidas</small></div><div><b>${ids.length ? Math.round(okN / ids.length * 100) + "%" : "–"}</b><small>de acerto</small></div><div><b>${wrong.length}</b><small>para rever</small></div></div>
-      <button class="btn" data-go="all">Simulado rápido · 10 questões</button>
+      <p class="note">${DB.questions.length} questões autorais no estilo PSU e Enare.</p><div class="stat"><div><b>${ids.length}</b><small>respondidas</small></div><div><b>${ids.length ? Math.round(okN / ids.length * 100) + "%" : "–"}</b><small>de acerto</small></div><div><b>${wrong.length}</b><small>para rever</small></div></div>
+      <button class="btn" data-go="all" data-n="10">Simulado rápido · 10 questões</button><div class="row2"><button class="btn ghost" data-go="all" data-n="30">30 questões</button><button class="btn ghost" data-go="all" data-n="50">50 questões</button></div>
       ${wrong.length ? `<button class="btn ghost" data-go="wrong">Rever as ${wrong.length} que errei</button>` : ""}
       ${sec("Por área")}
       <div class="list">${DB.areas.map((a, i) => `<a class="row" href="#" data-go="${i}"><span class="t"><b>${a}</b><small>${DB.questions.filter(q => q.a === i).length} questões</small></span>${ic("back")}</a>`).join("")}</div>
@@ -207,7 +207,7 @@
       after() {
         $$("[data-go]").forEach(b => b.addEventListener("click", e => {
           e.preventDefault(); const g = b.dataset.go, all = DB.questions.map((q, n) => n);
-          let pool = g === "all" ? shuffle(all).slice(0, 10) : g === "wrong" ? shuffle(wrong.map(Number)) : shuffle(all.filter(n => DB.questions[n].a === +g));
+          let pool = g === "all" ? shuffle(all).slice(0, +(b.dataset.n || 10)) : g === "wrong" ? shuffle(wrong.map(Number)) : shuffle(all.filter(n => DB.questions[n].a === +g));
           Q = { pool, i: 0, ok: 0, name: g === "all" ? "Simulado" : g === "wrong" ? "Revisão" : DB.areas[+g] }; location.hash = "#/quiz";
         }));
         const r = $("#rst"); if (r) r.addEventListener("click", () => { if (confirm("Apagar todo o histórico de respostas?")) { LS.s("quiz", {}); go(); } });
@@ -220,21 +220,21 @@
       return { title: Q.name, back: 1, html: `<div class="result ${p >= 70 ? "ok" : p >= 50 ? "warn" : "bad"}"><div class="v">${Q.ok} de ${Q.pool.length}</div><div class="x">${p}% de acerto${p >= 70 ? ". Muito bem." : ". As que você errou ficam guardadas para revisão."}</div></div>
         <a class="btn" href="#/estudo">Voltar ao estudo</a>` };
     }
-    const n = Q.pool[Q.i], q = DB.questions[n];
+    const n = Q.pool[Q.i], q = DB.questions[n], ord = shuffle([0, 1, 2, 3].slice(0, q.o.length)), cc = ord.indexOf(q.c);
     return { title: Q.name, back: 1, html: `
       <div class="prog"><i style="width:${Q.i / Q.pool.length * 100}%"></i></div>
-      <p class="eyebrow" style="margin-top:14px">Questão ${Q.i + 1} de ${Q.pool.length} · ${DB.areas[q.a]}</p>
+      <p class="eyebrow" style="margin-top:14px">Questão ${Q.i + 1} de ${Q.pool.length} · ${DB.areas[q.a]}${q.t ? " · " + q.t : ""}</p>
       <p class="q">${q.q}</p>
-      <div id="opts">${q.o.map((o, i) => `<button class="opt" data-i="${i}"><i>${"ABCD"[i]}</i><span>${o}</span></button>`).join("")}</div>
+      <div id="opts">${ord.map((k, i) => `<button class="opt" data-i="${i}"><i>${"ABCDE"[i]}</i><span>${q.o[k]}</span></button>`).join("")}</div>
       <div id="exp"></div>`,
       after() {
         $("#opts").addEventListener("click", e => {
           const b = e.target.closest(".opt"); if (!b || b.disabled) return;
-          const i = +b.dataset.i, right = i === q.c;
-          $$(".opt").forEach((o, k) => { o.disabled = true; if (k === q.c) o.classList.add("good"); else if (k === i) o.classList.add("wrong"); });
+          const i = +b.dataset.i, right = i === cc;
+          $$(".opt").forEach((o, k) => { o.disabled = true; if (k === cc) o.classList.add("good"); else if (k === i) o.classList.add("wrong"); });
           if (right) Q.ok++;
           const st = LS.g("quiz", {}); st[n] = right; LS.s("quiz", st);
-          $("#exp").innerHTML = `<section class="card ${right ? "" : "alert"}"><h3>${right ? "Correto" : "Resposta: " + "ABCD"[q.c]}</h3><p>${q.e}</p></section><button class="btn" id="nx">${Q.i + 1 < Q.pool.length ? "Próxima" : "Ver resultado"}</button>`;
+          $("#exp").innerHTML = `<section class="card ${right ? "" : "alert"}"><h3>${right ? "Correto" : "Resposta: " + "ABCDE"[cc]}</h3><p>${q.e}</p></section><button class="btn" id="nx">${Q.i + 1 < Q.pool.length ? "Próxima" : "Ver resultado"}</button>`;
           $("#nx").addEventListener("click", () => { Q.i++; go(); }); $("#nx").scrollIntoView({ block: "nearest", behavior: "smooth" });
         });
       } };
