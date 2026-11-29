@@ -385,12 +385,26 @@
   }
   function resumo(id) {
     const r = DB.resumos.find(x => x.i === id); if (!r) return resumos();
+    // Vizinhos na mesma área, na ordem da lista: arrastar para o lado ou tocar em Anterior/Próximo.
+    const irmaos = DB.resumos.filter(x => x.a === r.a), k = irmaos.indexOf(r), ant = irmaos[k - 1], prox = irmaos[k + 1];
+    const navR = `<div class="row2 resumo-nav">${ant ? `<a class="btn ghost" href="#/resumo/${ant.i}" data-troca="ant" aria-label="Resumo anterior: ${esc(ant.t)}">‹ Anterior</a>` : "<span></span>"}${prox ? `<a class="btn ghost" href="#/resumo/${prox.i}" data-troca="prox" aria-label="Próximo resumo: ${esc(prox.t)}">Próximo ›</a>` : "<span></span>"}</div>`;
     return { title: r.t, back: 1, fav: "m:" + r.i, html: `
-      <iframe class="resumo-frame" src="resumos/index.html?id=${encodeURIComponent(r.i)}" title="Resumo: ${esc(r.t)}" loading="lazy"></iframe>
+      <div class="resumo-wrap"><p class="note">${k + 1} de ${irmaos.length} em ${DB.areas[r.a]} · arraste para o lado para trocar de resumo.</p>
+      <iframe class="resumo-frame" src="resumos/index.html?id=${encodeURIComponent(r.i)}" title="Resumo: ${esc(r.t)}"></iframe>
+      ${navR}</div>
       <a class="btn ghost" href="resumos/index.html?id=${encodeURIComponent(r.i)}" target="_blank" rel="noopener">Abrir em tela cheia</a>
       ${noteBox("m:" + r.i)}`,
       after() {
         const f = $(".resumo-frame"); if (!f) return;
+        // Troca sem empilhar histórico: o botão de voltar leva direto à lista de resumos.
+        const vai = x => { if (x) location.replace("#/resumo/" + x.i); };
+        $$("[data-troca]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); vai(b.dataset.troca === "prox" ? prox : ant); }));
+        const gesto = alvo => { let x0 = null, y0 = 0;
+          alvo.addEventListener("touchstart", e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+          alvo.addEventListener("touchend", e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+            if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) vai(dx < 0 ? prox : ant); }, { passive: true }); };
+        gesto($(".resumo-wrap"));
+        f.addEventListener("load", () => { try { gesto(f.contentDocument); } catch (e) {} });
         const ajusta = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = Math.max(500, d.documentElement.scrollHeight) + "px"; } catch (e) {} };
         f.addEventListener("load", () => { ajusta(); setTimeout(ajusta, 400); setTimeout(ajusta, 1200); });
       } };

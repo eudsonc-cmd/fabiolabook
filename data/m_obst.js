@@ -31,7 +31,7 @@
 
   C("ob-hipertensao", "Síndromes hipertensivas na gestação", "Hipertensão crônica, gestacional, pré-eclâmpsia e pré-eclâmpsia sobreposta.",
     ["Pressão de 140/90 ou mais em duas medidas", "Proteinúria (relação proteína/creatinina de 0,3 ou mais) ou lesão de órgão: plaquetas, creatinina, transaminases, sintomas", "Antes de 20 semanas é crônica; depois, gestacional ou pré-eclâmpsia"],
-    [["Prevenção", "Alto risco: AAS 100 a 150 mg à noite de 12 a 36 semanas e cálcio 1 a 2 g ao dia se ingestão baixa."],
+    [["Prevenção", "Alto risco: AAS 100 a 150 mg à noite de 12 a 36 semanas; cálcio elementar 1.000 mg/dia para todas as gestantes, da 12ª semana até o parto (Ministério da Saúde, 2024)."],
      ["Tratamento ambulatorial", "Meta abaixo de 140/90 (hipertensão crônica e gestacional).", "Metildopa 250 a 750 mg a cada 8 h; nifedipino de liberação lenta 20 a 60 mg a cada 12 h; ou anlodipino.", "Pré-eclâmpsia sem gravidade: parto com 37 semanas."],
      ["Crise hipertensiva (160/110)", "Hidralazina 5 mg EV a cada 20 min ou nifedipino 10 mg VO a cada 20 a 30 min.", "Sulfato de magnésio para prevenir eclâmpsia.", "Ver a conduta de pré-eclâmpsia grave."]],
     ["Inibidores da ECA, BRA e atenolol são contraindicados na gestação.", "Pré-eclâmpsia pode aparecer até 6 semanas depois do parto."], ["aas", "metildopa", "nifedipino", "hidralazina", "sulfatomagnesio"]);

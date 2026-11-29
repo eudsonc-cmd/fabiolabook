@@ -572,7 +572,8 @@ window.pronto = (async () => {
   if (cenas.length !== tempos.length) throw new Error('O roteiro e os tempos têm quantidades diferentes de slides.');
   const imagens = montarSlides(cenas);
   renderizar(0);
-  await Promise.all([document.fonts.ready, ...imagens.map(imagem => imagem.decode())]);
+  // Uma ilustração que não carrega some do slide, sem travar a aula.
+  await Promise.all([document.fonts.ready, ...imagens.map(imagem => imagem.decode().catch(() => imagem.remove()))]);
   if (!video) configurarReprodutor(cenas);
 })();
 window.pronto.catch(() => { aviso.textContent = 'Não foi possível carregar a aula.'; });

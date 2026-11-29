@@ -302,6 +302,92 @@ DB.resumos = [];
     [["Doença crônica com tratamento que prolonga a vida, sem curar. Prevalência:", ["Cai", "Aumenta", "Não muda", "Zera"], 1, ""]]);
 
   // Rotação fixa das alternativas (determinística), para a resposta certa não cair sempre na mesma letra.
+  // ════════ Sexta leva (acrescentada no fim para não mudar a ordem das alternativas antigas)
+  R(0, "fa", "Fibrilação atrial", "coracao", [
+    ["ECG", "Irregularmente irregular", "Sem onda P, com ondas f", "QRS estreito (salvo bloqueio)"],
+    ["Instável", "Hipotensão, angina, EAP, rebaixamento", "Cardioversão elétrica sincronizada já"],
+    ["Estável", "Frequência: betabloqueador ou diltiazem (FE preservada)", "Digoxina: IC ou idoso sedentário", "Ritmo: anticoagular antes; menos de 24 h e baixo risco pode cardioverter", "24 h ou mais: 3 sem de anticoagulação antes (ou ETE) e 4 sem depois"],
+    ["Anticoagular (CHA2DS2-VASc)", "Homem 2 ou mais, mulher 3 ou mais", "Idade 75 ou mais e AVC/AIT valem 2", "Preferir anticoagulante direto", "Varfarina: prótese mecânica ou estenose mitral moderada/grave"]],
+    "AAS NÃO substitui anticoagulação. HAS-BLED corrige riscos, não contraindica.",
+    [["Homem, 68 anos, hipertenso, FA não valvar. Conduta?", ["AAS", "Anticoagular", "Nada", "Clopidogrel"], 1, "Idade 65 a 74 + HAS = 2 pontos."],
+     ["FA com PA 70/40 e confusão:", ["Amiodarona oral", "Cardioversão elétrica sincronizada", "Digoxina", "Observar"], 1, "Instabilidade."]]);
+  R(0, "hda", "Hemorragia digestiva alta", "intestino", [
+    ["Chegada", "2 acessos calibrosos, cristaloide com cautela", "Transfundir se Hb abaixo de 7 (8 se coronariopata)", "Glasgow-Blatchford 0 a 1: alta com EDA ambulatorial"],
+    ["Úlcera péptica", "IBP EV em dose alta", "EDA em até 24 h", "Forrest Ia, Ib, IIa: terapia endoscópica", "Erradicar H. pylori"],
+    ["Varizes (cirrótico)", "Terlipressina ou octreotida", "Ceftriaxona 1 g/dia até 7 dias", "EDA em até 12 h: ligadura elástica", "Falha: balão como ponte e TIPS"],
+    ["Depois", "Propranolol ou carvedilol + ligadura seriada", "Lactulose se encefalopatia"]],
+    "Forrest: Ia jato · Ib babação · IIa vaso visível · IIb coágulo · IIc hematina · III base limpa.",
+    [["Cirrótico com hematêmese. Antes da EDA, reduz mortalidade:", ["Vitamina K", "Ceftriaxona + terlipressina", "Plasma", "Omeprazol oral"], 1, "Antibiótico profilático e vasoconstritor."]]);
+  R(0, "dpoc", "DPOC", "pulmao", [
+    ["Diagnóstico", "Exposição (tabaco, lenha) + sintomas", "Espirometria: VEF1/CVF abaixo de 0,7 pós-broncodilatador"],
+    ["Estável", "Broncodilatador de longa: LAMA ou LABA", "Dupla LAMA + LABA se persistir", "Corticoide inalatório se eosinófilos altos e exacerbações", "Vacinas, reabilitação"],
+    ["Reduzem mortalidade", "Parar de fumar", "O2 domiciliar: PaO2 até 55 ou SatO2 até 88%, 15 h/dia ou mais"],
+    ["Exacerbação", "Broncodilatador de curta", "Prednisona 40 mg por 5 dias", "Antibiótico se escarro purulento", "Alvo de SatO2 88 a 92%", "VNI se pH abaixo de 7,35 e PaCO2 alta"]],
+    "Muito oxigênio no retentor de CO2 piora a hipercapnia.",
+    [["Exacerbação com pH 7,28 e PaCO2 68, consciente:", ["O2 a 100%", "Ventilação não invasiva", "Alta", "Teofilina"], 1, "Acidose respiratória: VNI."]]);
+  R(0, "hepatites", "Hepatites virais", "virus", [
+    ["Hepatite B: sorologia", "HBsAg: infecção atual", "Anti-HBc IgM: aguda", "Anti-HBc total + anti-HBs: cura", "Só anti-HBs: vacina", "HBeAg: replicação"],
+    ["Cronicidade", "HBsAg por mais de 6 meses", "Recém-nascido cronifica em até 90%"],
+    ["Hepatite C", "Anti-HCV rastreia, RNA-HCV confirma", "Cura com antivirais de ação direta", "Rastrear uma vez na vida adultos"],
+    ["Hepatite A", "Fecal-oral, autolimitada", "Anti-HAV IgM: aguda"]],
+    "RN de mãe HBsAg positivo: vacina + imunoglobulina nas primeiras 12 horas.",
+    [["HBsAg negativo, anti-HBc total positivo, anti-HBs positivo:", ["Vacinação", "Infecção curada", "Aguda", "Crônica"], 1, ""]]);
+  R(0, "hiv", "HIV", "virus", [
+    ["Diagnóstico", "2 testes rápidos de fabricantes diferentes", "Carga viral e CD4 no início"],
+    ["Tratamento", "Para todos, o mais cedo possível", "Inicial: tenofovir + lamivudina + dolutegravir", "Meta: carga viral indetectável"],
+    ["Profilaxias", "SMX-TMP se CD4 abaixo de 200", "Tratar TB latente (PPD 5 mm ou mais)", "PEP até 72 h · PrEP para alto risco"],
+    ["Com tuberculose", "Começar pela TB", "TARV em até 2 semanas se CD4 abaixo de 50", "Meningite TB ou criptocócica: adiar TARV"]],
+    "Indetectável = intransmissível por via sexual.",
+    [["Exposição sexual de risco há 30 horas:", ["Aguardar sorologia em 30 dias", "Iniciar PEP por 28 dias", "PrEP", "Nada"], 1, "PEP até 72 h."]]);
+  R(0, "tireoide", "Tireoide", "lupa", [
+    ["Hipotireoidismo", "TSH alto, T4L baixo", "Causa principal: Hashimoto (anti-TPO)", "Levotiroxina em jejum", "Idoso e coronariopata: dose baixa"],
+    ["Subclínico", "TSH alto, T4L normal: repetir", "Tratar se TSH acima de 10, gestação ou desejo de gestar"],
+    ["Hipertireoidismo", "Graves: bócio difuso, oftalmopatia, TRAb", "Metimazol + betabloqueador", "1º trimestre da gestação: propiltiouracil", "Tireoidite subaguda: dor, VHS alta, captação baixa"],
+    ["Nódulo", "TSH primeiro: suprimido, cintilografia", "Ultrassom (TI-RADS) define a punção"]],
+    "Nódulo com TSH baixo é quente e quase nunca maligno.",
+    [["Tireotoxicose com tireoide dolorosa após virose e captação baixa:", ["Graves", "Tireoidite subaguda", "Plummer", "Hashimoto"], 1, "Tratar com AINE e betabloqueador."]]);
+  R(1, "trauma-torax", "Trauma torácico", "capacete", [
+    ["Pneumotórax hipertensivo", "Desvio de traqueia, MV abolido, hipotensão", "Diagnóstico clínico: descomprimir já", "Agulha no 5º EIC (adulto) e dreno"],
+    ["Hemotórax maciço", "Mais de 1.500 mL na drenagem", "Ou mais de 200 mL/h por 2 a 4 h", "Toracotomia"],
+    ["Tamponamento", "Tríade de Beck: hipotensão, jugular cheia, bulhas abafadas", "FAST confirma", "Janela ou toracotomia"],
+    ["Outros", "Tórax instável: analgesia e ventilação", "Pneumotórax aberto: curativo de 3 pontas"]],
+    "Pneumotórax hipertensivo não espera raio X.",
+    [["Facada em tórax, hipotensão, jugulares túrgidas, MV presente:", ["Drenagem", "Tamponamento: janela pericárdica", "Raio X", "Observar"], 1, "Tríade de Beck."]]);
+  R(2, "imunizacao", "Imunização na infância", "bebe", [
+    ["Ao nascer", "BCG", "Hepatite B nas primeiras 12-24 h"],
+    ["Regras", "Doença leve não contraindica", "Vivas: cuidado na imunossupressão grave e gestação", "Atrasada: não reiniciar esquema", "Vivas parenterais: juntas ou com 30 dias de intervalo"],
+    ["Vivas atenuadas", "BCG, tríplice viral, varicela", "Febre amarela, rotavírus, VOP"],
+    ["Eventos adversos", "Febre e dor local: comuns", "Anafilaxia: contraindica nova dose", "Notificar eventos graves"]],
+    "Confira o calendário vigente do PNI: ele muda com frequência.",
+    [["Lactente com resfriado e febre de 37,8 °C no dia da vacina:", ["Adiar 30 dias", "Vacinar", "Só oral", "Reiniciar esquema"], 1, ""]]);
+  R(2, "convulsao", "Convulsão febril", "cerebro", [
+    ["Simples", "6 meses a 5 anos", "Generalizada, menos de 15 min", "1 episódio em 24 h"],
+    ["Complexa", "Focal, mais de 15 min ou repetida em 24 h", "Investigar mais"],
+    ["Conduta", "Achar o foco da febre", "Sem EEG, sem TC na simples", "Sem anticonvulsivante contínuo", "Punção se sinais meníngeos ou menor de 12 meses sem vacinas"],
+    ["Crise em curso", "Mais de 5 min: benzodiazepínico", "Midazolam bucal/IM ou diazepam retal"]],
+    "Antitérmico não previne recorrência da convulsão febril.",
+    [["Criança de 2 anos, crise generalizada de 3 min com febre, bem depois:", ["EEG e fenobarbital", "Tratar a febre e orientar", "TC de crânio", "Internar em UTI"], 1, "Simples."]]);
+  R(3, "sifilis", "Sífilis na gestação", "gestante", [
+    ["Rastreio", "1ª consulta, 3º trimestre, parto", "Teste rápido positivo: tratar já"],
+    ["Tratamento", "Recente: benzatina 2,4 milhões UI dose única", "Tardia ou ignorada: 3 doses semanais", "Intervalo ideal 7 dias; reiniciar se passar de 9", "Alergia: dessensibilizar", "Tratar a parceria"],
+    ["Seguimento", "VDRL mensal", "Queda de 2 diluições = resposta", "Subida de 2 diluições = falha ou reinfecção"],
+    ["Recém-nascido", "VDRL do RN (periférico) e da mãe", "Mãe não tratada: hemograma, RX ossos longos, líquor", "Neurossífilis: cristalina 10 dias"]],
+    "Só a penicilina trata o feto.",
+    [["Gestante alérgica à penicilina com sífilis:", ["Azitromicina", "Dessensibilizar e penicilina", "Doxiciclina", "Ceftriaxona"], 1, ""]]);
+  R(3, "contracepcao", "Contracepção", "flor", [
+    ["Mais eficazes (LARC)", "DIU de cobre, DIU hormonal, implante", "Indicados também para adolescentes e nulíparas"],
+    ["Estrogênio contraindicado (OMS 4)", "35 anos ou mais e 15 cigarros/dia ou mais", "Enxaqueca com aura", "TEV, AVC, cardiopatia isquêmica", "Puerpério com amamentação até 6 semanas", "Câncer de mama atual"],
+    ["Só progestagênio", "Seguro em quase todos os casos", "Efeito: sangramento irregular"],
+    ["Emergência", "Levonorgestrel até 72 h (até 120 h)", "DIU de cobre até 5 dias: o mais eficaz"]],
+    "Enxaqueca com aura = nada de estrogênio.",
+    [["Mulher de 37 anos, fuma 20 cigarros/dia. Contraindicado:", ["DIU de cobre", "Pílula combinada", "Implante", "Desogestrel"], 1, ""]]);
+  R(3, "climaterio", "Climatério", "flor", [
+    ["Menopausa", "12 meses sem menstruar", "FSH alto ajuda se dúvida"],
+    ["Terapia hormonal", "Fogachos moderados a intensos", "Antes dos 60 anos ou até 10 anos da menopausa", "Com útero: estrogênio + progestagênio", "Sem útero: estrogênio isolado"],
+    ["Contraindicações", "Câncer de mama ou endométrio", "Sangramento sem diagnóstico", "TEV, AVC, coronariopatia", "Hepatopatia grave"],
+    ["Sem hormônio", "ISRS, venlafaxina, gabapentina", "Atrofia vaginal: estrogênio local"]],
+    "Útero presente = sempre proteger o endométrio com progestagênio.",
+    [["52 anos, fogachos intensos, histerectomizada:", ["Estrogênio + progestagênio", "Estrogênio isolado", "Tibolona obrigatória", "Nada"], 1, ""]]);
   DB.resumos.forEach((r, ri) => r.q.forEach((q, qi) => {
     const n = q.o.length, k = (ri * 3 + qi * 2 + r.i.length) % n; if (!k) return;
     q.o = q.o.slice(k).concat(q.o.slice(0, k)); q.c = (q.c - k + n) % n;
