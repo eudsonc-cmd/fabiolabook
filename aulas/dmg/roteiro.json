@@ -1,0 +1,22 @@
+{
+ "titulo": "Diabetes na gestação",
+ "formato": "slides",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Diabetes na gestação", "destaque": "na gestação", "topicos": ["Rastreio universal", "Diagnóstico", "Metas glicêmicas", "Tratamento", "Parto e puerpério"],
+   "fala": "Diabetes na gestação é tema frequente em obstetrícia, com números que a prova cobra exatos. Vamos ao rastreio, ao diagnóstico, às metas, ao tratamento e ao que fazer no parto e no puerpério."},
+  {"rotulo": "Rastreio", "titulo": "Para todas as gestantes", "destaque": "todas as gestantes", "topicos": ["Glicemia de jejum na primeira consulta", "TOTG 75 g entre 24 e 28 semanas", "Se a primeira consulta for depois de 20 semanas: TOTG logo", "Sem TOTG disponível: jejum entre 24 e 28 semanas"],
+   "fala": "No Brasil, o rastreio é universal. Glicemia de jejum na primeira consulta e teste de tolerância oral à glicose com setenta e cinco gramas entre vinte e quatro e vinte e oito semanas."},
+  {"rotulo": "Diagnóstico", "titulo": "Os números", "destaque": "números", "topicos": ["Jejum de 92 a 125: diabetes gestacional", "Jejum de 126 ou mais: diabetes prévio", "TOTG: jejum 92, 1 h 180, 2 h 153", "Basta um valor alterado"],
+   "fala": "Glicemia de jejum entre noventa e dois e cento e vinte e cinco é diabetes gestacional. Cento e vinte e seis ou mais é diabetes prévio. No teste de tolerância, os limites são noventa e dois em jejum, cento e oitenta em uma hora e cento e cinquenta e três em duas horas. Basta um valor alterado."},
+  {"rotulo": "Metas", "titulo": "Glicemia capilar", "destaque": "capilar", "topicos": ["Jejum abaixo de 95", "1 h depois da refeição abaixo de 140", "2 h depois da refeição abaixo de 120", "Evitar hipoglicemia"],
+   "fala": "As metas da glicemia capilar são: jejum abaixo de noventa e cinco, uma hora depois das refeições abaixo de cento e quarenta, e duas horas depois abaixo de cento e vinte."},
+  {"rotulo": "Tratamento", "titulo": "Dieta primeiro, insulina depois", "destaque": "insulina depois", "topicos": ["Orientação nutricional e atividade física", "Fora da meta em 1 a 2 semanas: insulina", "Insulina NPH, com ou sem regular", "Metformina: alternativa quando insulina não é viável", "Glibenclamida: evitar"],
+   "fala": "Comece com orientação nutricional e atividade física. Se, em uma a duas semanas, a glicemia continuar fora da meta, inicie insulina, em geral NPH, com regular se necessário. Metformina é alternativa quando a insulina não é viável."},
+  {"rotulo": "Feto", "titulo": "Complicações", "destaque": "Complicações", "topicos": ["Macrossomia e distocia de ombro", "Polidrâmnio", "Hipoglicemia neonatal", "Desconforto respiratório", "Diabetes prévio mal controlado: malformações"],
+   "fala": "As complicações fetais são macrossomia, com risco de distocia de ombro, polidrâmnio, hipoglicemia neonatal e desconforto respiratório. No diabetes prévio mal controlado no início da gestação, há aumento de malformações."},
+  {"rotulo": "Parto", "titulo": "Quando e como", "destaque": "Quando e como", "topicos": ["Controlado só com dieta: até 40 a 41 semanas", "Com insulina e bem controlado: 39 semanas", "Mal controlado: antecipar", "Peso fetal estimado muito alto: discutir cesárea", "Suspender insulina depois do parto no DMG"],
+   "fala": "Gestantes controladas só com dieta podem ir até quarenta ou quarenta e uma semanas. Com insulina e bem controladas, programa-se o parto com cerca de trinta e nove semanas; mal controladas, antes. Depois do parto, no diabetes gestacional, a insulina é suspensa."},
+  {"rotulo": "Puerpério", "titulo": "Reclassificar", "destaque": "Reclassificar", "topicos": ["TOTG 75 g de 6 a 12 semanas depois do parto", "Risco alto de diabetes tipo 2 no futuro", "Rastrear a cada 1 a 3 anos", "Aleitamento reduz o risco"],
+   "fala": "No puerpério, repita o teste de tolerância de seis a doze semanas depois do parto. Essas mulheres têm risco alto de diabetes tipo dois e devem ser rastreadas periodicamente. O aleitamento materno ajuda a reduzir esse risco."}
+ ]
+}

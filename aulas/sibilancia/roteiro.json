@@ -1,0 +1,22 @@
+{
+ "titulo": "Bronquiolite e asma na criança",
+ "formato": "slides",
+ "cenas": [
+  {"rotulo": "Aula", "titulo": "Bronquiolite e asma na criança", "destaque": "asma na criança", "topicos": ["Bronquiolite: quem é e como tratar", "O que não fazer na bronquiolite", "Crise de asma: gravidade", "Tratamento da crise", "Manutenção"],
+   "fala": "A criança que chia é tema certo em pediatria. Vamos separar a bronquiolite, que é do lactente e se trata com suporte, da asma, que tem tratamento de crise e de manutenção."},
+  {"rotulo": "Bronquiolite", "titulo": "Primeiro chiado do lactente", "destaque": "do lactente", "topicos": ["Menor de 2 anos, primeiro episódio", "Coriza seguida de tosse, taquipneia, sibilos e estertores", "Vírus sincicial respiratório é o principal", "Pico de gravidade entre o 3º e o 5º dia", "Diagnóstico clínico"],
+   "fala": "Bronquiolite é o primeiro episódio de chiado em menor de dois anos, depois de alguns dias de coriza. O vírus sincicial respiratório é o principal agente. O quadro piora até o terceiro a quinto dia. O diagnóstico é clínico, sem necessidade de exames de rotina."},
+  {"rotulo": "Bronquiolite", "titulo": "Tratamento é suporte", "destaque": "suporte", "topicos": ["Aspiração nasal e hidratação", "Oxigênio se saturação abaixo de 90 a 92%", "Internar: menor de 3 meses com risco, apneia, desconforto, recusa alimentar", "Cânula nasal de alto fluxo nos graves"],
+   "fala": "O tratamento é de suporte: aspiração nasal, hidratação e oxigênio se a saturação cair abaixo de noventa a noventa e dois por cento. Interne lactentes pequenos com fatores de risco, apneia, desconforto importante ou recusa alimentar."},
+  {"rotulo": "Bronquiolite", "titulo": "O que não fazer", "destaque": "não fazer", "topicos": ["Broncodilatador de rotina: não", "Corticoide: não", "Antibiótico: não", "Fisioterapia respiratória de rotina: não", "Prevenção: anticorpo monoclonal e vacina materna, conforme disponibilidade"],
+   "fala": "Na bronquiolite, a prova cobra o que não fazer: broncodilatador de rotina, corticoide, antibiótico e fisioterapia respiratória não trazem benefício. A prevenção hoje inclui anticorpo monoclonal para grupos de risco e vacina na gestante, conforme a disponibilidade no sistema."},
+  {"rotulo": "Asma", "titulo": "Gravidade da crise", "destaque": "da crise", "topicos": ["Fala, estado mental e esforço respiratório", "Saturação abaixo de 92%: grave", "Tórax silencioso: risco de parada", "Sonolência e cianose: iminência de parada"],
+   "fala": "Na crise de asma, avalie a fala, o estado mental, o esforço respiratório e a saturação. Saturação abaixo de noventa e dois é crise grave. Tórax silencioso, sonolência e cianose indicam risco de parada respiratória."},
+  {"rotulo": "Asma", "titulo": "Tratamento da crise", "destaque": "da crise", "topicos": ["Salbutamol com espaçador a cada 20 min na primeira hora", "Ipratrópio junto nas crises moderadas e graves", "Prednisolona 1 a 2 mg/kg por 3 a 5 dias", "Oxigênio para saturação de 94 a 98%", "Sem resposta: sulfato de magnésio EV"],
+   "fala": "Trate a crise com salbutamol pelo espaçador a cada vinte minutos na primeira hora, ipratrópio nas crises moderadas e graves, corticoide oral por três a cinco dias e oxigênio para manter saturação entre noventa e quatro e noventa e oito. Sem resposta, sulfato de magnésio na veia."},
+  {"rotulo": "Asma", "titulo": "Manutenção", "destaque": "Manutenção", "topicos": ["Corticoide inalatório em dose baixa é a base", "Técnica inalatória e espaçador a cada consulta", "Controle ambiental", "Plano de ação escrito para a família", "Reduzir etapa depois de 3 meses controlado"],
+   "fala": "Na manutenção, o corticoide inalatório em dose baixa é a base. Confira a técnica com o espaçador em toda consulta, oriente controle ambiental e entregue um plano de ação por escrito. Depois de três meses bem controlada, reduza uma etapa."},
+  {"rotulo": "Na prova", "titulo": "Sibilância de repetição", "destaque": "de repetição", "topicos": ["Índice preditivo de asma em menores de 3 anos", "Pneumonias no mesmo lobo: corpo estranho ou malformação", "Engasgo súbito com sibilo unilateral: broncoscopia", "Baixo ganho e infecções: fibrose cística"],
+   "fala": "Para fechar, na sibilância de repetição pense em diagnósticos diferenciais: pneumonias sempre no mesmo lobo sugerem corpo estranho ou malformação; engasgo súbito com sibilo de um lado só pede broncoscopia; e baixo ganho de peso com infecções de repetição, fibrose cística."}
+ ]
+}
