@@ -32,5 +32,14 @@ DB.aulas = [
     v: "aulas/ic/aula.mp4", p: "aulas/ic/index.html" },
   { i: "abdome", n: "Abdome agudo inflamatório", a: 1, tipo: "Slides narrados", dur: 130,
     d: "Apendicite, colecistite, colangite, diverticulite e pancreatite: diagnóstico e conduta.",
-    v: "aulas/abdome/aula.mp4", p: "aulas/abdome/index.html" }
+    v: "aulas/abdome/aula.mp4", p: "aulas/abdome/index.html" },
+  { i: "pac", n: "Pneumonia adquirida na comunidade", a: 0, tipo: "Slides narrados", dur: 131,
+    d: "Diagnóstico, CURB-65, antibiótico ambulatorial e no internado, pistas do agente e falha de tratamento.",
+    v: "aulas/pac/aula.mp4", p: "aulas/pac/index.html" },
+  { i: "has", n: "Hipertensão arterial", a: 0, tipo: "Slides narrados", dur: 142,
+    d: "Diagnóstico, estágios, exames iniciais, metas, escolha dos fármacos, hipertensão secundária e crises.",
+    v: "aulas/has/aula.mp4", p: "aulas/has/index.html" },
+  { i: "itu", n: "Infecção urinária", a: 0, tipo: "Slides narrados", dur: 129,
+    d: "Cistite, pielonefrite, gestante, criança, bacteriúria assintomática e ITU de repetição.",
+    v: "aulas/itu/aula.mp4", p: "aulas/itu/index.html" }
 ];
