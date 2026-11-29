@@ -475,3 +475,5 @@ textarea.in { display: block; min-height: 106px; resize: vertical; }
 .fono { display: block; width: 100%; height: 110px; }
 .fono polygon { fill: var(--ecg-ln, #6b3a4a); opacity: .85; }
 .som #cur { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--accent, #b0577a); opacity: 0; transition: opacity .2s; }
+
+.rv { margin: 12px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--chip, rgba(176, 87, 122, .08)); font-size: .88rem; line-height: 1.45; }

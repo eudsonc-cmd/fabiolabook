@@ -26,6 +26,8 @@
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
     play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+    steth: '<path d="M6 3v5a5 5 0 0 0 10 0V3M11 13v2a5 5 0 0 0 10 0v-1"/><circle cx="21" cy="12" r="2"/>',
+    wave: '<path d="M2 12h3l2-6 3 12 3-9 2 6 2-3h5"/>',
     stop: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'
@@ -44,6 +46,7 @@
     ...DB.conds.map(c => ({ key: "c:" + c.i, href: "#/conduta/" + c.i, n: c.n, sub: c.a, tag: "Conduta", hay: norm(c.n + " " + c.a + " " + c.s) })),
     ...CALCS.map(c => ({ key: "k:" + c.id, href: "#/c/" + c.id, n: c.n, sub: c.cat, tag: "Cálculo", hay: norm(c.n + " " + c.cat + " " + c.d) })),
     ...DB.aulas.map(x => ({ key: "v:" + x.i, href: "#/aula/" + x.i, n: x.n, sub: x.tipo, tag: "Aula", hay: norm(x.n + " " + x.d + " aula video") })),
+    ...DB.semio.flatMap(s => s.it.map(x => ({ key: "x:" + s.i, href: "#/semio/" + s.i, n: x.n, sub: "Exame físico · " + s.n, tag: "Semio", hay: norm(x.n + " " + s.n + " exame fisico semiologia " + x.v) }))),
     ...AUSC.list.map(x => ({ key: "s:" + x.i, href: "#/som/" + x.i, n: x.n, sub: "Ausculta · " + x.g, tag: "Som", hay: norm(x.n + " " + x.g + " ausculta som sopro") })),
     ...DB.atlas.map(x => ({ key: "r:" + x.i, href: "#/rx/" + x.i, n: x.n, sub: x.m + " · " + x.s, tag: "Imagem", hay: norm(x.n + " " + x.m + " " + x.s + " raio x radiografia tomografia ressonancia imagem") })),
     ...ECG.list.map(e => ({ key: "e:" + e.i, href: "#/ecg/" + e.i, n: e.n, sub: "Atlas de ECG", tag: "ECG", hay: norm(e.n + " ecg eletrocardiograma") }))
@@ -72,6 +75,7 @@
           ${tile("#/emerg", "bolt", "Emergência", 1)}${tile("#/bulario", "pill", "Bulário")}${tile("#/condutas", "clip", "Condutas")}
           ${tile("#/calc", "calc", "Calculadoras")}${tile("#/atlas", "ecg", "Atlas de imagens")}${tile("#/lab", "flask", "Valores de referência")}
           ${tile("#/estudo", "cap", "Questões")}${tile("#/notas", "note", "Anotações")}${tile("#/fontes", "link", "Atualização")}
+          ${tile("#/semio", "steth", "Exame físico")}${tile("#/ausculta", "wave", "Ausculta")}${tile("#/aulas", "play", "Aulas")}
         </div>
         ${sec("Favoritos", fv.length ? `<span>${fv.length}</span>` : "")}
         ${list(fv, "Toque na estrela de um fármaco, conduta ou cálculo para deixá-lo aqui.")}
@@ -222,6 +226,7 @@
         <button class="btn ghost" data-go="prov" data-n="30">Simulado só com questões de provas · 30</button>` : `<p class="note" style="margin-top:0">Cole aqui questões das provas do Enare, do PSU ou de outras bancas. Elas entram nos simulados mostrando a banca e o ano.</p>`}
       <a class="btn ghost" href="#/importar">${uq.length ? "Importar mais ou gerenciar" : "Importar questões de provas"}</a>
       ${sec("Desempenho")}<section class="card">${bars}</section>
+      ${sec("Semiologia")}${list([{ href: "#/semio", n: "Exame físico baseado em evidências", sub: DB.semio.length + " temas, com razões de verossimilhança" }])}
       ${sec("Imagens e sons")}${list([{ href: "#/atlas", n: "Atlas de imagens", sub: DB.atlas.length + " casos de radiologia e " + ECG.list.length + " traçados de ECG" }, { href: "#/ausculta", n: "Atlas de ausculta", sub: AUSC.list.length + " sons de coração, pulmão, vasos e abdome" }])}
       ${ids.length ? `<button class="btn ghost" id="rst">Zerar meu desempenho</button>` : ""}`,
       after() {
@@ -469,6 +474,25 @@
       ${noteBox("r:" + x.i)}`,
       after() { $("#tg").addEventListener("click", e => { const on = $("#fig").classList.toggle("on"); e.currentTarget.textContent = on ? "Esconder marcações" : "Mostrar marcações"; }); } };
   }
+  // ───────── Exame físico baseado em evidências
+  function semio(id) {
+    if (id) {
+      const s = DB.semio.find(x => x.i === id); if (!s) return semio();
+      return { title: s.n, back: 1, fav: "x:" + s.i, html: `
+        <header class="dh"><span class="tag">Exame físico baseado em evidências</span><h1>${s.n}</h1><p>${s.d}</p></header>
+        ${s.it.map(x => `<section class="card"><h3>${x.n}</h3>
+          <p class="note" style="margin-top:6px"><b>Como fazer.</b> ${x.como}</p>
+          <p style="margin:10px 0 0;line-height:1.55">${x.v}</p>
+          ${x.rv ? `<p class="rv">${x.rv}</p>` : ""}</section>`).join("")}
+        ${s.i === "coracao" ? `<a class="btn ghost" href="#/ausculta">${ic("wave")} Ouvir os sons no atlas de ausculta</a>` : ""}
+        <p class="note">Razões de verossimilhança aproximadas, de revisões e metanálises; variam entre estudos e populações. Use como ordem de grandeza.</p>
+        ${noteBox("x:" + s.i)}` };
+    }
+    return { title: "Exame físico", back: 1, html: `
+      <p class="note" style="margin-top:0">Semiologia baseada em evidências: como fazer cada manobra, o que ela sugere e o quanto muda a probabilidade da doença (razão de verossimilhança).</p>
+      ${list(DB.semio.map(s => ({ href: "#/semio/" + s.i, n: s.n, sub: s.it.length + " achados e manobras" })))}
+      ${sec("Ausculta")}${list([{ href: "#/ausculta", n: "Atlas de ausculta", sub: AUSC.list.length + " sons para treinar o ouvido" }])}` };
+  }
   // ───────── Atlas de ausculta (sons sintetizados no aparelho)
   function ausculta() {
     const grupos = ["Coração", "Pulmão", "Circulação", "Abdome"];
@@ -557,8 +581,8 @@
   }
 
   // ───────── Navegação
-  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, importar, ausculta, som, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
-  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", importar: "estudo", ausculta: "estudo", som: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
+  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, importar, semio, ausculta, som, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
+  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", importar: "estudo", semio: "estudo", ausculta: "estudo", som: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
   const TABS = [["", "home", "Início"], ["bulario", "pill", "Bulário"], ["condutas", "clip", "Condutas"], ["calc", "calc", "Cálculos"], ["estudo", "cap", "Estudo"]];
   let lastHash = null;
   function go() {
