@@ -1,0 +1,32 @@
+{
+ "titulo": "Dengue: classificação e hidratação",
+ "cenas": [
+  {"rotulo": "Dengue na prova", "frase": "Classificar é o que define a", "destaque": "hidratação.",
+   "cena": "Uma médica jovem num posto de saúde, olhando uma prancheta; ao fundo, janela com um mosquito pequeno e discreto voando.",
+   "fala": "Dengue cai todo ano no Enare e no PSU. E quase sempre a pergunta é a mesma: em que grupo está o paciente e como hidratar. Vamos por partes."},
+  {"rotulo": "As três fases", "frase": "O perigo começa quando a", "destaque": "febre cai.",
+   "cena": "Linha do tempo com três trechos: fase febril (termômetro), fase crítica entre o terceiro e o sétimo dia (destacada), recuperação (pessoa sorrindo).",
+   "fala": "A doença tem três fases. A febril, nos primeiros dias. A crítica, entre o terceiro e o sétimo dia, justamente quando a febre cai e o plasma extravasa. E a de recuperação. É na fase crítica que aparecem o choque e os sinais de alarme."},
+  {"rotulo": "Grupo A", "frase": "Sem alarme, sem risco:", "destaque": "casa e água.",
+   "cena": "Paciente em casa, no sofá, com uma jarra de água, um copo e um envelope de soro de reidratação.",
+   "fala": "Grupo A: sem sinais de alarme, sem sangramento e sem condição especial. Tratamento em casa, com hidratação oral de sessenta mililitros por quilo por dia no adulto, um terço disso com soro de reidratação. Retorno no dia em que a febre baixar, ou antes, se aparecer algum sinal de alarme."},
+  {"rotulo": "Grupo B", "frase": "Sangramento de pele ou", "destaque": "condição especial.",
+   "cena": "Braço com manguito de pressão e pequenas petéquias (prova do laço); ao lado, ícones simples de gestante, bebê e idoso.",
+   "fala": "Grupo B: sangramento espontâneo de pele, prova do laço positiva, ou condição especial: gestante, menor de dois anos, idoso acima de sessenta e cinco, doença crônica ou risco social. Aqui o hemograma é obrigatório, e a hidratação oral começa na própria unidade, enquanto se espera o resultado."},
+  {"rotulo": "Sinais de alarme", "frase": "Qualquer um muda o grupo para", "destaque": "C.",
+   "cena": "Cartão com ícones simples e limpos: dor na barriga, vômito, gota de sangue, pessoa tonta, fígado, gráfico subindo (hematócrito).",
+   "fala": "Os sinais de alarme: dor abdominal intensa e contínua, vômitos persistentes, acúmulo de líquidos, sangramento de mucosa, hipotensão postural, letargia ou irritabilidade, fígado aumentado e hematócrito subindo. Basta um para o paciente passar para o grupo C."},
+  {"rotulo": "Grupo C", "frase": "Soro na veia, já na", "destaque": "primeira hora.",
+   "cena": "Leito de enfermaria com paciente recebendo soro; um relógio marcando uma hora; profissional anotando.",
+   "fala": "Grupo C: sinais de alarme, sem choque. Internação e hidratação venosa com dez mililitros por quilo de cristaloide na primeira hora. Depois, reavaliar a clínica e o hematócrito. Se não melhorar, repetir a fase de expansão até três vezes."},
+  {"rotulo": "Grupo D", "frase": "Choque é", "destaque": "terapia intensiva.",
+   "cena": "Sala de emergência com monitor mostrando pressão baixa, paciente deitado, duas bolsas de soro correndo.",
+   "fala": "Grupo D: sinais de choque, sangramento grave ou disfunção de órgão. Expansão com vinte mililitros por quilo em vinte minutos, repetida até três vezes, e vaga em terapia intensiva. Sem resposta, pensar em hemorragia, sobrecarga ou necessidade de aminas."},
+  {"rotulo": "O que não fazer", "frase": "Para a dor, só dipirona ou", "destaque": "paracetamol.",
+   "cena": "Mesa com caixas de remédio genéricas: duas riscadas (anti-inflamatório e AAS) e duas com um visto (dipirona e paracetamol).",
+   "fala": "Na dengue, nada de anti-inflamatório, AAS ou corticoide: aumentam o risco de sangramento. Para febre e dor, dipirona ou paracetamol. E todo caso suspeito deve ser notificado."},
+  {"rotulo": "Para revisar", "frase": "Grupo define o", "destaque": "volume.",
+   "cena": "Quatro cartões lado a lado, A, B, C e D, com cores suaves diferentes e um resumo de uma linha cada.",
+   "fala": "Resumo. A e B: hidratação oral, com hemograma no B. C: dez mililitros por quilo na veia na primeira hora. D: vinte mililitros por quilo em vinte minutos e terapia intensiva. Agora é só treinar nas questões do FabíolaBook."}
+ ]
+}
