@@ -193,29 +193,143 @@
   // ───────── Estudo e questões
   let Q = null;
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Questões importadas pela usuária ficam só neste aparelho (localStorage "uq"), com chave "u" + id no desempenho.
+  const UQ = () => LS.g("uq", []);
+  const getQ = k => typeof k === "string" && k[0] === "u" ? UQ().find(x => "u" + x.id === k) : DB.questions[k];
+  const allKeys = () => [...DB.questions.map((q, n) => n), ...UQ().map(x => "u" + x.id)];
+  const keyOf = k => k[0] === "u" ? k : Number(k);
+  const fonte = q => q.b ? q.b + (q.y ? " " + q.y : "") : "";
   function estudo() {
-    const st = LS.g("quiz", {}), ids = Object.keys(st), okN = ids.filter(i => st[i]).length, wrong = ids.filter(i => !st[i]);
-    const bars = DB.areas.map((a, i) => { const qs = DB.questions.map((q, n) => ({ q, n })).filter(x => x.q.a === i), done = qs.filter(x => x.n in st), ok = done.filter(x => st[x.n]).length;
+    const uq = UQ(), keys = allKeys(), valid = new Set(keys.map(String));
+    const st = LS.g("quiz", {}), ids = Object.keys(st).filter(k => valid.has(k)), okN = ids.filter(i => st[i]).length, wrong = ids.filter(i => !st[i]);
+    const provas = [...new Set(uq.map(fonte))].filter(Boolean).sort();
+    const bars = DB.areas.map((a, i) => { const qs = keys.map(n => ({ q: getQ(n), n })).filter(x => x.q.a === i), done = qs.filter(x => x.n in st), ok = done.filter(x => st[x.n]).length;
       return `<div class="bar"><span>${a}</span><div class="prog"><i style="width:${done.length ? ok / done.length * 100 : 0}%"></i></div><span>${done.length ? Math.round(ok / done.length * 100) + "%" : "–"}</span></div>`; }).join("");
     return { title: "Estudo", html: `
-      <p class="note">${DB.questions.length} questões autorais no estilo PSU e Enare.</p><div class="stat"><div><b>${ids.length}</b><small>respondidas</small></div><div><b>${ids.length ? Math.round(okN / ids.length * 100) + "%" : "–"}</b><small>de acerto</small></div><div><b>${wrong.length}</b><small>para rever</small></div></div>
+      <p class="note">${DB.questions.length} questões autorais no estilo PSU e Enare${uq.length ? " e " + uq.length + " importadas de provas" : ""}.</p><div class="stat"><div><b>${ids.length}</b><small>respondidas</small></div><div><b>${ids.length ? Math.round(okN / ids.length * 100) + "%" : "–"}</b><small>de acerto</small></div><div><b>${wrong.length}</b><small>para rever</small></div></div>
       <button class="btn" data-go="all" data-n="10">Simulado rápido · 10 questões</button><div class="row2"><button class="btn ghost" data-go="all" data-n="30">30 questões</button><button class="btn ghost" data-go="all" data-n="50">50 questões</button></div>
       <a class="btn ghost" href="#/fontes">Provas oficiais anteriores do Enare e do PSU</a>
       <a class="btn ghost" href="#/aulas">Aulas em vídeo · ${DB.aulas.length}</a>
       <a class="btn ghost" href="#/flash">Flashcards · ${DB.flash.length} cartões</a>
       ${wrong.length ? `<button class="btn ghost" data-go="wrong">Rever as ${wrong.length} que errei</button>` : ""}
       ${sec("Por área")}
-      <div class="list">${DB.areas.map((a, i) => `<a class="row" href="#" data-go="${i}"><span class="t"><b>${a}</b><small>${DB.questions.filter(q => q.a === i).length} questões</small></span>${ic("back")}</a>`).join("")}</div>
+      <div class="list">${DB.areas.map((a, i) => `<a class="row" href="#" data-go="${i}"><span class="t"><b>${a}</b><small>${keys.filter(k => getQ(k).a === i).length} questões</small></span>${ic("back")}</a>`).join("")}</div>
+      ${sec("Questões de provas")}
+      ${provas.length ? `<div class="list">${provas.map(p => `<a class="row" href="#" data-go="p:${esc(p)}"><span class="t"><b>${p}</b><small>${uq.filter(x => fonte(x) === p).length} questões importadas</small></span>${ic("back")}</a>`).join("")}</div>
+        <button class="btn ghost" data-go="prov" data-n="30">Simulado só com questões de provas · 30</button>` : `<p class="note" style="margin-top:0">Cole aqui questões das provas do Enare, do PSU ou de outras bancas. Elas entram nos simulados mostrando a banca e o ano.</p>`}
+      <a class="btn ghost" href="#/importar">${uq.length ? "Importar mais ou gerenciar" : "Importar questões de provas"}</a>
       ${sec("Desempenho")}<section class="card">${bars}</section>
       ${sec("Imagens")}${list([{ href: "#/atlas", n: "Atlas de imagens", sub: DB.atlas.length + " casos de radiologia e " + ECG.list.length + " traçados de ECG" }])}
       ${ids.length ? `<button class="btn ghost" id="rst">Zerar meu desempenho</button>` : ""}`,
       after() {
         $$("[data-go]").forEach(b => b.addEventListener("click", e => {
-          e.preventDefault(); const g = b.dataset.go, all = DB.questions.map((q, n) => n);
-          let pool = g === "all" ? shuffle(all).slice(0, +(b.dataset.n || 10)) : g === "wrong" ? shuffle(wrong.map(Number)) : shuffle(all.filter(n => DB.questions[n].a === +g));
-          Q = { pool, i: 0, ok: 0, name: g === "all" ? "Simulado" : g === "wrong" ? "Revisão" : DB.areas[+g] }; location.hash = "#/quiz";
+          e.preventDefault(); const g = b.dataset.go, all = allKeys(), n = +(b.dataset.n || 10);
+          let pool, name;
+          if (g === "all") { pool = shuffle(all).slice(0, n); name = "Simulado"; }
+          else if (g === "wrong") { pool = shuffle(wrong.map(keyOf)); name = "Revisão"; }
+          else if (g === "prov") { pool = shuffle(all.filter(k => typeof k === "string")).slice(0, n); name = "Provas"; }
+          else if (g.startsWith("p:")) { const p = g.slice(2); pool = shuffle(all.filter(k => typeof k === "string" && fonte(getQ(k)) === p)); name = p; }
+          else { pool = shuffle(all.filter(k => getQ(k).a === +g)); name = DB.areas[+g]; }
+          Q = { pool, i: 0, ok: 0, name }; location.hash = "#/quiz";
         }));
         const r = $("#rst"); if (r) r.addEventListener("click", () => { if (confirm("Apagar todo o histórico de respostas?")) { LS.s("quiz", {}); go(); } });
+      } };
+  }
+  // ───────── Importar questões de provas (texto colado; fica só no aparelho)
+  const AREA_ALIAS = { "clinica medica": 0, "clinica": 0, "cm": 0, "cirurgia": 1, "cirurgia geral": 1, "pediatria": 2, "ped": 2,
+    "ginecologia e obstetricia": 3, "ginecologia": 3, "obstetricia": 3, "go": 3, "preventiva": 4, "medicina preventiva": 4, "medicina preventiva e social": 4, "saude coletiva": 4, "mfc": 4, "medicina de familia e comunidade": 4 };
+  function parseProvas(txt, def) {
+    const out = [], erros = []; let ctx = { ...def }, cur = null, campo = null, gabs = {};
+    const fecha = () => { if (cur) { out.push(cur); cur = null; } campo = null; };
+    const linhas = txt.replace(/\r/g, "").split("\n");
+    for (let raw of linhas) {
+      const l = raw.trim(); if (!l) { if (campo === "e") campo = null; continue; }
+      let m;
+      if ((m = l.match(/^banca\s*:\s*(.+)$/i))) { fecha(); ctx.b = m[1].trim(); continue; }
+      if ((m = l.match(/^ano\s*:\s*(\d{4})/i))) { fecha(); ctx.y = m[1]; continue; }
+      if ((m = l.match(/^(?:á|a)rea\s*:\s*(.+)$/i))) { fecha(); const k = AREA_ALIAS[norm(m[1]).trim()]; if (k === undefined) erros.push("Área não reconhecida: " + m[1]); else ctx.a = k; continue; }
+      if ((m = l.match(/^gabaritos?\s*:?\s*(.*)$/i)) && (!m[1] || /\d+\s*[-–:.)]?\s*[A-Ea-e]\b.*\d+\s*[-–:.)]?\s*[A-Ea-e]\b/.test(m[1]))) {
+        fecha(); campo = "gab"; if (m[1]) for (const g of m[1].matchAll(/(\d+)\s*[-–:.)]?\s*([A-Ea-e])\b/g)) gabs[g[1]] = g[2].toUpperCase(); continue; }
+      if (campo === "gab" && /^\d+\s*[-–:.)]?\s*[A-Ea-e]\b/.test(l)) { for (const g of l.matchAll(/(\d+)\s*[-–:.)]?\s*([A-Ea-e])\b/g)) gabs[g[1]] = g[2].toUpperCase(); continue; }
+      if ((m = l.match(/^(?:quest(?:ã|a)o\s*)?(\d{1,3})\s*[).:–-]\s*(.*)$/i)) && campo !== "e") { fecha(); cur = { n: m[1], q: m[2], o: [], b: ctx.b, y: ctx.y, a: ctx.a }; campo = "q"; continue; }
+      if (cur && (m = l.match(/^\(?([A-Ea-e])\s*[).:–-]\s*(.+)$/))) { const k = "ABCDE".indexOf(m[1].toUpperCase()); if (k === cur.o.length) { cur.o.push(m[2]); campo = "o"; continue; } }
+      if (cur && (m = l.match(/^(?:gabarito|resposta|correta)\s*:\s*\(?([A-Ea-e])\b/i))) { cur.g = m[1].toUpperCase(); campo = null; continue; }
+      if (cur && (m = l.match(/^(?:coment(?:á|a)rio|explica(?:ç|c)(?:ã|a)o)\s*:\s*(.*)$/i))) { cur.e = m[1]; campo = "e"; continue; }
+      if (cur && (m = l.match(/^tema\s*:\s*(.+)$/i))) { cur.t = m[1]; continue; }
+      if (cur && campo === "q") { cur.q += "\n" + l; continue; }
+      if (cur && campo === "o") { cur.o[cur.o.length - 1] += " " + l; continue; }
+      if (cur && campo === "e") { cur.e += " " + l; continue; }
+    }
+    fecha();
+    const ok = [];
+    out.forEach(x => {
+      const g = x.g || gabs[x.n], nome = (x.b || "Sem banca") + (x.y ? " " + x.y : "") + ", questão " + x.n;
+      if (x.o.length < 2) return erros.push(nome + ": não encontrei as alternativas (use A) B) C) D) no começo da linha).");
+      if (!g) return erros.push(nome + ": sem gabarito (anulada?). Não importei.");
+      const c = "ABCDE".indexOf(g); if (c >= x.o.length) return erros.push(nome + ": gabarito " + g + " não existe entre as alternativas.");
+      if (!x.b || !x.y) return erros.push(nome + ": falta a banca ou o ano.");
+      if (x.a === undefined) return erros.push(nome + ": falta a área.");
+      ok.push({ q: x.q.trim(), o: x.o, c, a: x.a, b: x.b, y: x.y, e: (x.e || "").trim(), t: x.t || "", n: x.n });
+    });
+    return { ok, erros };
+  }
+  const EXEMPLO = "Banca: Enare\nAno: 2024\nÁrea: Clínica médica\n\n1. Enunciado da questão, pode ocupar\nvárias linhas.\nA) primeira alternativa\nB) segunda alternativa\nC) terceira alternativa\nD) quarta alternativa\nGabarito: C\nComentário: opcional.\n\n2. Próxima questão...\nA) ...\nB) ...\nC) ...\nD) ...\nGabarito: A";
+  function importar() {
+    const uq = UQ(), grupos = [...new Set(uq.map(fonte))].sort();
+    return { title: "Importar questões", back: 1, html: `
+      <p class="note" style="margin-top:0">Cole o texto das questões de uma prova (copiado do PDF oficial, por exemplo). Elas ficam guardadas só neste aparelho e entram nos simulados com a banca e o ano.</p>
+      <section class="card">
+        <div class="row2" style="margin:0 0 10px"><label class="field"><span>Banca</span><input id="ib" placeholder="Enare, PSU-MG…"></label><label class="field"><span>Ano</span><input id="iy" inputmode="numeric" maxlength="4" placeholder="2024"></label></div>
+        <label class="field"><span>Área (se o texto não disser)</span><select id="ia"><option value="">Escolha</option>${DB.areas.map((x, i) => `<option value="${i}">${x}</option>`).join("")}</select></label>
+        <label class="field"><span>Questões</span><textarea id="it" rows="12" placeholder="${esc(EXEMPLO)}" style="width:100%;font:inherit;font-size:.9rem;line-height:1.45"></textarea></label>
+        <button class="btn" id="iprev">Conferir</button>
+        <div id="ires"></div>
+      </section>
+      <details class="card"><summary><b>Como escrever</b></summary>
+        <p class="note">Cada questão começa com o número (1. ou 1) ou Questão 1). As alternativas começam com A) B) C) D) e, se houver, E). O gabarito pode vir depois de cada questão (Gabarito: C) ou todo no fim, numa linha como Gabarito: 1-C 2-A 3-D. Dá para colar várias áreas de uma vez escrevendo Área: Pediatria antes das questões de pediatria. Questões com imagem perdem a figura; anuladas sem gabarito ficam de fora.</p>
+        <pre style="white-space:pre-wrap;font-size:.8rem;line-height:1.45;margin:10px 0 0">${esc(EXEMPLO)}</pre>
+      </details>
+      ${sec("Importadas", `<span>${uq.length}</span>`)}
+      ${grupos.length ? `<div class="list">${grupos.map(g => `<div class="row"><span class="t"><b>${esc(g)}</b><small>${uq.filter(x => fonte(x) === g).length} questões</small></span><button class="mini" data-delg="${esc(g)}">Apagar</button></div>`).join("")}</div>` : `<p class="empty">Nenhuma questão importada ainda.</p>`}
+      ${sec("Cópia de segurança")}
+      <p class="note" style="margin-top:0">Limpar os dados do navegador ou trocar de celular apaga as questões importadas. Salve uma cópia de vez em quando.</p>
+      <div class="row2"><button class="btn ghost" id="iexp" ${uq.length ? "" : "disabled"}>Salvar cópia</button><label class="btn ghost">Restaurar cópia<input id="iimp" type="file" accept="application/json,.json" hidden></label></div>`,
+      after() {
+        let lido = null;
+        const prev = () => {
+          const def = { b: $("#ib").value.trim() || undefined, y: $("#iy").value.trim() || undefined, a: $("#ia").value === "" ? undefined : +$("#ia").value };
+          lido = parseProvas($("#it").value, def);
+          const { ok, erros } = lido, porArea = DB.areas.map((x, i) => [x, ok.filter(q => q.a === i).length]).filter(x => x[1]);
+          $("#ires").innerHTML = `<div class="result ${ok.length ? (erros.length ? "warn" : "ok") : "bad"}" style="margin-top:14px"><div class="v">${ok.length} ${ok.length === 1 ? "questão pronta" : "questões prontas"}</div><div class="x">${porArea.map(x => x[0] + ": " + x[1]).join(" · ") || "Nada reconhecido ainda."}</div></div>
+            ${erros.length ? `<section class="card alert"><h3>${erros.length} ${erros.length === 1 ? "ponto" : "pontos"} para ver</h3>${ul(erros.slice(0, 20).map(esc))}${erros.length > 20 ? `<p class="note">E mais ${erros.length - 20}.</p>` : ""}</section>` : ""}
+            ${ok.length ? `<p class="note">Primeira: ${esc(ok[0].q.slice(0, 140))}${ok[0].q.length > 140 ? "…" : ""} (resposta ${"ABCDE"[ok[0].c]})</p><button class="btn" id="isave">Guardar ${ok.length} ${ok.length === 1 ? "questão" : "questões"}</button>` : ""}`;
+          const s = $("#isave"); if (s) s.addEventListener("click", () => {
+            const cur = UQ(), sig = q => fonte(q) + "|" + q.q.slice(0, 80), have = new Set(cur.map(sig)); let id = cur.reduce((m, x) => Math.max(m, x.id), 0), novas = 0;
+            lido.ok.forEach(q => { if (have.has(sig(q))) return; cur.push({ ...q, id: ++id }); novas++; });
+            try { LS.s("uq", cur); toast(novas + (novas === 1 ? " questão guardada" : " questões guardadas") + (novas < lido.ok.length ? " (repetidas ignoradas)" : "")); go(); }
+            catch (err) { toast("Sem espaço no aparelho para guardar"); }
+          });
+        };
+        $("#iprev").addEventListener("click", prev);
+        $$("[data-delg]").forEach(b => b.addEventListener("click", () => {
+          const g = b.dataset.delg; if (!confirm("Apagar todas as questões de " + g + "? O desempenho delas também some.")) return;
+          const cur = UQ(), fora = cur.filter(x => fonte(x) === g).map(x => "u" + x.id), st = LS.g("quiz", {});
+          fora.forEach(k => delete st[k]); LS.s("quiz", st); LS.s("uq", cur.filter(x => fonte(x) !== g)); go();
+        }));
+        $("#iexp").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify({ app: "FabíolaBook", tipo: "questoes", data: new Date().toISOString(), questoes: UQ() })], { type: "application/json" });
+          const u = URL.createObjectURL(blob), l = document.createElement("a"); l.href = u; l.download = "fabiolabook-questoes-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+        });
+        $("#iimp").addEventListener("change", async e => {
+          const f = e.target.files[0]; if (!f) return;
+          try {
+            const d = JSON.parse(await f.text()), qs = (d.questoes || []).filter(q => q && typeof q.q === "string" && Array.isArray(q.o) && q.o.length >= 2 && Number.isInteger(q.c) && q.c < q.o.length && Number.isInteger(q.a) && q.a >= 0 && q.a < DB.areas.length && q.b);
+            const cur = UQ(), sig = q => fonte(q) + "|" + q.q.slice(0, 80), have = new Set(cur.map(sig)); let id = cur.reduce((m, x) => Math.max(m, x.id), 0), n = 0;
+            qs.forEach(q => { if (have.has(sig(q))) return; cur.push({ q: q.q, o: q.o.map(String), c: q.c, a: q.a, b: String(q.b), y: String(q.y || ""), e: String(q.e || ""), t: String(q.t || ""), n: String(q.n || ""), id: ++id }); n++; });
+            LS.s("uq", cur); toast(n + " questões restauradas"); go();
+          } catch (err) { toast("Arquivo inválido"); }
+          e.target.value = "";
+        });
       } };
   }
   // ───────── Aulas em vídeo
@@ -286,12 +400,12 @@
       return { title: Q.name, back: 1, html: `<div class="result ${p >= 70 ? "ok" : p >= 50 ? "warn" : "bad"}"><div class="v">${Q.ok} de ${Q.pool.length}</div><div class="x">${p}% de acerto${p >= 70 ? ". Muito bem." : ". As que você errou ficam guardadas para revisão."}</div></div>
         <a class="btn" href="#/estudo">Voltar ao estudo</a>` };
     }
-    const n = Q.pool[Q.i], q = DB.questions[n], ord = shuffle([0, 1, 2, 3].slice(0, q.o.length)), cc = ord.indexOf(q.c);
+    const n = Q.pool[Q.i], q = getQ(n); if (!q) { Q.i++; return quiz(); } const ord = shuffle(q.o.map((x, k) => k)), cc = ord.indexOf(q.c);
     return { title: Q.name, back: 1, html: `
       <div class="prog"><i style="width:${Q.i / Q.pool.length * 100}%"></i></div>
-      <p class="eyebrow" style="margin-top:14px">Questão ${Q.i + 1} de ${Q.pool.length} · ${DB.areas[q.a]}${q.t ? " · " + q.t : ""}</p>
-      <p class="q">${q.q}</p>
-      <div id="opts">${ord.map((k, i) => `<button class="opt" data-i="${i}"><i>${"ABCDE"[i]}</i><span>${q.o[k]}</span></button>`).join("")}</div>
+      <p class="eyebrow" style="margin-top:14px">Questão ${Q.i + 1} de ${Q.pool.length} · ${q.b ? esc(fonte(q)) + " · " : ""}${DB.areas[q.a]}${q.t ? " · " + q.t : ""}</p>
+      <p class="q">${q.b ? esc(q.q).replace(/\n/g, "<br>") : q.q}</p>
+      <div id="opts">${ord.map((k, i) => `<button class="opt" data-i="${i}"><i>${"ABCDE"[i]}</i><span>${q.b ? esc(q.o[k]) : q.o[k]}</span></button>`).join("")}</div>
       <div id="exp"></div>`,
       after() {
         $("#opts").addEventListener("click", e => {
@@ -300,7 +414,7 @@
           $$(".opt").forEach((o, k) => { o.disabled = true; if (k === cc) o.classList.add("good"); else if (k === i) o.classList.add("wrong"); });
           if (right) Q.ok++;
           const st = LS.g("quiz", {}); st[n] = right; LS.s("quiz", st);
-          $("#exp").innerHTML = `<section class="card ${right ? "" : "alert"}"><h3>${right ? "Correto" : "Resposta: " + "ABCDE"[cc]}</h3><p>${q.e}</p></section><button class="btn" id="nx">${Q.i + 1 < Q.pool.length ? "Próxima" : "Ver resultado"}</button>`;
+          $("#exp").innerHTML = `<section class="card ${right ? "" : "alert"}"><h3>${right ? "Correto" : "Resposta: " + "ABCDE"[cc]}</h3>${q.e ? `<p>${q.b ? esc(q.e) : q.e}</p>` : q.b ? `<p class="note" style="margin:0">Gabarito ${esc(fonte(q))}. Sem comentário importado.</p>` : ""}</section><button class="btn" id="nx">${Q.i + 1 < Q.pool.length ? "Próxima" : "Ver resultado"}</button>`;
           $("#nx").addEventListener("click", () => { Q.i++; go(); }); $("#nx").scrollIntoView({ block: "nearest", behavior: "smooth" });
         });
       } };
@@ -409,8 +523,8 @@
   }
 
   // ───────── Navegação
-  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
-  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
+  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, importar, flash, fc, aulas, aula, atlas, rx, ecg, emerg, lab, notas, fontes };
+  const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo", importar: "estudo", flash: "estudo", fc: "estudo", aulas: "estudo", aula: "estudo" };
   const TABS = [["", "home", "Início"], ["bulario", "pill", "Bulário"], ["condutas", "clip", "Condutas"], ["calc", "calc", "Cálculos"], ["estudo", "cap", "Estudo"]];
   let lastHash = null;
   function go() {
