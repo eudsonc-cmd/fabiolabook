@@ -41,6 +41,7 @@
     ...DB.drugs.map(d => ({ key: "d:" + d.i, href: "#/bula/" + d.i, n: d.n, sub: d.c.split(" · ")[1], tag: "Fármaco", hay: norm(d.n + " " + d.c) })),
     ...DB.conds.map(c => ({ key: "c:" + c.i, href: "#/conduta/" + c.i, n: c.n, sub: c.a, tag: "Conduta", hay: norm(c.n + " " + c.a + " " + c.s) })),
     ...CALCS.map(c => ({ key: "k:" + c.id, href: "#/c/" + c.id, n: c.n, sub: c.cat, tag: "Cálculo", hay: norm(c.n + " " + c.cat + " " + c.d) })),
+    ...DB.atlas.map(x => ({ key: "r:" + x.i, href: "#/rx/" + x.i, n: x.n, sub: x.m + " · " + x.s, tag: "Imagem", hay: norm(x.n + " " + x.m + " " + x.s + " raio x radiografia tomografia ressonancia imagem") })),
     ...ECG.list.map(e => ({ key: "e:" + e.i, href: "#/ecg/" + e.i, n: e.n, sub: "Atlas de ECG", tag: "ECG", hay: norm(e.n + " ecg eletrocardiograma") }))
   ];
   const row = x => `<a class="row" href="${x.href}"><span class="t"><b>${x.n}</b>${x.sub ? `<small>${x.sub}</small>` : ""}</span>${x.tag ? `<span class="k">${x.tag}</span>` : ic("back")}</a>`;
@@ -202,7 +203,7 @@
       ${sec("Por área")}
       <div class="list">${DB.areas.map((a, i) => `<a class="row" href="#" data-go="${i}"><span class="t"><b>${a}</b><small>${DB.questions.filter(q => q.a === i).length} questões</small></span>${ic("back")}</a>`).join("")}</div>
       ${sec("Desempenho")}<section class="card">${bars}</section>
-      ${sec("Imagens")}${list([{ href: "#/atlas", n: "Atlas de ECG", sub: ECG.list.length + " traçados com critérios e conduta" }])}
+      ${sec("Imagens")}${list([{ href: "#/atlas", n: "Atlas de imagens", sub: DB.atlas.length + " casos de radiologia e " + ECG.list.length + " traçados de ECG" }])}
       ${ids.length ? `<button class="btn ghost" id="rst">Zerar meu desempenho</button>` : ""}`,
       after() {
         $$("[data-go]").forEach(b => b.addEventListener("click", e => {
@@ -245,13 +246,16 @@
   const tx = async (mode, fn) => { const d = await idb(); return new Promise((res, rej) => { const q = fn(d.transaction("img", mode).objectStore("img")); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); };
   function atlas() {
     return { title: "Atlas de imagens", back: 1, html: `
+      ${sec("Radiologia", `<span>${DB.atlas.length} casos</span>`)}
+      ${["Tórax", "Abdome", "Crânio", "Ortopedia"].map(s => { const it = DB.atlas.filter(x => x.s === s); return it.length ? `<p class="eyebrow" style="margin:18px 0 8px">${s}</p><div class="rxg">${it.map(x => `<a class="rxc" href="#/rx/${x.i}"><img src="img/atlas/${x.img}" alt="" loading="lazy"><b>${x.n}</b><small>${x.m}</small></a>`).join("")}</div>` : ""; }).join("")}
+      <p class="note">Imagens reais com licença aberta do Wikimedia Commons, com autoria e licença em cada caso.</p>
       ${sec("Minhas imagens")}
       <div id="pics" class="pics"></div>
       <label class="btn ghost">Adicionar foto ou imagem<input id="add" type="file" accept="image/*" hidden></label>
       <p class="note">Guarde aqui radiografias, lesões, traçados e esquemas que quiser rever. As imagens ficam só neste aparelho. Não fotografe nome, rosto ou qualquer dado que identifique o paciente.</p>
       ${sec("Eletrocardiograma", `<span>${ECG.list.length} padrões</span>`)}
       ${ECG.list.map(e => `<a class="ecard" href="#/ecg/${e.i}">${ECG.svg(e.i)}<b>${e.n}</b></a>`).join("")}
-      <p class="note">Os traçados são esquemas desenhados para o estudo dos padrões. Para radiologia e dermatologia com imagens reais, veja os atlas abertos em Atualização.</p>
+      <p class="note">Os traçados são esquemas desenhados para o estudo dos padrões. Para mais casos de radiologia e dermatologia, veja os atlas abertos em Atualização.</p>
       <a class="btn ghost" href="#/fontes">${ic("link")} Atlas abertos na internet</a>`,
       after() {
         const draw = async () => {
@@ -268,6 +272,20 @@
           e.target.value = "";
         });
       } };
+  }
+  function rx(id) {
+    const x = byId(DB.atlas, id); if (!x) return atlas();
+    const pins = x.k.map((k, i) => `<span class="pin" style="left:${k.x * 100}%;top:${k.y * 100}%">${i + 1}</span>`).join("");
+    return { title: x.n, back: 1, fav: "r:" + x.i, html: `
+      <header class="dh"><span class="tag">${x.m} · ${x.s}</span><h1>${x.n}</h1></header>
+      <figure class="rxf on" id="fig"><img src="img/atlas/${x.img}" alt="${esc(x.n)}">${pins}</figure>
+      <button class="btn ghost" id="tg">Esconder marcações</button>
+      ${card("Achados", `<ol class="ach">${x.k.map(k => `<li>${k.t}</li>`).join("")}</ol>`)}
+      <p class="note">${x.d}</p>
+      ${card("Para a prova", ul(x.p))}
+      <p class="note">Imagem: ${x.c[0]}, licença ${x.c[1]}. <a href="${x.c[2]}" target="_blank" rel="noopener">Ver original</a>. Marcações numeradas do FabíolaBook.</p>
+      ${noteBox("r:" + x.i)}`,
+      after() { $("#tg").addEventListener("click", e => { const on = $("#fig").classList.toggle("on"); e.currentTarget.textContent = on ? "Esconder marcações" : "Mostrar marcações"; }); } };
   }
   function ecg(id) {
     const e = byId(ECG.list, id); if (!e) return atlas();
@@ -326,7 +344,7 @@
   }
 
   // ───────── Navegação
-  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, atlas, ecg, emerg, lab, notas, fontes };
+  const R = { "": home, bulario, bula, condutas, conduta, calc: calcs, c: calcOne, estudo, quiz, atlas, rx, ecg, emerg, lab, notas, fontes };
   const TAB = { "": "", bulario: "bulario", bula: "bulario", condutas: "condutas", conduta: "condutas", calc: "calc", c: "calc", estudo: "estudo", quiz: "estudo" };
   const TABS = [["", "home", "Início"], ["bulario", "pill", "Bulário"], ["condutas", "clip", "Condutas"], ["calc", "calc", "Cálculos"], ["estudo", "cap", "Estudo"]];
   let lastHash = null;
