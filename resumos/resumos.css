@@ -300,3 +300,12 @@ footer i { color: #9c365c; }
   }
   .respostas { padding: 0; }
 }
+
+/* Barra para trocar de resumo em tela cheia */
+.navega { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255, 252, 253, .94); box-shadow: 0 6px 22px rgba(120, 40, 70, .18); font: 600 13px/1 system-ui, sans-serif; color: #7a3553; z-index: 10; }
+.navega span { min-width: 64px; text-align: center; }
+.navega button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: #f6e3ea; color: #7a3553; font-size: 22px; line-height: 1; cursor: pointer; }
+.navega button:disabled { opacity: .35; cursor: default; }
+@media print { .navega { display: none; } }
+body:has(.navega) { padding-bottom: 76px; }
+@media print { body:has(.navega) { padding-bottom: 0; } }

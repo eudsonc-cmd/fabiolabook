@@ -119,6 +119,26 @@
     const resumo = resumos.find(item => item.i === params.get('id'));
     raiz.innerHTML = resumo ? assunto(resumo, assuntosDaArea(resumo.a).indexOf(resumo), false) : indice('Assunto não encontrado.');
     if (resumo) document.title = `${resumo.t} · FabíolaBook`;
+    // Em tela cheia (fora do app), arrastar para o lado troca de resumo dentro da mesma área.
+    // Dentro do app (iframe) quem cuida do gesto é o próprio app.
+    if (resumo && window.top === window) {
+      const irmaos = assuntosDaArea(resumo.a), k = irmaos.indexOf(resumo), ant = irmaos[k - 1], prox = irmaos[k + 1];
+      const vai = item => { if (item) location.replace(`?id=${encodeURIComponent(item.i)}`); };
+      const barra = document.createElement('nav');
+      barra.className = 'navega'; barra.setAttribute('aria-label', 'Trocar de resumo');
+      barra.innerHTML = `<button type="button" ${ant ? '' : 'disabled'} aria-label="Resumo anterior">‹</button><span>${k + 1} de ${irmaos.length}</span><button type="button" ${prox ? '' : 'disabled'} aria-label="Próximo resumo">›</button>`;
+      const [b1, b2] = barra.querySelectorAll('button');
+      b1.addEventListener('click', () => vai(ant)); b2.addEventListener('click', () => vai(prox));
+      document.body.append(barra);
+      document.documentElement.style.touchAction = 'pan-y pinch-zoom';
+      let x0 = null, y0 = 0;
+      document.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+      document.addEventListener('touchcancel', () => { x0 = null; }, { passive: true });
+      document.addEventListener('touchend', e => {
+        if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) vai(dx < 0 ? prox : ant);
+      }, { passive: true });
+    }
   } else if (params.has('a')) {
     const a = areas.findIndex((_, index) => String(index) === params.get('a'));
     if (a < 0) {
