@@ -221,6 +221,7 @@
     return { title: "Estudo", html: `
       <p class="note">${DB.questions.length} questões autorais no estilo PSU e Enare${uq.length ? " e " + uq.length + " importadas de provas" : ""}.</p><div class="stat"><div><b>${ids.length}</b><small>respondidas</small></div><div><b>${ids.length ? Math.round(okN / ids.length * 100) + "%" : "–"}</b><small>de acerto</small></div><div><b>${wrong.length}</b><small>para rever</small></div></div>
       <button class="btn" data-go="all" data-n="10">Simulado rápido · 10 questões</button><div class="row2"><button class="btn ghost" data-go="all" data-n="30">30 questões</button><button class="btn ghost" data-go="all" data-n="50">50 questões</button></div>
+      <button class="btn ghost" data-go="casos" data-n="20">Casos clínicos · ${DB.questions.filter(q => q.cc).length} questões</button>
       <a class="btn ghost" href="#/fontes">Provas oficiais anteriores do Enare e do PSU</a>
       <a class="btn ghost" href="#/semestre">${esc(DB.semestre.nome)}</a>
       <a class="btn ghost" href="#/resumos">Resumos de uma página · ${DB.resumos.length}</a>
@@ -242,6 +243,7 @@
           e.preventDefault(); const g = b.dataset.go, all = allKeys(), n = +(b.dataset.n || 10);
           let pool, name;
           if (g === "all") { pool = shuffle(all).slice(0, n); name = "Simulado"; }
+          else if (g === "casos") { pool = shuffle(all.filter(k => getQ(k).cc)).slice(0, n); name = "Casos clínicos"; }
           else if (g === "wrong") { pool = shuffle(wrong.map(keyOf)); name = "Revisão"; }
           else if (g === "prov") { pool = shuffle(all.filter(k => typeof k === "string" && k[0] === "u")).slice(0, n); name = "Provas"; }
           else if (g.startsWith("p:")) { const p = g.slice(2); pool = shuffle(all.filter(k => typeof k === "string" && k[0] === "u" && fonte(getQ(k)) === p)); name = p; }
