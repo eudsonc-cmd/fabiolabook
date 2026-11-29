@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atendimento inicial ao trauma · FabíolaBook</title>
+<link rel="stylesheet" href="../_comum/fonts/fonts.css">
+<script>document.documentElement.classList.toggle('video', new URLSearchParams(location.search).get('video') === '1');</script>
+<style>
+  :root { color-scheme: light; --tinta: #253d4c; --verde: #337a71; --ocre: #93602b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #dae7e1; color: var(--tinta); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .interface { height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 10px; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
+  .visor { width: 100%; height: 100%; display: grid; place-items: center; min-height: 0; }
+  .moldura { position: relative; overflow: hidden; border-radius: 20px; box-shadow: 0 14px 48px #244a3b24; }
+  .palco { position: absolute; inset: 0 auto auto 0; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; transform-origin: top left; background: #e1edf0; }
+  .video, .video body, .video .interface, .video .visor, .video .moldura { width: 1080px; height: 1920px; margin: 0; padding: 0; overflow: hidden; display: block; border-radius: 0; box-shadow: none; }
+  .video .controles, .controles[hidden] { display: none; }
+  .cena { position: absolute; inset: 0; visibility: hidden; }
+  .cena svg { display: block; width: 100%; height: 100%; }
+  .marca { position: absolute; top: 102px; left: 92px; right: 92px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .19em; font-size: 22px; font-weight: 700; color: #345e5e; text-transform: uppercase; }
+  .marca span:first-child { display: flex; align-items: center; gap: 18px; }
+  .marca i { width: 19px; height: 19px; display: inline-block; border: 2px solid #427f74; border-radius: 6px 50% 50% 50%; transform: rotate(45deg); }
+  .cartao { position: absolute; top: 1264px; left: 74px; right: 74px; height: 490px; border-radius: 60px; background: #fffefa; box-shadow: 0 22px 65px #294e4820; padding: 55px 64px 48px; text-align: center; }
+  .traco { display: block; width: 68px; height: 6px; margin: 0 auto 26px; background: #77b6a7; border-radius: 10px; }
+  .rotulo { margin: 0 0 22px; text-transform: uppercase; letter-spacing: .23em; font-size: 25px; font-weight: 700; color: var(--verde); }
+  .frase { margin: 0; font: 600 91px/.91 'Cormorant Garamond', Georgia, serif; letter-spacing: -.035em; }
+  .frase em { display: block; margin-top: 8px; font-weight: 600; color: var(--ocre); }
+  .capitulos { position: absolute; top: 1821px; left: 92px; right: 92px; display: flex; gap: 11px; justify-content: center; }
+  .capitulos span { width: 38px; height: 5px; border-radius: 6px; background: #507e6c32; }
+  .capitulos .atual { width: 57px; background: #508879; }
+  .controles { width: min(100%, 490px); display: flex; gap: 12px; align-items: center; background: #fffefa; padding: 5px 14px 5px 5px; border-radius: 32px; }
+  button { cursor: pointer; flex: 0 0 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: #337a71; }
+  button svg { width: 18px; height: 18px; fill: currentColor; }
+  button[data-ativo="true"] .tocar, button[data-ativo="false"] .pausar { display: none; }
+  input { flex: 1; min-width: 0; accent-color: #337a71; cursor: pointer; }
+  output { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .aviso { position: absolute; z-index: 2; bottom: 68px; background: #fffefa; padding: 8px 16px; border-radius: 12px; }
+  .aviso:empty { display: none; }
+</style>
+</head>
+<body>
+<main class="interface" aria-label="Aula animada sobre atendimento inicial ao trauma">
+  <div class="visor"><div class="moldura"><div class="palco"></div></div></div>
+  <div class="controles" hidden>
+    <button type="button" data-ativo="false" aria-label="Reproduzir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tocar" d="M8 4v16l13-8z"/><path class="pausar" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+    </button>
+    <input type="range" aria-label="Progresso da aula" min="0" value="0" step="0.001">
+    <output aria-hidden="true">0:00</output>
+  </div>
+  <div class="aviso" role="status"></div>
+</main>
+<!-- Textos do roteiro para abertura direta pelo sistema de arquivos. -->
+<script type="application/json" id="roteiro-local">
+[
+  {
+    "rotulo": "Trauma na prova",
+    "frase": "Trate primeiro o que",
+    "destaque": "mata primeiro.",
+    "cena": "Entrada de um pronto-socorro com uma ambulância simpática chegando e uma equipe pequena aguardando com a maca, cena calma e organizada, sem sangue.",
+    "fala": "No atendimento ao politraumatizado, a regra é tratar primeiro o que mata primeiro. A sequência é X, A, B, C, D, E. Vamos letra por letra."
+  },
+  {
+    "rotulo": "X",
+    "frase": "Sangramento grave vem",
+    "destaque": "antes de tudo.",
+    "cena": "Um torniquete moderno e uma compressa sobre um braço estilizado, sem sangue visível, com mãos enluvadas.",
+    "fala": "X é a hemorragia externa exsanguinante. Antes mesmo da via aérea, controle o sangramento grave com compressão direta e, nos membros, com torniquete."
+  },
+  {
+    "rotulo": "A",
+    "frase": "Via aérea com a coluna",
+    "destaque": "protegida.",
+    "cena": "Paciente deitado com colar cervical, profissional segurando a cabeça com as duas mãos e uma máscara de oxigênio ao lado.",
+    "fala": "A é via aérea com proteção da coluna cervical. Fale com o paciente: se ele responde bem, a via aérea está pérvia. Com Glasgow de oito ou menos, a via aérea definitiva, em geral a intubação, está indicada."
+  },
+  {
+    "rotulo": "B",
+    "frase": "Pneumotórax hipertensivo é",
+    "destaque": "clínico.",
+    "cena": "Tórax estilizado com dois pulmões, um deles menor, e uma agulha de descompressão posicionada na lateral do tórax.",
+    "fala": "B é ventilação. Procure as lesões que matam rápido: pneumotórax hipertensivo, aberto, hemotórax maciço e tórax instável. O pneumotórax hipertensivo é diagnóstico clínico: descomprima com agulha no quinto espaço intercostal, na linha axilar média, antes de qualquer exame."
+  },
+  {
+    "rotulo": "C",
+    "frase": "Hipotensão no trauma é",
+    "destaque": "hemorragia.",
+    "cena": "Dois acessos venosos no braço do paciente, bolsas de sangue e de plasma num suporte, e um aparelho de ultrassom portátil ao lado.",
+    "fala": "C é circulação. Hipotensão no trauma é hemorragia até prova em contrário. Dois acessos calibrosos, até um litro de cristaloide e, se continuar instável, sangue precoce. Ácido tranexâmico em até três horas. O FAST procura sangue no abdome e no pericárdio."
+  },
+  {
+    "rotulo": "D e E",
+    "frase": "Glasgow, pupilas e",
+    "destaque": "aquecer.",
+    "cena": "Lanterna pequena examinando as pupilas do paciente, e um cobertor térmico prateado sendo colocado sobre ele.",
+    "fala": "D é a avaliação neurológica: Glasgow, pupilas e sinais de lateralização. E é exposição: despir o paciente para examinar todo o corpo e, logo em seguida, aquecer. Hipotermia piora a coagulação e aumenta a mortalidade."
+  },
+  {
+    "rotulo": "Para revisar",
+    "frase": "Volte ao A sempre que",
+    "destaque": "piorar.",
+    "cena": "Seis cartões em fileira com as letras X, A, B, C, D e E em cores suaves, com uma seta curva voltando ao início.",
+    "fala": "Resumindo: X, sangramento; A, via aérea e coluna; B, ventilação; C, circulação; D, neurológico; E, exposição. Se o paciente piorar em qualquer momento, recomece pelo A."
+  }
+]
+</script>
+<script src="../_comum/gsap.min.js"></script>
+<script src="tempos.js"></script>
+<script>
+'use strict';
+
+const video = document.documentElement.classList.contains('video');
+const palco = document.querySelector('.palco');
+const visor = document.querySelector('.visor');
+const moldura = document.querySelector('.moldura');
+const aviso = document.querySelector('.aviso');
+const tempos = window.TEMPOS;
+let soma = 0;
+const inicios = tempos.map(duracao => {
+  const inicio = soma;
+  soma += duracao;
+  return inicio;
+});
+window.DURACAO = soma + 1.5;
+const movimentoReduzido = !video && matchMedia('(prefers-reduced-motion: reduce)');
+const linha = gsap.timeline({ paused: true });
+
+const tinta = '#344e5b';
+const verde = '#63998a';
+const ret = (x,y,w,h,raio,cor) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${raio}" fill="${cor}"/>`;
+const el = (x,y,rx,ry,cor,traco="none") => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${cor}" stroke="${traco}" stroke-width="4"/>`;
+const p = (d,cor='none',traco='none',largura=5) => `<path d="${d}" fill="${cor}" stroke="${traco}" stroke-width="${largura}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const g = (x,y,conteudo,escala=1,classe='') => `<g transform="translate(${x} ${y}) scale(${escala})"><g class="${classe}">${conteudo}</g></g>`;
+const legenda = (x,y,valor,tamanho=25,cor=tinta) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="${tamanho}" font-weight="700" fill="${cor}">${valor}</text>`;
+const sombra = (x,y,w) => el(x,y,w,24,'#537b7025');
+const brilho = (x,y,escala=1) => g(x,y,p('M0 -17Q2 -2 17 0Q2 2 0 17Q-2 2 -17 0Q-2 -2 0 -17Z','#fffdf6'),escala,'flutua');
+
+const creme = '#fff9ed';
+const pele = '#d7a187';
+const linhaVerde = '#537b75';
+
+function rosto(pele, cabelo, olhar=0) {
+  return el(-65,10,13,17,pele)+el(65,10,13,17,pele)+el(0,0,66,69,pele)
+    + p('M-65 6Q-82 -51 -39 -67Q-14 -85 15 -71Q67 -76 69 -13Q40 -20 23 -43Q-12 -12 -65 6Z',cabelo)
+    + el(-23+olhar,8,4,6,tinta)+el(23+olhar,8,4,6,tinta)
+    + el(-40,23,10,5,'#bd687b77')+el(40,23,10,5,'#bd687b77')
+    + p('M-8 32q8 9 16 0','none','#804f59',3);
+}
+
+function profissional(pele, cabelo, uniforme) {
+  return p('M-65 130h130l-10 118H14L0 180l-14 68h-41Z','#66818a')
+    + ret(-66,232,55,22,11,tinta)+ret(11,232,55,22,11,tinta)
+    + p('M-34 70q-58 4-68 57l-4 31q106 26 212 0l-4-31q-10-53-68-57L0 88Z',uniforme)
+    + ret(31,102,25,14,4,creme)+g(0,8,rosto(pele,cabelo));
+}
+
+function cruz(x,y,escala=1) {
+  return g(x,y,ret(-8,-24,16,48,4,verde)+ret(-24,-8,48,16,4,verde),escala);
+}
+
+function maca() {
+  return p('M-126 -5L100 108m26-113L-100 108','none','#718f8f',11)
+    + ret(-160,-27,320,30,15,'#547d7e')+ret(-152,-50,304,29,14,creme)
+    + el(-105,112,16,16,tinta)+el(105,112,16,16,tinta)
+    + el(-105,112,6,6,'#a8c5be')+el(105,112,6,6,'#a8c5be');
+}
+
+function ambulancia() {
+  return p('M-221 63V-70q0-42 42-42H46q30 0 52 26l66 67 39 15q17 8 17 30v43q0 22-23 22h-394q-24 0-24-28Z',creme)
+    + p('M-221 35h441v27h-441Z','#90beb1')
+    + p('M74 -87q12 5 25 22l52 53H74Z','#9dc4cb')+ret(13,-92,48,80,12,'#b4d5d8')
+    + ret(23,-3,25,6,3,'#739093')+ret(193,18,27,17,7,'#edce90')+ret(-221,10,15,24,5,'#cf9692')
+    + ret(1,-129,54,17,8,'#7faaa8')+cruz(-110,-33,1.5)
+    + [-135,140].map(x=>el(x,87,39,39,tinta)+el(x,87,18,18,'#c1d3ce')).join('');
+}
+
+function bolsa(x, cor, nome) {
+  return g(x,491,ret(-52,-3,104,147,21,creme)
+    + el(0,11,7,6,'#b5cfca')
+    + p('M-43 65q44 13 86 0v56q0 14-14 14h-58q-14 0-14-14Z',cor)
+    + legenda(0,109,nome,20)+ret(-8,143,16,16,5,linhaVerde));
+}
+
+const ilustracoes = [
+  () => sombra(544,1042,436)
+    + ret(342,420,596,511,42,'#c1d8d0')+ret(313,414,654,58,21,creme)
+    + ret(512,611,383,315,25,'#91b4b5')+ret(540,629,158,286,16,'#bedbdc')+ret(710,629,158,286,16,'#b1d1d3')
+    + p('M553 787l131-132m45 130 112-113','none','#e7f3ed',7)
+    + p('M685 754v37m37-37v37','none',linhaVerde,6)
+    + ret(452,495,436,77,19,creme)+cruz(497,534,.72)+legenda(683,545,'PRONTO-SOCORRO',28)
+    + g(651,733,profissional('#a97563','#4b3c4a','#9bb9ab'),.71,'entrada')
+    + g(819,720,profissional('#ecc0a3','#635052','#b5aacb'),.75,'entrada')
+    + g(744,930,maca(),.72,'entrada')
+    + g(332,903,ambulancia(),.98,'entrada')+brilho(256,627,.75),
+
+  () => sombra(540,1010,373)+ret(127,476,826,518,53,'#fff9ef')
+    + ret(166,519,748,431,39,'#e0ece6')
+    + g(0,0,p('M206 717q4-58 67-62l419 27q54 1 85 25l70 20q30 15 12 39l-58 13q-39 37-100 35l-429 13q-69-4-66-58Z',pele)
+      + p('M343 660l107 6-5 153-110 4q-21-75 8-163Z','#587c7a')
+      + ret(354,656,79,64,16,'#405e65')+ret(365,669,57,16,7,'#9ebbb5')
+      + p('M360 687l58-46','none','#536877',15)+el(419,641,10,10,'#7f9a9b')
+      + g(578,746,'<g transform="rotate(-7)">'+ret(-70,-54,140,108,14,'#fffef9')
+        +ret(-56,-41,112,82,9,'#eee8da')+p('M-40-25h80m-80 17h80m-80 17h80m-80 17h80','none','#faf6ed',4)+'</g>'),1,'entrada')
+    + g(0,0,p('M689 525l78 31-111 126q-13 23-28 43-7 8-18 3l-7-11-19 21q-10 8-19-1l-4-9q-14 8-21-6-9 3-16-6-5-8 1-18l39-49q24-28 48-16Z','#aacfd0')
+      + p('M689 525l78 31-54 62-60-44Z','#8bb4ae')
+      + p('M219 922l-11-79 99-65q17-10 39-7l37 4q19 8 12 20-4 6-16 5l-25 1q30 13 29 24-4 13-21 10 10 13-2 21-8 4-20-1-3 15-22 9l-35 1Z','#aacfd0')
+      + p('M219 922l-11-79 59-39 44 69Z','#8bb4ae'),1,'entrada'),
+
+  () => sombra(540,1110,370)+ret(130,424,820,646,49,'#e4efea')
+    + ret(368,683,344,372,48,'#719899')+ret(388,645,304,376,40,creme)
+    + g(540,588,p('M-153 67Q-158-25-64-56h128q94 31 89 123Z','#90baad')
+      + el(-53,-117,33,33,'#4f4252')+g(0,-69,rosto('#b98268','#4f4252',0),.83),1,'entrada')
+    + g(540,775,ret(-112,-106,224,141,43,'#d6e9e3')
+      + p('M-144 185q-6-101 104-107h80q110 6 104 107Z','#b9aeca')
+      + ret(-60,31,120,88,25,pele)
+      + p('M-72 40q72 22 144 0v50q-72 31-144 0Z','#8bb7b3')
+      + p('M-64 59q64 24 128 0','none','#c7e1da',7)+g(0,-19,rosto(pele,'#594a55'),.95),1,'entrada')
+    + g(0,0,p('M422 601q-34 54 21 153m215-153q34 54-21 153','none','#8eb7ac',39)
+      + p('M444 707q-3 40 27 67m165-67q3 40-27 67','none','#b5d7d4',32)
+      + p('M461 757l18 18m140-18l-18 18','none','#b5d7d4',11),1,'entrada')
+    + g(798,846,ret(-53,-73,106,176,24,'#c5ddd5')
+      + p('M-24 63q83 30 52-42','none',linhaVerde,5)
+      + p('M-32 -15q28-59 61 0l12 27q-3 21-41 21t-42-21Z','#e8f5f1','#719d9a',5)
+      + el(-1,10,13,9,'#a7cecb'),1,'entrada'),
+
+  () => sombra(540,1031,341)+ret(179,433,722,586,50,'#fff9ef')
+    + p('M485 499h110v51q163 19 174 112l-30 70-15 215H356l-15-215-30-70q11-93 174-112Z','#eadad4')
+    + p('M401 601q64-35 110 6m58 0q46-41 110-6','none','#c8a9a3',6)
+    + g(540,711,p('M0-123v88m0 0-44 38m44-38 50 38','none','#728e92',13)
+      + p('M-69-78q-72 9-91 148-12 79 44 78l65-26q25-15 24-53V-39q0-39-42-39Z','#bf8791')
+      + p('M90-79q69 20 72 145 3 80-59 78l-53-19q-19-8-19-46V-35q0-59 59-44Z','#e4c4c7')
+      + p('M69-27q44 0 54 66 5 49-23 55-54 5-54-37V1q0-28 23-28Z','#bf8791')
+      + p('M-37-11q-42 19-65 76m153-72q26 9 44 50','none','#f1d4d5',7),1,'entrada')
+    + g(0,0,p('M823 752L713 715','none','#6b8793',6)
+      + '<g transform="translate(816 750) rotate(19)">'+ret(-23,-12,69,24,7,'#97b5b4')
+      +ret(36,-16,16,32,5,'#688c8c')+'</g>',1,'entrada')
+    + brilho(271,575,.7),
+
+  () => sombra(540,1067,379)+ret(133,459,814,598,49,'#fffaef')
+    + p('M359 478v535m-57 0h114m-171-535h228','none','#739593',8)
+    + g(0,0,p('M177 808q14-48 61-47l433 31q47 6 68 33l45 20q22 15 2 32l-43 7q-19 30-76 29l-408 32q-80 9-82-51Z',pele)
+      + ret(239,790,72,131,22,'#b8adcb')
+      + p('M269 647v67q0 41 40 47l110 18q34 5 34 45m-3-177v67q0 38 39 51l44 15q29 9 29 63','none','#7caaa8',5)
+      + ret(424,811,57,30,9,'#fff7eb')+ret(535,829,55,30,9,'#fff7eb')
+      + ret(438,819,27,13,5,'#79a49c')+ret(549,837,26,13,5,'#8f9fc0'),1,'entrada')
+    + bolsa(269,'#cb939f','Sangue')+bolsa(450,'#ead39a','Plasma')
+    + g(753,691,ret(-115,-105,230,168,25,'#779498')
+      + ret(-99,-90,198,133,16,'#335561')
+      + p('M0-74l-72 87q72 35 144 0Z','#7b9d9f')
+      + p('M-49 12q40-47 88-14m-63 24q31-29 65-15','none','#bed5c9',4)
+      + p('M-117 66h234l30 45q4 18-16 18h-261q-19 0-15-18Z','#b3c9c3')
+      + p('M-81 88H48m-129 16h94','none','#6f928f',5)+el(96,99,13,8,creme),1,'entrada'),
+
+  () => sombra(542,1076,397)
+    + g(724,670,profissional('#ba826b','#493e50','#9abbaf'),.93,'entrada')
+    + ret(195,924,711,47,18,'#6d9594')+ret(203,876,696,57,27,creme)
+    + ret(225,960,22,92,9,'#678388')+ret(852,960,22,92,9,'#678388')
+    + g(342,836,ret(-91,-53,173,99,34,'#d9e8df')
+      + '<g transform="rotate(-17)">'+rosto('#e3af91','#594755',-2)+'</g>',1,'entrada')
+    + p('M416 841q114-58 237-2l-37 84H403Z','#baaecb')
+    + g(0,0,p('M460 825q90-67 190-27 104 30 207 10 37 28 35 110l-32 31-367-7q-32-33-33-117Z','#c4d0da')
+      + p('M467 828q97-59 179-22l-28 37 78-9 43 36 114-57m-353 122 63-60 66 14 47 47m63-67 36 66 95-32','none','#eef3f4',8)
+      + p('M651 807l-32 37-56 32m176-5 31 57m-94 10 22-101','none','#99aebd',4)
+      + p('M776 786q-44 30-95 35','none','#9abbaf',31)+el(675,822,24,14,'#ba826b'),1,'entrada')
+    + g(0,0,p('M570 752q-50 20-92-25','none','#9abbaf',32)+el(465,722,22,16,'#ba826b')
+      + p('M444 719l-80 117-35-16 103-109Z','#f9e8ad88')
+      + '<g transform="translate(453 717) rotate(-36)">'+ret(-29,-13,62,26,8,'#4b6e78')
+      +ret(-32,-15,15,30,5,'#92b7b4')+'</g>',1,'entrada')
+    + brilho(825,857,.65),
+
+  () => {
+    const letras = ['X','A','B','C','D','E'];
+    const cores = ['#efd9db','#d9ebe1','#dbe9ee','#f1e4c9','#e8dfee','#e0ebd5'];
+    return sombra(540,917,414)
+      + letras.map((letra,i) => g(180+i*144,725,
+        ret(-62,-84,124,178,24,'#537b7025')+ret(-62,-93,124,178,24,creme)
+        + ret(-51,-82,102,145,19,cores[i])+legenda(0,13,letra,60),1,'entrada')).join('')
+      + g(0,0,p('M900 847C902 1005 316 1011 324 848m-21 28 21-28 23 27','none',linhaVerde,8),1,'entrada')
+      + brilho(893,572,.9);
+  }
+];
+
+const paletas = [
+  ['#deedf0','#fbeddc','#c0d9cd','#dce9d9'],
+  ['#e6eaf2','#fcf0de','#c4d9cc','#dfecdc'],
+  ['#e6efea','#f5e7d3','#bbd4c3','#dce8d5'],
+  ['#f0e9eb','#f9ebd6','#c7d8ca','#e2ebdc'],
+  ['#e4edf0','#f5e6db','#c0d7cc','#dceadb'],
+  ['#e2e9f2','#eee9e5','#bacfd0','#dbe6e1'],
+  ['#dfedf0','#f9efda','#bdd8cb','#dceadb']
+];
+
+function fundo(i) {
+  const [ceu, luz, colina, campo] = paletas[i];
+  return `<defs><linearGradient id="ceu-${i}" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="${ceu}"/><stop offset="1" stop-color="${luz}"/></linearGradient></defs>`
+    + ret(0,0,1080,1920,0,`url(#ceu-${i})`)
+    + el(813,356,105,105,'#fff6dbb8')
+    + p('M95 350h142q-4-29-37-32q-10-32-39-27q-24 4-29 29q-31-2-37 30ZM760 390h200q-8-34-50-34q-12-35-48-32q-40 4-51 35q-34-1-51 31Z','#fffdf190')
+    + p('M0 865C212 742 353 981 579 892S880 768 1080 872V1920H0Z',colina)
+    + p('M0 1034C189 935 350 1084 536 1029S894 929 1080 1060V1920H0Z',campo)
+    + p('M0 1178Q192 1124 378 1158T730 1154T1080 1142M0 1795Q195 1801 316 1775T693 1774T1080 1786','none','#fffaf577',3)
+    + p('M82 1129q-11-22-23-27m26 27q8-20 21-24m863 47q-10-23-20-27m24 28q9-17 21-21','none','#84ab97',4);
+}
+
+function desenhar(cenas) {
+  return cenas.map(({rotulo, frase, destaque, cena}, i) => {
+    const secao = document.createElement('section');
+    secao.className = 'cena';
+    secao.innerHTML = `
+      <svg viewBox="0 0 1080 1920" role="img">
+        <title></title>
+        ${fundo(i)}${ilustracoes[i]()}
+      </svg>
+      <div class="marca"><span><i></i> FabíolaBook</span><span>Trauma</span></div>
+      <div class="cartao"><span class="traco"></span><p class="rotulo"></p><h1 class="frase"><span></span><em></em></h1></div>
+      <div class="capitulos" aria-hidden="true">${cenas.map((_, j) => `<span class="${i===j?'atual':''}"></span>`).join('')}</div>`;
+    secao.querySelector('title').textContent = cena;
+    secao.querySelector('.rotulo').textContent = rotulo;
+    secao.querySelector('.frase span').textContent = frase;
+    secao.querySelector('.frase em').textContent = destaque;
+    palco.append(secao);
+    return secao;
+  });
+}
+
+function montarTimeline(secoes) {
+  linha.clear();
+  const reduzir = movimentoReduzido.matches;
+  secoes.forEach((secao, i) => {
+    const inicio = inicios[i];
+    const fim = inicios[i+1] ?? window.DURACAO;
+    const cartao = secao.querySelector('.cartao');
+    const entradas = secao.querySelectorAll('.entrada');
+    const flutuantes = secao.querySelectorAll('.flutua');
+    linha.addLabel(`cena-${i}`, inicio);
+    gsap.set(cartao, reduzir ? { y:0, opacity:1 } : { y:24, opacity:.48 });
+    if (entradas.length) gsap.set(entradas, reduzir ? { y:0, opacity:1 } : { y:18, opacity:.57 });
+    if (flutuantes.length) gsap.set(flutuantes,{ y:0 });
+    if (!reduzir) {
+      linha.to(cartao,{ y:0, opacity:1, duration:.62, ease:'power2.out' },inicio);
+      if (entradas.length) {
+        linha.to(entradas,{ y:0, opacity:1, duration:.75, stagger:.055, ease:'power2.out' },inicio);
+      }
+      flutuantes.forEach((elemento, j) => {
+        const onda = 2 + j * .25;
+        const ciclos = Math.floor((fim - inicio) / (onda * 2));
+        if (ciclos) linha.to(elemento,{ y:-14, duration:onda, repeat:ciclos * 2 - 1, yoyo:true, ease:'sine.inOut' },inicio);
+      });
+    }
+  });
+  linha.set({}, {}, window.DURACAO);
+}
+
+let tempo = 0;
+function renderizar(valor) {
+  tempo = Number.isFinite(valor) ? Math.min(window.DURACAO,Math.max(0,valor)) : 0;
+  linha.totalTime(tempo, true);
+  const indice = Math.max(0,inicios.findLastIndex(inicio => inicio <= tempo));
+  // Define explicitamente a visibilidade nos cortes, inclusive ao voltar a 0.
+  palco.querySelectorAll('.cena').forEach((secao,i) => {
+    secao.style.visibility = i === indice ? 'visible' : 'hidden';
+  });
+  return indice;
+}
+window.seek = renderizar;
+
+function ajustar() {
+  if (video) return;
+  const escala = Math.min(visor.clientWidth/1080, visor.clientHeight/1920);
+  moldura.style.width = `${1080*escala}px`;
+  moldura.style.height = `${1920*escala}px`;
+  palco.style.transform = `scale(${escala})`;
+}
+
+function controles() {
+  const botao = document.querySelector('button');
+  const barra = document.querySelector('input');
+  const saida = document.querySelector('output');
+  const faixas = tempos.map((_,i) => {
+    const audio = new Audio();
+    audio.preload = i === 0 ? 'auto' : 'metadata';
+    audio.src = `voz/c${i}.mp3`;
+    return audio;
+  });
+  let tocando = false;
+  let faixa;
+  let indice;
+  let quadro;
+  let sessao = 0;
+  let inicioEspera;
+  let tempoEspera;
+
+  function mostrar(valor) {
+    const atual = renderizar(valor);
+    const segundos = Math.floor(tempo);
+    const texto = `${Math.floor(segundos/60)}:${String(segundos%60).padStart(2,'0')}`;
+    barra.value = tempo;
+    barra.setAttribute('aria-valuetext',texto);
+    saida.value = texto;
+    return atual;
+  }
+
+  function estado(ativo) {
+    tocando = ativo;
+    botao.dataset.ativo = ativo;
+    botao.setAttribute('aria-label',ativo ? 'Pausar' : 'Reproduzir');
+  }
+
+  function pausar() {
+    sessao++;
+    cancelAnimationFrame(quadro);
+    faixa?.pause();
+    faixa = undefined;
+    estado(false);
+  }
+
+  function atualizar(agora) {
+    if (!tocando) return;
+    if (indice === tempos.length || faixa.ended) {
+      inicioEspera ??= agora;
+      const limite = inicios[indice+1] ?? (indice < tempos.length ? soma : window.DURACAO);
+      mostrar(Math.min(limite,tempoEspera+(agora-inicioEspera)/1000));
+      if (tempo >= limite) {
+        if (indice === tempos.length) pausar();
+        else reproduzir(limite);
+        return;
+      }
+    } else {
+      const posicao = faixa.currentTime;
+      if (posicao >= tempos[indice]) {
+        reproduzir(inicios[indice+1] ?? soma);
+        return;
+      }
+      mostrar(inicios[indice]+posicao);
+      tempoEspera = tempo;
+    }
+    quadro = requestAnimationFrame(atualizar);
+  }
+
+  function reproduzir(valor) {
+    pausar();
+    const atual = sessao;
+    const cena = mostrar(valor);
+    aviso.textContent = '';
+    indice = valor >= soma ? tempos.length : cena;
+    inicioEspera = undefined;
+    tempoEspera = valor;
+    estado(true);
+    if (indice < tempos.length) {
+      faixa = faixas[indice];
+      const deslocamento = valor - inicios[indice];
+      faixa.currentTime = Number.isFinite(faixa.duration) ? Math.min(deslocamento,faixa.duration) : deslocamento;
+      faixa.play().catch(() => {
+        if (atual !== sessao) return;
+        pausar();
+        aviso.textContent = 'Não foi possível reproduzir a narração.';
+      });
+    }
+    quadro = requestAnimationFrame(atualizar);
+  }
+
+  botao.addEventListener('click',() => tocando ? pausar() : reproduzir(tempo >= window.DURACAO ? 0 : tempo));
+  barra.max = window.DURACAO;
+  barra.addEventListener('input',() => {
+    const valor = barra.valueAsNumber;
+    if (tocando) reproduzir(valor);
+    else mostrar(valor);
+  });
+  window.seek = valor => {
+    pausar();
+    return mostrar(valor);
+  };
+  document.querySelector('.controles').hidden = false;
+  mostrar(tempo);
+}
+
+async function carregarCenas() {
+  if (location.protocol === 'file:') {
+    return JSON.parse(document.querySelector('#roteiro-local').textContent);
+  }
+  const resposta = await fetch('roteiro.json');
+  if (!resposta.ok) throw new Error('O roteiro da aula não foi carregado.');
+  return (await resposta.json()).cenas;
+}
+
+window.pronto = (async () => {
+  const cenas = await carregarCenas();
+  if (cenas.length !== tempos.length || cenas.length !== ilustracoes.length) {
+    throw new Error('O roteiro e os tempos têm números diferentes de cenas.');
+  }
+  const secoes = desenhar(cenas);
+  await Promise.all([
+    document.fonts.load('600 91px "Cormorant Garamond"'),
+    document.fonts.load('italic 600 91px "Cormorant Garamond"'),
+    document.fonts.load('700 25px "Plus Jakarta Sans"')
+  ]);
+  await document.fonts.ready;
+  montarTimeline(secoes);
+  renderizar(0);
+  if (!video) {
+    controles();
+    ajustar();
+    new ResizeObserver(ajustar).observe(visor);
+    movimentoReduzido.addEventListener('change',() => {
+      const posicao = tempo;
+      linha.totalTime(0, true);
+      montarTimeline(secoes);
+      renderizar(posicao);
+    });
+  }
+})();
+window.pronto.catch(erro => { aviso.textContent = erro.message; });
+</script>
+</body>
+</html>
