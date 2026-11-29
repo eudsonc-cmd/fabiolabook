@@ -81,7 +81,7 @@
         ${sec("Favoritos", fv.length ? `<span>${fv.length}</span>` : "")}
         ${list(fv, "Toque na estrela de um fármaco, conduta ou cálculo para deixá-lo aqui.")}
         ${sec("Estudo")}
-        <a class="card" href="#/semestre"><h3>${DB.semestre.nome}</h3><p>${DB.semestre.temas.length ? DB.semestre.temas.length + (DB.semestre.temas.length === 1 ? " tema" : " temas") + " do semestre, com aulas, resumos e questões." : "Envie ao Claude o material do semestre e ele monta aulas, resumos e questões por tema."}</p></a>
+        <a class="card" href="#/semestre"><h3>${esc(DB.semestre.nome)}</h3><p>${DB.semestre.temas.length ? DB.semestre.temas.length + (DB.semestre.temas.length === 1 ? " tema" : " temas") + " do semestre, com aulas, resumos e questões." : "Envie ao Claude o material do semestre e ele monta aulas, resumos e questões por tema."}</p></a>
         <a class="card" href="#/estudo"><h3>Banco de questões</h3><p>${done ? `${done} de ${DB.questions.length} questões respondidas.` : `${DB.questions.length} questões comentadas nas cinco grandes áreas.`}</p>
         <div class="prog"><i style="width:${done / DB.questions.length * 100}%"></i></div></a>
         <p class="note">Material de apoio ao estudo e à consulta rápida. Não substitui o julgamento clínico, a bula oficial nem os protocolos da instituição. Confira sempre a dose antes de prescrever.</p>
@@ -205,9 +205,11 @@
   // Questões importadas pela usuária ficam só neste aparelho (localStorage "uq"), com chave "u" + id no desempenho.
   const UQ = () => LS.g("uq", []);
   // Questões do semestre: chave "s" + posição, para não se misturarem com as importadas.
-  const SQ = (DB.semestre.temas || []).flatMap(t => (t.q || []).map(q => ({ ...q, a: t.a ?? 0, b: "Semestre", tema: t.t })));
-  const getQ = k => typeof k === "string" ? (k[0] === "u" ? UQ().find(x => "u" + x.id === k) : SQ[+k.slice(1)]) : DB.questions[k];
-  const allKeys = () => [...DB.questions.map((q, n) => n), ...UQ().map(x => "u" + x.id)];
+  // Chave estável: "s" + semestre + hash do enunciado, assim reordenar temas não troca o histórico.
+  const hq = s => { let h = 5381; for (const c of s) h = (h * 33 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
+  const SQ = new Map((DB.semestre.temas || []).flatMap(t => (t.q || []).map(q => ["s" + (DB.semestre.inicio || "x") + ":" + hq(q.q), { ...q, a: t.a ?? 0, b: "Semestre", tema: t.t }])));
+  const getQ = k => typeof k === "string" ? (k[0] === "u" ? UQ().find(x => "u" + x.id === k) : SQ.get(k)) : DB.questions[k];
+  const allKeys = () => [...DB.questions.map((q, n) => n), ...SQ.keys(), ...UQ().map(x => "u" + x.id)];
   const keyOf = k => /^[us]/.test(k) ? k : Number(k);
   const fonte = q => q.b ? q.b + (q.y ? " " + q.y : "") : "";
   function estudo() {
@@ -220,7 +222,7 @@
       <p class="note">${DB.questions.length} questões autorais no estilo PSU e Enare${uq.length ? " e " + uq.length + " importadas de provas" : ""}.</p><div class="stat"><div><b>${ids.length}</b><small>respondidas</small></div><div><b>${ids.length ? Math.round(okN / ids.length * 100) + "%" : "–"}</b><small>de acerto</small></div><div><b>${wrong.length}</b><small>para rever</small></div></div>
       <button class="btn" data-go="all" data-n="10">Simulado rápido · 10 questões</button><div class="row2"><button class="btn ghost" data-go="all" data-n="30">30 questões</button><button class="btn ghost" data-go="all" data-n="50">50 questões</button></div>
       <a class="btn ghost" href="#/fontes">Provas oficiais anteriores do Enare e do PSU</a>
-      <a class="btn ghost" href="#/semestre">${DB.semestre.nome}</a>
+      <a class="btn ghost" href="#/semestre">${esc(DB.semestre.nome)}</a>
       <a class="btn ghost" href="#/resumos">Resumos de uma página · ${DB.resumos.length}</a>
       <a class="btn ghost" href="#/aulas">Aulas em vídeo · ${DB.aulas.length}</a>
       <a class="btn ghost" href="#/flash">Flashcards · ${DB.flash.length} cartões</a>
@@ -241,8 +243,8 @@
           let pool, name;
           if (g === "all") { pool = shuffle(all).slice(0, n); name = "Simulado"; }
           else if (g === "wrong") { pool = shuffle(wrong.map(keyOf)); name = "Revisão"; }
-          else if (g === "prov") { pool = shuffle(all.filter(k => typeof k === "string")).slice(0, n); name = "Provas"; }
-          else if (g.startsWith("p:")) { const p = g.slice(2); pool = shuffle(all.filter(k => typeof k === "string" && fonte(getQ(k)) === p)); name = p; }
+          else if (g === "prov") { pool = shuffle(all.filter(k => typeof k === "string" && k[0] === "u")).slice(0, n); name = "Provas"; }
+          else if (g.startsWith("p:")) { const p = g.slice(2); pool = shuffle(all.filter(k => typeof k === "string" && k[0] === "u" && fonte(getQ(k)) === p)); name = p; }
           else { pool = shuffle(all.filter(k => getQ(k).a === +g)); name = DB.areas[+g]; }
           Q = { pool, i: 0, ok: 0, name }; location.hash = "#/quiz";
         }));
@@ -348,9 +350,9 @@
   }
   // ───────── Esse semestre (material do curso atual, organizado por tema)
   function semestre() {
-    const S = DB.semestre, temas = S.temas || [];
-    if (!temas.length) return { title: S.nome, back: 1, html: `
-      <header class="dh"><span class="tag">Semestre</span><h1>${S.nome}</h1><p>O material do seu semestre, organizado por tema, com aulas, resumos e questões no estilo do FabíolaBook.</p></header>
+    const S = DB.semestre, temas = S.temas || [], nome = esc(S.nome);
+    if (!temas.length) return { title: nome, back: 1, html: `
+      <header class="dh"><span class="tag">Semestre</span><h1>${nome}</h1><p>O material do seu semestre, organizado por tema, com aulas, resumos e questões no estilo do FabíolaBook.</p></header>
       ${card("Como funciona", `<ol class="ach">
         <li>No começo do semestre, envie ao Claude os arquivos do curso: apostilas, slides, PDFs, roteiros de aula e provas antigas.</li>
         <li>Ele separa o conteúdo por tema, na ordem do semestre.</li>
@@ -360,16 +362,16 @@
       <div class="row2"><a class="btn ghost" href="#/aulas">Aulas</a><a class="btn ghost" href="#/resumos">Resumos</a></div>` };
     const aula = i => byId(DB.aulas, i), res = i => DB.resumos.find(r => r.i === i);
     const totalQ = temas.reduce((n, t) => n + (t.q || []).length, 0);
-    return { title: S.nome, back: 1, html: `
-      <header class="dh"><span class="tag">Semestre${S.inicio ? " · " + esc(S.inicio) : ""}</span><h1>${S.nome}</h1><p>${temas.length} ${temas.length === 1 ? "tema" : "temas"} na ordem de estudo.</p></header>
+    return { title: nome, back: 1, html: `
+      <header class="dh"><span class="tag">Semestre${S.inicio ? " · " + esc(S.inicio) : ""}</span><h1>${nome}</h1><p>${temas.length} ${temas.length === 1 ? "tema" : "temas"} na ordem de estudo.</p></header>
       ${totalQ ? `<button class="btn" id="sim-sem">Simulado do semestre · ${totalQ} ${totalQ === 1 ? "questão" : "questões"}</button>` : ""}
-      ${temas.map((t, k) => `${sec((k + 1) + ". " + t.t, t.a !== undefined ? `<span>${DB.areas[t.a]}</span>` : "")}
-        ${t.d ? `<p class="note">${t.d}</p>` : ""}
+      ${temas.map((t, k) => `${sec((k + 1) + ". " + esc(t.t), t.a !== undefined ? `<span>${DB.areas[t.a]}</span>` : "")}
+        ${t.d ? `<p class="note">${esc(t.d)}</p>` : ""}
         ${list([...(t.aulas || []).map(aula).filter(Boolean).map(x => ({ href: "#/aula/" + x.i, n: x.n, sub: x.tipo + " · " + mmss(x.dur), tag: "Aula" })),
                 ...(t.resumos || []).map(res).filter(Boolean).map(r => ({ href: "#/resumo/" + r.i, n: r.t, sub: "Resumo de uma página", tag: "Resumo" }))], "Material deste tema em preparação.")}`).join("")}`,
       after() {
         const b = $("#sim-sem"); if (!b) return;
-        b.addEventListener("click", () => { Q = { pool: shuffle(SQ.map((q, j) => "s" + j)), i: 0, ok: 0, name: S.nome }; location.hash = "#/quiz"; });
+        b.addEventListener("click", () => { Q = { pool: shuffle([...SQ.keys()]), i: 0, ok: 0, name: nome }; location.hash = "#/quiz"; });
       } };
   }
   // ───────── Resumos de uma página (apostilas no estilo caderno)
