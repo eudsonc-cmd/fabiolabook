@@ -215,7 +215,7 @@
       ${sec("Por área")}
       <div class="list">${DB.areas.map((a, i) => `<a class="row" href="#" data-go="${i}"><span class="t"><b>${a}</b><small>${keys.filter(k => getQ(k).a === i).length} questões</small></span>${ic("back")}</a>`).join("")}</div>
       ${sec("Questões de provas")}
-      ${provas.length ? `<div class="list">${provas.map(p => `<a class="row" href="#" data-go="p:${esc(p)}"><span class="t"><b>${p}</b><small>${uq.filter(x => fonte(x) === p).length} questões importadas</small></span>${ic("back")}</a>`).join("")}</div>
+      ${provas.length ? `<div class="list">${provas.map(p => `<a class="row" href="#" data-go="p:${esc(p)}"><span class="t"><b>${p}</b><small>${((n) => n + (n === 1 ? " questão importada" : " questões importadas"))(uq.filter(x => fonte(x) === p).length)}</small></span>${ic("back")}</a>`).join("")}</div>
         <button class="btn ghost" data-go="prov" data-n="30">Simulado só com questões de provas · 30</button>` : `<p class="note" style="margin-top:0">Cole aqui questões das provas do Enare, do PSU ou de outras bancas. Elas entram nos simulados mostrando a banca e o ano.</p>`}
       <a class="btn ghost" href="#/importar">${uq.length ? "Importar mais ou gerenciar" : "Importar questões de provas"}</a>
       ${sec("Desempenho")}<section class="card">${bars}</section>
@@ -290,7 +290,7 @@
         <pre style="white-space:pre-wrap;font-size:.8rem;line-height:1.45;margin:10px 0 0">${esc(EXEMPLO)}</pre>
       </details>
       ${sec("Importadas", `<span>${uq.length}</span>`)}
-      ${grupos.length ? `<div class="list">${grupos.map(g => `<div class="row"><span class="t"><b>${esc(g)}</b><small>${uq.filter(x => fonte(x) === g).length} questões</small></span><button class="mini" data-delg="${esc(g)}">Apagar</button></div>`).join("")}</div>` : `<p class="empty">Nenhuma questão importada ainda.</p>`}
+      ${grupos.length ? `<div class="list">${grupos.map(g => `<div class="row"><span class="t"><b>${esc(g)}</b><small>${((n) => n + (n === 1 ? " questão" : " questões"))(uq.filter(x => fonte(x) === g).length)}</small></span><button class="mini" data-delg="${esc(g)}">Apagar</button></div>`).join("")}</div>` : `<p class="empty">Nenhuma questão importada ainda.</p>`}
       ${sec("Cópia de segurança")}
       <p class="note" style="margin-top:0">Limpar os dados do navegador ou trocar de celular apaga as questões importadas. Salve uma cópia de vez em quando.</p>
       <div class="row2"><button class="btn ghost" id="iexp" ${uq.length ? "" : "disabled"}>Salvar cópia</button><label class="btn ghost">Restaurar cópia<input id="iimp" type="file" accept="application/json,.json" hidden></label></div>`,
